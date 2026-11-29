@@ -53,6 +53,7 @@ WORKDIR /app
 # Uniquement l'artefact de dépendances + les fichiers de l'API
 COPY --from=builder /opt/venv /opt/venv
 COPY --chown=10001:10001 wsgi.py ./
+COPY --chown=10001:10001 app/ ./app/
 # + les autres fichiers fournis de l'API (ex. COPY --chown=10001:10001 app/ ./app/)
 
 USER 10001:10001
