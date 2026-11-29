@@ -1,0 +1,112 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="author" content="Badr Tajini"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Individual Practical Defense Protocol</title><style>
+:root{color-scheme:light}*{box-sizing:border-box}body{margin:0;background:#f5f1e7;color:#153047;font:18px/1.6 Arial,sans-serif}
+header,main,footer{max-width:1000px;margin:auto;padding:24px}header{border-bottom:1px solid #c7ccc9;display:flex;gap:24px;flex-wrap:wrap}
+a{color:#18638a;text-underline-offset:3px}main{background:#fffdf7}h1,h2,h3{font-family:Georgia,serif;line-height:1.2;scroll-margin-top:20px}h1{font-size:clamp(30px,5vw,46px)}h2{margin-top:42px}pre{padding:18px;background:#edf1ef;overflow:auto;font-size:15px;line-height:1.5}code{overflow-wrap:anywhere}pre code{overflow-wrap:normal}table{border-collapse:collapse;width:100%;font-size:16px;display:block;overflow:auto}th,td{padding:10px;border-bottom:1px solid #ccd4d3;text-align:left;vertical-align:top}th{background:#e2edf0}blockquote{margin:20px 0;padding-left:20px;border-left:4px solid #b87911}footer{font-size:14px;color:#53636e}img,svg{max-width:100%}@media(max-width:600px){header,main,footer{padding:18px}body{font-size:17px}}@media print{body,main{background:white}header{display:none}pre{white-space:pre-wrap;overflow-wrap:anywhere}}
+</style></head><body><header><a href="../../course_home/index.html">Course Home</a><a href="../../lab_portal/index.html">Lab Portal</a><a href="../../project_portal/index.html">Project Portal</a></header><main><h1 id="individual-practical-defense-protocol">Individual Practical Defense Protocol</h1>
+<p>Author &amp; Course Lead — Badr Tajini · ESILV · 2026–2027</p>
+<p><strong>Defense window: 30 November–4 December 2026.</strong> Appointments and submission deadline are announced separately. Keep the existing 8–10 minutes per student; the reference walkthrough does not replace individual explanation or observed evidence.</p>
+<h2 id="purpose">Purpose</h2>
+<p>The defense verifies individual ownership and applied reasoning. It is not a
+command-memory contest, an English-accent assessment, or a second team
+presentation. It is a separate 10% course component, scored out of 20 and then
+normalized; it is not part of the 50% team Delivery Pack score.</p>
+<h2 id="format">Format</h2>
+<p>Recommended duration: 8-10 minutes per student.</p>
+<ol>
+<li><strong>Claim trace (2 minutes):</strong> the instructor selects one submitted claim.
+   The student identifies its definition, test, primary evidence, observed
+   result, and limitation.</li>
+<li><strong>Diagnostic sequence (3 minutes):</strong> the instructor injects one prepared,
+   bounded fault. The student preserves the symptom, states falsifiable
+   hypotheses, and chooses one discriminating test before changing state.</li>
+<li><strong>Recovery or rollback (2 minutes):</strong> the student performs or precisely
+   specifies the safe bounded action, known-good identity, stop condition, and
+   verification test.</li>
+<li><strong>Limitations and ownership (1-3 minutes):</strong> the student states one residual
+   risk, their personal contribution, and any AI-assisted work relevant to the
+   selected artifact.</li>
+</ol>
+<p>The instructor may provide a command reference sheet. A student earns credit
+for a sound diagnostic path even when the fault cannot be fully repaired in the
+available time. Unsafe improvisation, unsupported certainty, and concealed
+limitations reduce the score.</p>
+<h2 id="prepared-fault-bank">Prepared fault bank</h2>
+<p>Use only a disposable copy of the student’s laptop/cloud stack or an instructor-owned replica. Confirm the selected Docker context before any mutation.</p>
+<ul>
+<li>Wrong host port or unexpected port collision.</li>
+<li><code>delivery-api</code> points to a non-existent database hostname.</li>
+<li>PostgreSQL is running but not ready.</li>
+<li>Secret file is missing or has unusable permissions.</li>
+<li>API filesystem write attempted under <code>read_only</code>.</li>
+<li>Health path is correct but readiness path is misconfigured.</li>
+<li>New image is healthy but reports the wrong Git SHA.</li>
+<li>New image fails smoke tests and requires rollback.</li>
+<li>Named volume is absent from a proposed Compose change.</li>
+<li>Proxy is healthy internally but bound to the wrong host interface.</li>
+</ul>
+<p>Do not inject destructive volume deletion, credential disclosure, public Docker
+API exposure, or faults outside the allocated environment.</p>
+<h2 id="instructor-consistency">Instructor consistency</h2>
+<ul>
+<li>Draw the claim and fault categories randomly from the same bank across all
+  four TD groups.</li>
+<li>Use the four 5-point criteria in <code>PROJECT_RUBRIC.md</code>.</li>
+<li>Record concise evidence for each awarded score.</li>
+<li>Calibrate both instructors on at least three sample defenses before final
+  grading.</li>
+<li>Provide reasonable accommodations without changing the learning outcome.</li>
+</ul>
+<h2 id="scoring-contract-20-points">Scoring contract - 20 points</h2>
+<p>This is the same four-criterion contract published in <code>PROJECT_RUBRIC.md</code> and
+used in the instructor record. Each criterion is scored out of 5. Four core
+points assess the mandatory behavior; one depth point rewards precise
+mechanism, falsification, or judgment after the core gate passes.</p>
+<table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th style="text-align: right;">Core</th>
+<th style="text-align: right;">Depth</th>
+<th style="text-align: right;">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Explains one selected claim from definition through evidence (<code>claim-trace</code>)</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>Uses a disciplined symptom → hypothesis → test sequence (<code>diagnostic-sequence</code>)</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>Performs or specifies safe recovery and rollback (<code>recovery-rollback</code>)</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>States limitations, residual risk, and personal contribution honestly (<code>limitations-ownership</code>)</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td style="text-align: right;"><strong>16</strong></td>
+<td style="text-align: right;"><strong>4</strong></td>
+<td style="text-align: right;"><strong>20</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Depth is zero for a criterion whose mandatory core behavior is not
+demonstrated. Consultation of the submitted runbook or command cards does not
+reduce the score; the defense assesses reasoning and safe action, not recall.</p>
+<h2 id="stop-conditions">Stop conditions</h2>
+<p>Stop the practical action and move to verbal reasoning if the student is about
+to expose a credential, delete a persistent volume, operate outside the selected disposable
+runtime, or execute a command with an unresolved destructive target.</p></main><footer>Author &amp; Course Lead — Badr Tajini · ESILV · 2026–2027</footer></body></html>

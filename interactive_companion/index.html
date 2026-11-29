@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="An offline, interactive field guide to DevOps Foundations with Docker. Six chapters, worked explanations and conceptual simulations."
+    />
+    <title>The Delivery Field Guide · Docker DevOps Foundations</title>
+    <link rel="stylesheet" href="../premium_experience.css" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="../learning_models.css" />
+    <script src="../course_data.js" defer></script>
+    <script src="../premium_experience.js" defer></script>
+    <script src="../learning_models.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#reading">Skip to the chapter</a>
+    <header class="masthead">
+      <a
+        class="wordmark"
+        href="#welcome"
+        aria-label="The Delivery Field Guide, introduction"
+        ><span class="brand-symbol" aria-hidden="true">d<span>·</span></span
+        ><span>THE DELIVERY<br />FIELD GUIDE</span></a
+      >
+      <p class="edition">
+        ESILV · 2026–2027<br /><span>DevOps Foundations with Docker</span>
+      </p>
+      <nav class="utility-links" aria-label="Course routes">
+        <a href="../course_home/index.html">Course home</a>
+        <a href="../lab_portal/index.html">Lab portal</a>
+        <a href="../reading/README.html">E-book</a>
+        <a href="../project_portal/index.html">Project portal</a>
+      </nav>
+      <span class="offline-badge"
+        ><span aria-hidden="true">●</span> Offline companion</span
+      >
+    </header>
+    <div data-course-world-bar></div>
+    <div class="book-layout">
+      <aside class="sidebar" aria-label="Guide navigation">
+        <div class="sidebar-inner">
+          <label class="search-label" for="search">Find a concept</label>
+          <div class="search-field">
+            <span aria-hidden="true">⌕</span
+            ><input
+              id="search"
+              type="search"
+              placeholder="Try “digest” or “readiness”…"
+              autocomplete="off"
+            />
+          </div>
+          <div id="search-results" aria-live="polite"></div>
+          <nav aria-label="Chapters">
+            <p class="eyebrow">YOUR FIELD GUIDE</p>
+            <ol id="chapter-list"></ol>
+          </nav>
+          <div class="progress-card">
+            <div>
+              <span>Your reading</span
+              ><strong id="progress-count">0 / 6</strong>
+            </div>
+            <progress
+              id="progress"
+              max="6"
+              value="0"
+              aria-label="Chapters marked as read"
+            ></progress>
+            <p>
+              Private to this browser. Reading progress is not assessment
+              evidence.
+            </p>
+          </div>
+          <a class="support-link" href="../reading/student_support/student_journey.html"
+            >The authoritative student journey
+            <span aria-hidden="true">↗</span></a
+          >
+          <div class="support-routes" aria-label="Course route portals">
+            <a href="../lab_portal/index.html">Open the lab portal <span aria-hidden="true">↗</span></a>
+            <a href="../project_portal/index.html">Open the project portal <span aria-hidden="true">↗</span></a>
+          </div>
+          <button id="reset-progress" class="text-button" type="button">
+            Reset my local progress
+          </button>
+          <p id="storage-status" class="storage-status" role="status"></p>
+        </div>
+      </aside>
+      <main id="reading" tabindex="-1">
+        <div id="chapter-content"></div>
+        <footer class="book-footer">
+          <p>
+            <strong>Built for thinking, then doing.</strong><br />This guide
+            supports the six CM/TD pairs. The lab instructions, course contract
+            and selected laptop or own-cloud environment guide your practical work.
+          </p>
+          <p>
+            No account. No tracking. No real Docker commands run here.<br /><a
+              href="../reading/README.html"
+              >How this companion works</a
+            >
+            ·
+            <button id="print-chapter" class="text-button" type="button">
+              Print this chapter
+            </button>
+          </p>
+          <p class="author-credit">
+            Author &amp; Course Lead — Badr Tajini · ESILV · 2026–2027
+          </p>
+        </footer>
+      </main>
+    </div>
+    <dialog id="reset-dialog" aria-labelledby="reset-title">
+      <h2 id="reset-title">Start a fresh reading record?</h2>
+      <p>
+        This clears only this guide’s chapter progress in this browser. It does
+        not change your files, lab work, quizzes or course submission.
+      </p>
+      <div class="dialog-actions">
+        <button id="cancel-reset" type="button">Keep my progress</button
+        ><button id="confirm-reset" class="primary-button" type="button">
+          Reset local progress
+        </button>
+      </div>
+    </dialog>
+    <noscript
+      ><div class="noscript">
+        <h1>JavaScript is required for the interactive guide.</h1>
+        <p>
+          The printable lecture PDFs and the student journey remain available
+          without JavaScript.
+        </p>
+        <p>
+          <a href="../reading/student_support/student_journey.html">Open the student journey</a> ·
+          <a
+            href="../1_cm/final/Docker_DevOps_Foundations_Course_Overview.pdf"
+            >Open the course overview PDF</a
+          >
+        </p>
+      </div></noscript
+    >
+  </body>
+</html>

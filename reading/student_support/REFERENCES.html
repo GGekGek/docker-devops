@@ -1,0 +1,41 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="author" content="Badr Tajini"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Docker DevOps Foundations — References</title><style>
+:root{color-scheme:light}*{box-sizing:border-box}body{margin:0;background:#f5f1e7;color:#153047;font:18px/1.6 Arial,sans-serif}
+header,main,footer{max-width:1000px;margin:auto;padding:24px}header{border-bottom:1px solid #c7ccc9;display:flex;gap:24px;flex-wrap:wrap}
+a{color:#18638a;text-underline-offset:3px}main{background:#fffdf7}h1,h2,h3{font-family:Georgia,serif;line-height:1.2;scroll-margin-top:20px}h1{font-size:clamp(30px,5vw,46px)}h2{margin-top:42px}pre{padding:18px;background:#edf1ef;overflow:auto;font-size:15px;line-height:1.5}code{overflow-wrap:anywhere}pre code{overflow-wrap:normal}table{border-collapse:collapse;width:100%;font-size:16px;display:block;overflow:auto}th,td{padding:10px;border-bottom:1px solid #ccd4d3;text-align:left;vertical-align:top}th{background:#e2edf0}blockquote{margin:20px 0;padding-left:20px;border-left:4px solid #b87911}footer{font-size:14px;color:#53636e}img,svg{max-width:100%}@media(max-width:600px){header,main,footer{padding:18px}body{font-size:17px}}@media print{body,main{background:white}header{display:none}pre{white-space:pre-wrap;overflow-wrap:anywhere}}
+</style></head><body><header><a href="../../course_home/index.html">Course Home</a><a href="../../lab_portal/index.html">Lab Portal</a><a href="../../project_portal/index.html">Project Portal</a></header><main><h1 id="docker-devops-foundations-references">Docker DevOps Foundations — References</h1>
+<ul>
+<li><strong>Author &amp; Course Lead — Badr Tajini</strong></li>
+<li><strong>ESILV · 2026–2027</strong></li>
+<li><strong>Links checked:</strong> 2026-09-21</li>
+</ul>
+<p>These official references explain the words and behaviors used in the course.
+They supplement the lab briefs. The course's locked versions, commands and
+access rules remain the authority for assessed work; do not install a floating
+<code>latest</code> release because a documentation page shows one.</p>
+<h2 id="docker-and-compose">Docker and Compose</h2>
+<ul>
+<li><a href="https://docs.docker.com/engine/install/ubuntu/">Install Docker Engine on Ubuntu</a> — official Engine installation, supported Ubuntu releases and host-firewall warnings. The course uses its locked Ubuntu 24.04 amd64 host contract.</li>
+<li><a href="https://docs.docker.com/compose/install/">Install Docker Compose</a> — the Linux Compose plugin is the course path when Engine and the CLI are installed. The standalone binary is documented as legacy.</li>
+<li><a href="https://docs.docker.com/reference/compose-file/">Compose file reference</a> — syntax for the <code>compose.yaml</code> that you inspect and test in the labs.</li>
+<li><a href="https://docs.docker.com/compose/trust-model/">Trust model for Compose files</a> — a Compose file is executable input. Review the complete output of <code>docker compose config</code> before running an unfamiliar file.</li>
+<li><a href="https://docs.docker.com/reference/compose-file/secrets/">Compose secrets reference</a> and <a href="https://docs.docker.com/compose/how-tos/use-secrets/">Manage secrets securely in Compose</a> — secrets are granted per service and mounted as files under <code>/run/secrets/</code>. Never commit or print a secret value.</li>
+</ul>
+<h2 id="open-standards">Open standards</h2>
+<ul>
+<li><a href="https://github.com/opencontainers/runtime-spec/releases/tag/v1.3.0">OCI Runtime Specification v1.3.0</a> — versioned runtime and lifecycle vocabulary.</li>
+<li><a href="https://github.com/opencontainers/image-spec/releases/tag/v1.1.1">OCI Image Specification v1.1.1</a> — manifests, configurations, descriptors and layers.</li>
+<li><a href="https://github.com/opencontainers/distribution-spec/releases/tag/v1.1.1">OCI Distribution Specification v1.1.1</a> — the registry distribution API used when discussing image push and pull.</li>
+<li><a href="https://slsa.dev/spec/v1.2/">SLSA Specification v1.2</a> — provenance, attestations, tracks and levels. A course evidence pack is not automatically SLSA-conformant.</li>
+</ul>
+<h2 id="security-and-delivery-practice">Security and delivery practice</h2>
+<ul>
+<li><a href="https://csrc.nist.gov/pubs/sp/800/190/final">NIST SP 800-190: Application Container Security Guide</a> — a government security guide published in 2017. Use it for threat and control vocabulary; use Docker's current documentation for command behavior.</li>
+<li><a href="https://dora.dev/capabilities/continuous-integration/">DORA: Continuous integration</a> — frequent integration into the shared mainline, quick automated feedback and prompt repair of a broken build.</li>
+<li><a href="https://dora.dev/capabilities/continuous-delivery/">DORA: Continuous delivery</a> — keeping software deployable and releasable on demand; this is different from automatically deploying every change.</li>
+<li><a href="https://dora.dev/research/2025/dora-report/">DORA Research: 2025</a> — public overview of the State of AI-assisted Software Development report. The detailed report download may request contact details; the course relies only on the public overview and makes no claim about unretrieved full text.</li>
+</ul>
+<h2 id="reading-rule">Reading rule</h2>
+<p>These links were checked on the date above and may change. Read the exact
+section needed for a lab and keep a static, course-provided route if an
+external page is unavailable. No external graphics, code or report pages are
+copied into the course. Links are provided for attribution and further study.</p></main><footer>Author &amp; Course Lead — Badr Tajini · ESILV · 2026–2027</footer></body></html>

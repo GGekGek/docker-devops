@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="Badr Tajini" name="author"/><title>TD2 — Build our application image · Docker DevOps Foundations</title><link href="../premium_portal.css" rel="stylesheet"/><link href="../premium_experience.css" rel="stylesheet"/><link href="../learning_models.css" rel="stylesheet"/><link href="../premium_journeys.css" rel="stylesheet"/><script defer="" src="../course_data.js"></script><script defer="" src="../premium_experience.js"></script><script defer="" src="../learning_models.js"></script><script defer="" src="../premium_journeys.js"></script></head><body class="portal-page v5-page lab-journey-page" data-world="laptop"><a class="skip-link" href="#main">Skip to content</a><header class="portal-topbar v5-topbar"><a class="portal-brand" href="../course_home/index.html"><span aria-hidden="true" class="portal-mark">d</span><span>DOCKER<br/>DEVOPS FOUNDATIONS</span></a><span class="course-credit">Badr Tajini · ESILV · 2026–2027</span><nav aria-label="Course tools" class="portal-nav"><a href="../interactive_companion/index.html">Companion</a><a href="index.html">Labs</a><a href="../project_portal/index.html">Project</a><a href="../reading/README.html">E-book</a></nav></header><main class="portal-main v5-main" id="main"><div class="lab-journey" data-lab-id="TD02" data-lab-journey=""><div class="lab-world"><section aria-label="Your learning environment" class="world-strip"><div class="world-selector"><button aria-pressed="true" data-world-select="laptop" type="button">My Laptop</button><button aria-pressed="false" data-world-select="remote" type="button">Remote / Cloud</button><button aria-pressed="false" data-world-select="engineer" type="button">Engineer reference</button></div>
+<div class="world-panel" data-world-panel="laptop"><span class="world-symbol">⌘</span><div><strong>My Laptop / local terminal</strong><details><summary>Execution guidance</summary><p>Type in your project folder on your laptop. Open its local browser. Docker Desktop uses a local Linux VM; no SSH is needed.</p></details></div></div>
+<div class="world-panel" data-world-panel="remote" hidden=""><span class="world-symbol">↗</span><div><strong>Remote / Cloud / SSH terminal on your own Ubuntu</strong><details><summary>Execution guidance</summary><p>After SSH, your shell is on the server. Use the laptop’s SSH tunnel to reach the server’s loopback service. Same lab, different host.</p></details></div></div>
+<div class="world-panel" data-world-panel="engineer" hidden=""><span class="world-symbol">◈</span><div><strong>Badr’s Hades reference / no student access</strong><details><summary>Reference evidence boundary</summary><p>A sanitized engineering walkthrough, not a live connection. Historical TD1/TD2 local observations; registry and TD3–TD6 Hades replay remain unexecuted.</p></details><button data-return-work="" type="button">Return to my own work</button></div></div>
+<a class="setup-link" href="SETUP.html">Environment setup ↗</a></section></div><nav aria-label="Lab sequence" class="lab-course-rail"><a data-world-href="" href="TD00.html">TD0</a><a data-world-href="" href="TD01.html">TD1</a><a aria-current="page" data-world-href="" href="TD02.html">TD2</a><a data-world-href="" href="TD03.html">TD3</a><a data-world-href="" href="TD04.html">TD4</a><a data-world-href="" href="TD05.html">TD5</a><a data-world-href="" href="TD06.html">TD6</a><a data-world-href="" href="../project_portal/index.html">Final project</a></nav><div class="lab-layout"><div class="lab-primary-navigation"><label class="lab-section-picker">Current section<select aria-label="Choose lab section" data-section-picker=""><option value="where-am-i">01 / Where am I?</option><option value="mission">02 / Today's mission</option><option value="architecture">03 / Final architecture image</option><option value="environment">04 / My environment</option><option value="work">05 / Step-by-step work</option><option value="checkpoint">06 / Live checkpoint</option><option value="project">07 / What changed in my project</option><option value="engineer">08 / Engineer Mode</option><option value="help">09 / Help</option></select></label><nav aria-label="Sections of this lab" class="lab-section-nav"><a aria-controls="where-am-i" data-section-link="where-am-i" href="#where-am-i"><i aria-hidden="true" data-section-status="">○</i><span>01</span>Where am I?</a><a aria-controls="mission" data-section-link="mission" href="#mission"><i aria-hidden="true" data-section-status="">○</i><span>02</span>Today's mission</a><a aria-controls="architecture" data-section-link="architecture" href="#architecture"><i aria-hidden="true" data-section-status="">○</i><span>03</span>Final architecture image</a><a aria-controls="environment" data-section-link="environment" href="#environment"><i aria-hidden="true" data-section-status="">○</i><span>04</span>My environment</a><a aria-controls="work" data-section-link="work" href="#work"><i aria-hidden="true" data-section-status="">○</i><span>05</span>Step-by-step work</a><a aria-controls="checkpoint" data-section-link="checkpoint" href="#checkpoint"><i aria-hidden="true" data-section-status="">○</i><span>06</span>Live checkpoint</a><a aria-controls="project" data-section-link="project" href="#project"><i aria-hidden="true" data-section-status="">○</i><span>07</span>What changed in my project</a><a aria-controls="engineer" data-section-link="engineer" href="#engineer"><i aria-hidden="true" data-section-status="">○</i><span>08</span>Engineer Mode</a><a aria-controls="help" data-section-link="help" href="#help"><i aria-hidden="true" data-section-status="">○</i><span>09</span>Help</a></nav><p class="lab-navigation-note">✓ visited · ● current · ○ unvisited<br/> Navigation only, not assessment.</p></div><div class="lab-content-column"><section aria-labelledby="where-am-i-heading" class="lab-section lab-opening" data-primary-panel="where-am-i" id="where-am-i"><div class="lab-primary-heading"><p class="lab-eyebrow">TD02 · <span data-primary-context="">My Laptop</span></p><h2 id="where-am-i-heading" tabindex="-1">01 / WHERE AM I?</h2></div><div class="lab-cover-copy"><h1 id="td2-build-our-application-image">TD2 — Build our application image</h1>
+<p><strong>Duration:</strong> 180 minutes. <strong>Assessment:</strong> TD2 contributes 8 course points.</p>
+<div class="lab-source-where"><h2 id="where-are-we-in-the-project">Where are we in the project?</h2>
+<p>TD1 used a ready-made web image and proved its container lifecycle. Today the <strong>same project</strong> gains its own API image from the supplied Flask/Gunicorn application. TD3 will add its PostgreSQL dependency.</p>
+</div><p><strong>This stage adds:</strong> Our own reproducible API image, identified by digest.</p></div><div class="lab-primary-actions"><span></span><a class="lab-step-control lab-step-next" href="#mission">Next: Today's mission →</a></div></section><section aria-labelledby="mission-heading" class="lab-section lab-mission" data-primary-panel="mission" id="mission"><div class="lab-primary-heading"><p class="lab-eyebrow">TD02 · <span data-primary-context="">My Laptop</span></p><h2 id="mission-heading" tabindex="-1">02 / TODAY'S MISSION</h2></div><div class="lab-mission"><h2 id="today-s-mission">Today's mission</h2>
+<p>Build the canonical application image from a controlled context, prove its runtime identity and HTTP behavior, then publish and run the exact GHCR digest when registry access is available.</p>
+</div><div class="lab-primary-actions"><a class="lab-step-control" href="#where-am-i">← Where am I?</a><a class="lab-step-control lab-step-next" href="#architecture">Next: Final architecture image →</a></div></section><section aria-labelledby="architecture-heading" class="lab-section lab-target-architecture" data-primary-panel="architecture" id="architecture"><div class="lab-primary-heading"><p class="lab-eyebrow">TD02 · <span data-primary-context="">My Laptop</span></p><h2 id="architecture-heading" tabindex="-1">03 / FINAL ARCHITECTURE IMAGE</h2></div><figure class="architecture" data-hero-td="2"><img alt="Source and Dockerfile are build inputs. The API image is run and tested before publication. The registry stores the resulting artifact; digest D identifies its exact content." loading="lazy" src="../visual_assets/td_architectures/TD2_ARCHITECTURE/hero.png"/><figcaption><span>TD2 / Source to exact artifact</span><button data-zoom-hero="" type="button">Inspect architecture ↗</button></figcaption></figure><div class="lab-primary-actions"><a class="lab-step-control" href="#mission">← Today's mission</a><a class="lab-step-control lab-step-next" href="#environment">Next: My environment →</a></div></section><section aria-labelledby="environment-heading" class="lab-section lab-environment" data-primary-panel="environment" id="environment"><div class="lab-primary-heading"><p class="lab-eyebrow">TD02 · <span data-primary-context="">My Laptop</span></p><h2 id="environment-heading" tabindex="-1">04 / MY ENVIRONMENT</h2></div><div aria-label="Student execution environment" class="world-selector" role="group"><button data-world-select="laptop" type="button">My Laptop</button><button data-world-select="remote" type="button">My Own Cloud</button></div><div class="lab-environment-grid"><div class="lab-prereqs"><details open=""><summary>Before you start</summary><div class="lab-prereq-source"><h2>Before you start</h2>
+<p>Use your copy of the supplied project starter. It contains the Flask API, <code>wsgi.py</code>, locked requirements, a partially completed <code>Dockerfile</code>, a partially completed <code>.dockerignore</code>, and <code>scripts/course-env.sh</code>. The <code>STUDENT-TASK(TD02)</code> markers identify work for you to finish. Keep the source, lock and course version files together. You need Git, Python 3, curl and Docker; the <a href="SETUP.html">setup page</a> covers the environment and your private project repository. Keep one Bash terminal open for variables you create during the build and registry steps.</p>
+<h3>My Laptop</h3>
+<p>Run Docker commands in your local project-root Bash terminal. On Windows, use Ubuntu under WSL2 with Docker Desktop integration. Browse <code>http://127.0.0.1:8080/healthz</code> after running your image.</p>
+<h3>My Own Cloud</h3>
+<p>SSH to your own Ubuntu server and run the same work from its copy of your project. The Docker Engine and <code>127.0.0.1:8080</code> endpoint are on that server. For a laptop browser, use a separate laptop terminal with <code>ssh -N -o ExitOnForwardFailure=yes -L 127.0.0.1:8080:127.0.0.1:8080 your-user@your-server</code>. Keep provider ingress limited to SSH.</p>
+<p>Engineer Mode explains VPS context without giving you Badr's finished build definition.</p>
+</div></details></div><div class="lab-execution"><div aria-label="Execution context" class="lab-context-cards">
+<div class="lab-context-card" data-execution-note="laptop"><span aria-hidden="true" class="lab-context-icon">⌘</span><div><strong>My Laptop</strong><p>Type in your local Bash terminal. Docker runs on your laptop or inside Docker Desktop’s Linux VM. Open browser checks on your laptop.</p></div></div>
+<div class="lab-context-card" data-execution-note="remote"><span aria-hidden="true" class="lab-context-icon">↗</span><div><strong>My Own Cloud</strong><p>After SSH, type Docker commands in your own Ubuntu server’s terminal. For browser checks, use a separate laptop terminal for the SSH tunnel. The server’s localhost and your laptop’s localhost are different.</p></div></div>
+<p class="lab-engineer-context" data-engineer-context="" hidden="">Engineer Mode is Badr’s sanitized Hades reference. Students do not log in to Hades. Use your own laptop or server for the lab commands.</p>
+</div><a class="lab-setup-link" data-world-href="" href="SETUP.html">Check my setup and tunnel instructions <span aria-hidden="true">↗</span></a></div></div><div class="lab-primary-actions"><a class="lab-step-control" href="#architecture">← Final architecture image</a><a class="lab-step-control lab-step-next" href="#work">Next: Step-by-step work →</a></div></section><section aria-labelledby="work-heading" class="lab-section lab-work" data-primary-panel="work" id="work"><div class="lab-primary-heading"><p class="lab-eyebrow">TD02 · <span data-primary-context="">My Laptop</span></p><h2 id="work-heading" tabindex="-1">05 / STEP-BY-STEP WORK</h2></div><div class="lab-work-intro"><div><p class="lab-eyebrow">05 / STEP-BY-STEP WORK</p><h2>Do the work, one step at a time.</h2><p>Follow the commands in order. Keep the same terminal open so values from earlier steps remain available.</p></div><div class="lab-progress-card"><strong data-progress-count="">0/5</strong><span>steps self-marked</span><div class="lab-progress-track"><span data-progress-fill=""></span></div><small>Stored only in this browser; no Docker or grading check runs here.</small><button data-progress-reset="" type="button">Reset my markers</button></div></div>
+<div aria-label="Choose a lab step" class="lab-stepper" role="group"><button aria-controls="step-1" aria-current="step" class="lab-step-tab" data-step-target="1" type="button"><span class="lab-step-number">01</span><span class="lab-step-tab-title">Complete the image definition · 30 minutes</span><span aria-hidden="true" class="lab-step-dot"></span></button><button aria-controls="step-2" aria-current="false" class="lab-step-tab" data-step-target="2" type="button"><span class="lab-step-number">02</span><span class="lab-step-tab-title">Build twice and inspect source identity · 35 minutes</span><span aria-hidden="true" class="lab-step-dot"></span></button><button aria-controls="step-3" aria-current="false" class="lab-step-tab" data-step-target="3" type="button"><span class="lab-step-number">03</span><span class="lab-step-tab-title">Run the candidate and test its HTTP contract · 30 minutes</span><span aria-hidden="true" class="lab-step-dot"></span></button><button aria-controls="step-4" aria-current="false" class="lab-step-tab" data-step-target="4" type="button"><span class="lab-step-number">04</span><span class="lab-step-tab-title">Publish and test an immutable registry reference · 55 minutes</span><span aria-hidden="true" class="lab-step-dot"></span></button><button aria-controls="step-5" aria-current="false" class="lab-step-tab" data-step-target="5" type="button"><span class="lab-step-number">05</span><span class="lab-step-tab-title">Check and hand off to TD3 · 30 minutes</span><span aria-hidden="true" class="lab-step-dot"></span></button></div>
+<div class="lab-step-panels"><section aria-label="Step 1: Step 1 — Use the complete source and exact image definition · 30 minutes" class="lab-step-panel" data-step-panel="1" id="step-1">
+<div class="lab-step-panel-head"><span class="lab-step-panel-index">STEP 01 / 05</span><label class="lab-self-mark"><input data-step-reviewed="1" type="checkbox"/> I reviewed this step</label></div>
+<div class="lab-step-source"><h2>Step 1 — Complete the image definition · 30 minutes</h2>
+<p>Read the starter <code>Dockerfile</code>, <code>.dockerignore</code>, <code>wsgi.py</code> and locked <code>requirements.txt</code>. Finish the marked Dockerfile tasks: install hash-locked dependencies in a builder, use a separate runtime stage, copy only runtime dependencies and the supplied API files, select UID/GID 10001, add version/source/revision OCI labels, expose the API's port 8000, provide a bounded <code>/healthz</code> check, and start Gunicorn with <code>wsgi:application</code> in exec form. Complete <code>.dockerignore</code> so Git metadata, credentials, local environments, caches, tests and evidence stay out of the build context. Keep the approved digest-pinned base. Review <code>docker build --help</code> and Dockerfile reference syntax as needed. Inspect both files before building; remove the TD2 task markers only after you have implemented and explained each item.</p>
+</div>
+<div class="lab-step-actions"><span></span><button class="lab-step-control lab-step-next" data-step-target="2" type="button">Next step →</button></div>
+</section><section aria-label="Step 2: Step 2 — Build twice and inspect source identity · 35 minutes" class="lab-step-panel" data-step-panel="2" id="step-2">
+<div class="lab-step-panel-head"><span class="lab-step-panel-index">STEP 02 / 05</span><label class="lab-self-mark"><input data-step-reviewed="2" type="checkbox"/> I reviewed this step</label></div>
+<div class="lab-step-source"><h2>Step 2 — Build twice and inspect source identity · 35 minutes</h2>
+<p>Commit the completed definition and record the full Git SHA with <code>git rev-parse HEAD</code>. Build the same source twice with <code>docker build</code>, passing your version, Git SHA and repository URL as build arguments. Save both build logs under <code>evidence/TD02/</code> and compare which steps used cache. Inspect the resulting image's configured user, OCI revision/source labels and health check. A tag helps find the candidate; your recorded source SHA explains which commit it represents. If build fails, keep the first error and check the locked dependency install and the <code>wsgi:application</code> target.</p>
+<p>Use this build invocation <strong>after completing your own Dockerfile</strong>. It exercises
+your definition; it does not supply it. Repeat the same build with a different log
+filename to compare cache behavior.</p>
+<pre><code class="language-bash">set -o pipefail
+. scripts/course-env.sh
+release_sha="$(git rev-parse HEAD)"
+local_image="delivery-api:$release_sha"
+read -r -p 'Your repository web URL: ' source_url
+mkdir -p evidence/TD02
+docker build --platform "$COURSE_IMAGE_PLATFORM" --progress=plain \
+  --build-arg "PYTHON_IMAGE=$PYTHON_IMAGE" --build-arg "GIT_SHA=$release_sha" \
+  --build-arg APP_VERSION=0.2.0 --build-arg "SOURCE_URL=$source_url" \
+  --tag "$local_image" . 2&gt;&amp;1 | tee evidence/TD02/build-first.txt
+docker image inspect "$local_image" --format '{{.Config.User}} {{json .Config.Labels}}'
+</code></pre>
+</div>
+<div class="lab-step-actions"><button class="lab-step-control" data-step-target="1" type="button">← Previous step</button><button class="lab-step-control lab-step-next" data-step-target="3" type="button">Next step →</button></div>
+</section><section aria-label="Step 3: Step 3 — Run the candidate and test health, version and absent-database readiness · 30 minutes" class="lab-step-panel" data-step-panel="3" id="step-3">
+<div class="lab-step-panel-head"><span class="lab-step-panel-index">STEP 03 / 05</span><label class="lab-self-mark"><input data-step-reviewed="3" type="checkbox"/> I reviewed this step</label></div>
+<div class="lab-step-source"><h2>Step 3 — Run the candidate and test its HTTP contract · 30 minutes</h2>
+<p>Run your image as <code>td02-api</code> with only host loopback port 8080 mapped to container port 8000. Use a TD02 label so cleanup is bounded. The supplied app requires a password field to start. For this database-absent test only, pass <code>--env POSTGRES_PASSWORD=unused-td02-placeholder</code> to your run command. This is an explicitly unused example value, not a credential. TD3 replaces it with a protected file secret; never use a real password in a run argument. PostgreSQL is intentionally absent today. Request <code>/healthz</code>, <code>/version</code> and <code>/readyz</code> with curl, saving status codes and bodies. For example, once the container is running:</p>
+<pre><code class="language-bash">curl --include http://127.0.0.1:8080/healthz
+curl --include http://127.0.0.1:8080/version
+curl --include http://127.0.0.1:8080/readyz
+</code></pre>
+<p>Expect liveness to succeed, version to report the image's Git SHA, and readiness to report a non-ready HTTP response until TD3 supplies PostgreSQL. Inspect the container user, logs and port binding when any result differs.</p>
+</div>
+<div class="lab-step-actions"><button class="lab-step-control" data-step-target="2" type="button">← Previous step</button><button class="lab-step-control lab-step-next" data-step-target="4" type="button">Next step →</button></div>
+</section><section aria-label="Step 4: Step 4 — Publish, resolve the digest, and run that exact content · 55 minutes" class="lab-step-panel" data-step-panel="4" id="step-4">
+<div class="lab-step-panel-head"><span class="lab-step-panel-index">STEP 04 / 05</span><label class="lab-self-mark"><input data-step-reviewed="4" type="checkbox"/> I reviewed this step</label></div>
+<div class="lab-step-source"><h2>Step 4 — Publish and test an immutable registry reference · 55 minutes</h2>
+<p>Use your own private project repository and package namespace. Authenticate to GHCR without putting a token in a shell argument, file or screenshot. Tag the tested candidate with its full Git SHA, push it, resolve the registry <code>@sha256:</code> digest, then pull and run by that digest. Repeat the version request and compare its Git SHA with your saved build revision. Record the observed registry reference in <code>release.env</code> as <code>DELIVERY_API_IMAGE=ghcr.io/...@sha256:...</code>; never substitute a local image ID or mutable tag for the registry digest. If access is unavailable, mark this gate BLOCKED with the redacted error and keep the local tests; do not claim a published digest.</p>
+<p>These commands teach the registry mechanics for <strong>your tested image</strong>. Set the
+namespace to your own lower-case GitHub owner/repository, not a course account.
+First read the block, then run it in the same Bash terminal as your local build.</p>
+<pre><code class="language-bash">read -r -p 'Your GitHub username: ' GHCR_USERNAME
+read -r -p 'Your lower-case owner/repository: ' PROJECT_REPOSITORY
+registry_image="ghcr.io/$PROJECT_REPOSITORY/delivery-api"
+(
+  set -euo pipefail
+  set +x
+  ghcr_endpoint="$(docker context inspect "$(docker context show)" --format '{{.Endpoints.docker.Host}}')"
+  case "$ghcr_endpoint" in unix://*) ;; *) echo 'Stop: use the intended local Engine'; exit 1;; esac
+  export DOCKER_HOST="$ghcr_endpoint"
+  unset DOCKER_CONTEXT
+  export DOCKER_CONFIG="$(mktemp -d)"
+  trap 'unset ghcr_token; docker logout ghcr.io &gt;/dev/null 2&gt;&amp;1 || true; rm -f -- "$DOCKER_CONFIG/config.json"; rmdir -- "$DOCKER_CONFIG"' EXIT
+  read -r -s -p 'GHCR package-write token: ' ghcr_token
+  printf '\n'
+  printf '%s' "$ghcr_token" | docker login ghcr.io --username "$GHCR_USERNAME" --password-stdin
+  unset ghcr_token
+  docker tag "$local_image" "$registry_image:$release_sha"
+  docker push "$registry_image:$release_sha" 2&gt;&amp;1 | tee evidence/TD02/push.txt
+  docker pull "$registry_image:$release_sha"
+  docker image inspect "$registry_image:$release_sha" --format '{{json .RepoDigests}}'
+  read -r -p 'Paste your observed ghcr.io/...@sha256:... coordinate: ' digest_ref
+  case "$digest_ref" in ghcr.io/*@sha256:*) ;; *) echo 'Expected your observed registry digest'; exit 1;; esac
+  docker pull "$digest_ref" 2&gt;&amp;1 | tee evidence/TD02/pull-digest.txt
+  printf 'DELIVERY_API_IMAGE=%s\n' "$digest_ref" &gt; release.env
+)
+</code></pre>
+<p>Package-write authentication must be yours and authorized for that namespace.
+The block keeps registry login in a temporary directory and does not expose the
+token. If it fails, preserve the redacted error; do not create release.env with a
+made-up digest. Next run your image by the observed digest and repeat the HTTP
+checks from Step 3. After the temporary login closes, a fresh private pull needs a
+new authorized login. Existing local images remain available for your test.</p>
+</div>
+<div class="lab-step-actions"><button class="lab-step-control" data-step-target="3" type="button">← Previous step</button><button class="lab-step-control lab-step-next" data-step-target="5" type="button">Next step →</button></div>
+</section><section aria-label="Step 5: Step 5 — Check the result and leave the project ready for TD3 · 30 minutes" class="lab-step-panel" data-step-panel="5" id="step-5">
+<div class="lab-step-panel-head"><span class="lab-step-panel-index">STEP 05 / 05</span><label class="lab-self-mark"><input data-step-reviewed="5" type="checkbox"/> I reviewed this step</label></div>
+<div class="lab-step-source"><h2>Step 5 — Check and hand off to TD3 · 30 minutes</h2>
+<p>Remove only your labelled temporary <code>td02-api</code> container. Keep the tested local image, actual build logs, HTTP results and digest evidence. Compare the image revision with the <code>/version</code> response and, if Step 4 succeeded, the digest-run response. Write the result and any BLOCKED gate in <code>evidence/TD02/OBSERVATIONS.md</code>. Commit the non-secret <code>release.env</code> only when it contains an actual registry digest. TD3 will attach this same API image to PostgreSQL.</p>
+</div>
+<div class="lab-step-actions"><button class="lab-step-control" data-step-target="4" type="button">← Previous step</button><a class="lab-step-control lab-step-next" href="#checkpoint">Open checkpoint →</a></div>
+</section></div><div class="lab-primary-actions"><a class="lab-step-control" href="#environment">← My environment</a><a class="lab-step-control lab-step-next" href="#checkpoint">Next: Live checkpoint →</a></div></section><section aria-labelledby="checkpoint-heading" class="lab-section lab-checkpoint" data-primary-panel="checkpoint" id="checkpoint"><div class="lab-primary-heading"><p class="lab-eyebrow">TD02 · <span data-primary-context="">My Laptop</span></p><h2 id="checkpoint-heading" tabindex="-1">06 / LIVE CHECKPOINT</h2></div><p class="lab-checkpoint-intro">Run the source checks in your terminal, then compare your observations. Browser markers are your own record, not a verification result.</p><div class="lab-checkpoint-source"><h2>Check it</h2>
+<p>Inspect your <code>Dockerfile</code> and <code>.dockerignore</code>: no TD2 task marker remains, the pinned base and locked install are present, the runtime user is non-root, and the build context excludes secrets and evidence. Use <code>docker image inspect</code> to compare the user, OCI source revision and health check with your intended definition. Compare the saved <code>/healthz</code>, <code>/version</code> and <code>/readyz</code> status codes with actual JSON; readiness should be non-ready without PostgreSQL. Confirm <code>td02-api</code> has been removed. If you published, inspect <code>release.env</code> and pull/run by the observed <code>@sha256:</code> digest before claiming a registry pass. Review your saved build, HTTP and registry observations; only actual command output can support a PASS claim.</p>
+</div><p aria-live="polite" class="lab-check-status" data-check-status=""></p><div class="lab-primary-actions"><a class="lab-step-control" href="#work">← Step-by-step work</a><a class="lab-step-control lab-step-next" href="#project">Next: What changed in my project →</a></div></section><section aria-labelledby="project-heading" class="lab-section lab-project-addition" data-primary-panel="project" id="project"><div class="lab-primary-heading"><p class="lab-eyebrow">TD02 · <span data-primary-context="">My Laptop</span></p><h2 id="project-heading" tabindex="-1">07 / WHAT CHANGED IN MY PROJECT</h2></div><div class="lab-project-content"><h2 id="what-did-we-add-to-the-project">What did we add to the project?</h2>
+<p><strong>Before:</strong> a ready-made TD1 web image. <strong>This TD added:</strong> the supplied API source packaged by the canonical multi-stage Dockerfile, non-root runtime, Git/OCI identity, and a GHCR digest when published. <strong>After:</strong> the temporary API container is removed; the tested image and <code>release.env</code> remain. <strong>Next:</strong> TD3 supplies PostgreSQL, a secret file and persistent state.</p>
+<a class="lab-project-link" data-world-href="" href="../project_portal/index.html#stage-2">See the evolving project architecture ↗</a></div><div class="lab-primary-actions"><a class="lab-step-control" href="#checkpoint">← Live checkpoint</a><a class="lab-step-control lab-step-next" href="#engineer">Next: Engineer Mode →</a></div></section><section aria-labelledby="engineer-heading" class="lab-section lab-engineer" data-primary-panel="engineer" id="engineer"><div class="lab-primary-heading"><p class="lab-eyebrow">TD02 · <span data-primary-context="">My Laptop</span></p><h2 id="engineer-heading" tabindex="-1">08 / ENGINEER MODE</h2></div><p class="lab-reference-boundary"><strong>REAL VPS CONTEXT / NO STUDENT ACCESS TO HADES.</strong> See how this concept looks on a real VPS; perform and justify the assessed work on your own machine.</p><div class="lab-engineer-source"><h2>Engineer Mode</h2>
+<p>On a VPS, the Git checkout, Docker build, local HTTP probes and registry authentication all occur on the remote host. The laptop uses an SSH tunnel only to inspect the loopback HTTP endpoint in a browser. Compare the roles of a Git SHA, a local image ID, a mutable tag and a registry digest before publishing your own image. The instructor release holds Badr's complete Dockerfile and Hades command sequence.</p>
+</div><div class="lab-primary-actions"><a class="lab-step-control" href="#project">← What changed in my project</a><a class="lab-step-control lab-step-next" href="#help">Next: Help →</a></div></section><section aria-labelledby="help-heading" class="lab-section lab-help" data-primary-panel="help" id="help"><div class="lab-primary-heading"><p class="lab-eyebrow">TD02 · <span data-primary-context="">My Laptop</span></p><h2 id="help-heading" tabindex="-1">09 / HELP</h2></div><h2 id="i-m-stuck">I'm stuck</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Check</th>
+<th>First correction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Build reports a missing hash or package</td>
+<td><code>evidence/TD02/build-first.txt</code> and <code>requirements.txt</code></td>
+<td>Restore the supplied locked <code>requirements.txt</code>; rerun the exact build.</td>
+</tr>
+<tr>
+<td>Gunicorn exits</td>
+<td><code>docker logs --tail 50 td02-api</code></td>
+<td>Restore <code>wsgi:application</code> and the TD2 placeholder password field; rebuild and rerun.</td>
+</tr>
+<tr>
+<td><code>/healthz</code> is unreachable</td>
+<td><code>docker ps -a --filter name=td02-api</code> and <code>docker port td02-api</code></td>
+<td>Correct the observed startup or port error; keep host publication on <code>127.0.0.1:8080</code>.</td>
+</tr>
+<tr>
+<td><code>/readyz</code> returns 503</td>
+<td>Read <code>evidence/TD02/readyz.json</code></td>
+<td>This is expected without PostgreSQL; verify it was an HTTP response and <code>/healthz</code> is 200.</td>
+</tr>
+<tr>
+<td>GHCR login, push or digest pull fails</td>
+<td>Read the exact redacted error and inspect package access</td>
+<td>Correct package-write permission/visibility, then rerun Step 4; mark this gate BLOCKED until it succeeds.</td>
+</tr>
+</tbody>
+</table>
+<p>Send only the exact command, redacted error, and <strong>My Laptop</strong> or <strong>My Own Cloud</strong>. Never send your token.</p>
+<details>
+<summary>Assessment details</summary>
+<h3 id="assessment-checklist-100-raw-points-td02-contributes-8-course-points">Assessment checklist (100 raw points; TD02 contributes 8 course points)</h3>
+<table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th style="text-align:right">Core</th>
+<th style="text-align:right">Depth</th>
+<th style="text-align:right">Total</th>
+<th>Core evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Build definition and context control</td>
+<td style="text-align:right">20</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">25</td>
+<td>locked multi-stage build and defensible <code>.dockerignore</code></td>
+</tr>
+<tr>
+<td>Cache/reproducibility reasoning</td>
+<td style="text-align:right">16</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">20</td>
+<td>cold/warm traces and correct invalidation analysis</td>
+</tr>
+<tr>
+<td>Runtime contract</td>
+<td style="text-align:right">20</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">25</td>
+<td>non-root identity, health, readiness-negative and version SHA</td>
+</tr>
+<tr>
+<td>Immutable distribution and evidence</td>
+<td style="text-align:right">24</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">30</td>
+<td>GHCR Git-SHA candidate, digest pull, tests, checksums and no secret</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td style="text-align:right"><strong>80</strong></td>
+<td style="text-align:right"><strong>20</strong></td>
+<td style="text-align:right"><strong>100</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Mutable-only identity, root execution, leaked credentials or an image that cannot pass <code>/healthz</code> is a core failure. Depth is zero for a criterion whose core gate fails; extensions are not assessed until repaired.</p>
+</details>
+<p><a href="TD03.html">Continue to TD3</a>.</p>
+<div class="lab-primary-actions"><a class="lab-step-control" href="#engineer">← Engineer Mode</a><a data-world-href="" href="TD03.html">Continue to TD3 →</a></div></section></div></div></div></main><footer class="portal-footer"><strong>One application. Six labs. One project.</strong> <span>Ask on Discord remotely, or Badr on campus.</span><p data-world-storage-note="">Environment and reading position stay in this browser. They are not assessment evidence.</p></footer><dialog aria-label="Architecture at full size" class="hero-dialog"><button data-close-hero="" type="button">Close ×</button><img alt=""/><a data-full-hero="" rel="noopener" target="_blank">Open full-resolution image · pinch to zoom ↗</a><p></p></dialog><noscript><style>.world-panel[hidden]{display:flex!important}[data-world-select], [data-return-work], [data-zoom-hero]{display:none!important}</style><p class="no-script">Interactive controls need JavaScript. All canonical instructions remain available below or through the course PDFs.</p></noscript></body></html>

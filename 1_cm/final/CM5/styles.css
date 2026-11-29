@@ -1,0 +1,120 @@
+@import url("../_shared/TOKENS.css");
+/* CM5 local layer: shared TOKENS.css supplies the palette and base stage. */
+:root { --warm: var(--caution); }
+.stage .visual { gap: 18px; }
+.flow { gap: 12px; }
+.flow .node { padding: 18px 14px; }
+.flow .node small { margin-top: 7px; }
+.split { gap: 36px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.split > div { min-width: 0; }
+.split > div + div { padding-left: 28px; }
+.card-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.card { min-width: 0; padding: 16px 18px; border: 1px solid var(--line); border-top: 3px solid var(--blue); background: rgba(255,255,255,.52); }
+.card b { display: block; font-size: 24px; line-height: 1.12; color: var(--ink); }
+.card span { display: block; margin-top: 7px; font-size: 19px; line-height: 1.25; color: var(--muted); }
+.big { font-size: clamp(34px, 3.1vw, 58px); overflow-wrap: anywhere; }
+.caption { font-size: 19px; line-height: 1.25; }
+.terminal { font-size: clamp(20px, 1.65vw, 29px); line-height: 1.4; padding: 20px 24px; }
+.terminal-caption { font-size: 18px; margin: 0; }
+.question { max-width: 31ch; }
+.threat-object { display: flex; flex-direction: column; gap: 14px; min-height: 0; }
+.threat-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.threat-tab { padding: 8px 14px; font-size: 20px; border-color: var(--blue); }
+.threat-tab.active { color: var(--paper); background: var(--blue); }
+.threat-live { padding: 16px 18px; background: var(--pale); border: 2px solid var(--blue); }
+.threat-readout { font-family: var(--display); font-size: clamp(25px, 2.2vw, 38px); line-height: 1.1; color: var(--blue); }
+.threat-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
+.threat-grid > div { min-width: 0; padding-top: 10px; border-top: 2px solid var(--line); }
+.threat-grid .label { margin: 0 0 7px; font-size: 18px; }
+.threat-grid strong { display: block; font-size: 24px; line-height: 1.15; font-weight: 600; }
+.threat-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.threat-actions button { font-size: 20px; padding: 7px 12px; }
+.threat-actions .caption { margin: 0 0 0 5px; }
+.threat-static { border: 2px solid var(--line); padding: 14px 16px; font-size: 20px; line-height: 1.35; }
+.break-card, .contingency-card { display: flex; align-items: center; justify-content: center; flex-direction: column; text-align: center; gap: 8px; min-height: 220px; border: 2px solid var(--blue); background: var(--pale); padding: 26px; }
+.contingency-card { border-color: var(--warm); background: #f4e1d6; }
+.break-card .caption, .contingency-card .caption { max-width: 32ch; }
+.private { max-height: 70vh; overflow: auto; }
+.cm5-anchor { display: flex; flex-direction: column; gap: 10px; min-height: 0; width: 100%; }
+.cm5-anchor .anchor-visual { display: block; width: 100%; height: auto; max-height: 400px; min-height: 0; }
+.cm5-anchor .anchor-visual text { font-family: var(--sans); }
+.cm5-anchor .svg-anchor-shell { fill: rgba(255,255,255,.38); stroke: var(--blue); stroke-width: 3; }
+.cm5-anchor .svg-anchor-kicker { font-size: 22px; font-weight: 700; letter-spacing: .1em; fill: var(--blue); }
+.cm5-anchor .svg-anchor-kicker.healthy { fill: var(--healthy); }
+.cm5-anchor .svg-anchor-kicker.caution { fill: var(--caution); }
+.cm5-anchor .svg-anchor-kicker.danger { fill: var(--danger); }
+.cm5-anchor .svg-anchor-title { font-size: 28px; font-weight: 600; fill: var(--ink); }
+.cm5-anchor .svg-anchor-copy { font-size: 20px; fill: var(--muted); }
+.cm5-anchor .svg-anchor-label { font-size: 19px; font-weight: 600; fill: var(--blue); }
+.cm5-anchor .svg-anchor-label.healthy { fill: var(--healthy); }
+.cm5-anchor .svg-anchor-label.caution { fill: var(--caution); }
+.cm5-anchor .svg-anchor-label.danger { fill: var(--danger); }
+.cm5-anchor .svg-anchor-label.inactive { fill: var(--inactive); font-weight: 500; }
+.cm5-anchor .svg-anchor-arrow { fill: none; stroke: var(--blue); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.cm5-anchor .svg-anchor-arrow.healthy { stroke: var(--healthy); }
+.cm5-anchor .svg-anchor-arrow.caution { stroke: var(--caution); }
+.cm5-anchor .svg-anchor-arrow.danger { stroke: var(--danger); }
+.cm5-anchor .svg-causal { transition: opacity .18s ease; }
+.cm5-anchor .svg-causal.is-muted { opacity: .15; }
+.cm5-anchor .svg-anchor-card { stroke-width: 2; }
+.cm5-anchor .svg-anchor-card.architecture { fill: rgba(226,237,240,.72); stroke: var(--blue); }
+.cm5-anchor .svg-anchor-card.verified { fill: rgba(236,247,242,.78); stroke: var(--healthy); }
+.cm5-anchor .svg-anchor-card.caution { fill: rgba(255,248,230,.82); stroke: var(--caution); }
+.cm5-anchor .svg-anchor-card.denied { fill: rgba(250,235,234,.82); stroke: var(--danger); }
+.cm5-anchor .svg-anchor-limit { fill: rgba(255,248,230,.78); stroke: var(--caution); stroke-width: 2; }
+.cm5-anchor .svg-anchor-evidence { stroke-width: 2; }
+.cm5-anchor .svg-anchor-evidence.verified { fill: rgba(236,247,242,.78); stroke: var(--healthy); }
+.cm5-anchor .svg-anchor-evidence.caution { fill: rgba(255,248,230,.82); stroke: var(--caution); }
+.cm5-anchor .anchor-controls { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; }
+.cm5-anchor .anchor-controls button { font-size: 17px; padding: 6px 12px; border-color: var(--blue); }
+.cm5-anchor .anchor-controls button[aria-pressed="true"] { background: var(--pale); border-color: var(--blue); }
+.cm5-anchor .anchor-status { font-size: 18px; color: var(--muted); margin-left: 6px; }
+.cm5-anchor .narrow-only { display: none; }
+.cm5-anchor .narrow-summary { border-top: 2px solid var(--line); border-bottom: 2px solid var(--line); padding: 8px 0; gap: 6px; }
+.cm5-anchor .narrow-step { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 6px; padding: 8px 0; border-bottom: 1px solid var(--line); min-width: 0; }
+.cm5-anchor .narrow-step:last-child { border-bottom: 0; }
+.cm5-anchor .narrow-step b { min-width: 0; font-size: 19px; line-height: 1.2; color: var(--blue); }
+.cm5-anchor .narrow-step span { min-width: 0; overflow-wrap: anywhere; font-size: 19px; line-height: 1.2; color: var(--ink); }
+.cm5-anchor .narrow-step small { grid-column: 1 / -1; min-width: 0; font-size: 17px; line-height: 1.2; color: var(--muted); }
+@media screen and (max-width: 760px) {
+  .stage { padding-left: 5vw; padding-right: 5vw; gap: 10px; }
+  .stage .visual { gap: 12px; }
+  .flow { flex-wrap: wrap; justify-content: center; }
+  .flow .node { flex: 1 1 42%; }
+  .flow .arrow { font-size: 30px; }
+  .split { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .split > div + div { border-left: 0; border-top: 1px solid var(--line); padding: 14px 0 0; }
+  .card-grid { grid-template-columns: 1fr; gap: 8px; }
+  .card { padding: 10px 12px; }
+  .card b { font-size: 22px; }
+  .card span { font-size: 18px; }
+  .threat-grid { grid-template-columns: 1fr; gap: 8px; }
+  .threat-grid > div { padding-top: 7px; }
+  .threat-actions button, .threat-tab { font-size: 18px; }
+  .terminal { padding: 14px 16px; font-size: 18px; }
+  .footnav { padding-left: 3vw; padding-right: 3vw; }
+  .footnav .buttons { gap: 2px; }
+  .footnav .buttons button { padding: 5px 7px; font-size: 15px; }
+  .footnav #counter { max-width: 82px; overflow: hidden; white-space: nowrap; }
+  .cm5-anchor .anchor-visual { display: none; }
+  .cm5-anchor .narrow-only { display: grid; }
+  .cm5-anchor .anchor-controls { justify-content: flex-start; }
+  .cm5-anchor .anchor-controls button { font-size: 15px; padding: 6px 8px; }
+  .cm5-anchor .anchor-status { font-size: 15px; margin-left: 0; }
+}
+@media print {
+  @page { size: 1280px 720px; margin: 0; }
+  body { background: var(--paper); }
+  .stage { display: grid !important; height: 720px; min-height: 720px; page-break-after: always; padding: 28px 5vw 18px; overflow: hidden; }
+  .stage:last-of-type { page-break-after: auto; }
+  .footnav, .private { display: none !important; }
+  .threat-live, .threat-actions { display: none !important; }
+  .threat-static { display: block !important; }
+  .print-only { display: block !important; }
+  .threat-object { gap: 12px; }
+  .threat-static { font-size: 24px; line-height: 1.3; }
+  .terminal { font-size: 22px; }
+  .cm5-anchor .anchor-controls, .cm5-anchor .narrow-only { display: none !important; }
+  .cm5-anchor .anchor-visual { display: block !important; width: 100%; height: 360px !important; max-height: 360px !important; min-height: 360px; flex: none; }
+  .cm5-anchor .svg-causal { opacity: 1 !important; }
+}

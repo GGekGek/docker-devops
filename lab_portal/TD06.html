@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="Badr Tajini" name="author"/><title>TD6 — Release an exact image and roll back · Docker DevOps Foundations</title><link href="../premium_portal.css" rel="stylesheet"/><link href="../premium_experience.css" rel="stylesheet"/><link href="../learning_models.css" rel="stylesheet"/><link href="../premium_journeys.css" rel="stylesheet"/><script defer="" src="../course_data.js"></script><script defer="" src="../premium_experience.js"></script><script defer="" src="../learning_models.js"></script><script defer="" src="../premium_journeys.js"></script></head><body class="portal-page v5-page lab-journey-page" data-world="laptop"><a class="skip-link" href="#main">Skip to content</a><header class="portal-topbar v5-topbar"><a class="portal-brand" href="../course_home/index.html"><span aria-hidden="true" class="portal-mark">d</span><span>DOCKER<br/>DEVOPS FOUNDATIONS</span></a><span class="course-credit">Badr Tajini · ESILV · 2026–2027</span><nav aria-label="Course tools" class="portal-nav"><a href="../interactive_companion/index.html">Companion</a><a href="index.html">Labs</a><a href="../project_portal/index.html">Project</a><a href="../reading/README.html">E-book</a></nav></header><main class="portal-main v5-main" id="main"><div class="lab-journey" data-lab-id="TD06" data-lab-journey=""><div class="lab-world"><section aria-label="Your learning environment" class="world-strip"><div class="world-selector"><button aria-pressed="true" data-world-select="laptop" type="button">My Laptop</button><button aria-pressed="false" data-world-select="remote" type="button">Remote / Cloud</button><button aria-pressed="false" data-world-select="engineer" type="button">Engineer reference</button></div>
+<div class="world-panel" data-world-panel="laptop"><span class="world-symbol">⌘</span><div><strong>My Laptop / local terminal</strong><details><summary>Execution guidance</summary><p>Type in your project folder on your laptop. Open its local browser. Docker Desktop uses a local Linux VM; no SSH is needed.</p></details></div></div>
+<div class="world-panel" data-world-panel="remote" hidden=""><span class="world-symbol">↗</span><div><strong>Remote / Cloud / SSH terminal on your own Ubuntu</strong><details><summary>Execution guidance</summary><p>After SSH, your shell is on the server. Use the laptop’s SSH tunnel to reach the server’s loopback service. Same lab, different host.</p></details></div></div>
+<div class="world-panel" data-world-panel="engineer" hidden=""><span class="world-symbol">◈</span><div><strong>Badr’s Hades reference / no student access</strong><details><summary>Reference evidence boundary</summary><p>A sanitized engineering walkthrough, not a live connection. Historical TD1/TD2 local observations; registry and TD3–TD6 Hades replay remain unexecuted.</p></details><button data-return-work="" type="button">Return to my own work</button></div></div>
+<a class="setup-link" href="SETUP.html">Environment setup ↗</a></section></div><nav aria-label="Lab sequence" class="lab-course-rail"><a data-world-href="" href="TD00.html">TD0</a><a data-world-href="" href="TD01.html">TD1</a><a data-world-href="" href="TD02.html">TD2</a><a data-world-href="" href="TD03.html">TD3</a><a data-world-href="" href="TD04.html">TD4</a><a data-world-href="" href="TD05.html">TD5</a><a aria-current="page" data-world-href="" href="TD06.html">TD6</a><a data-world-href="" href="../project_portal/index.html">Final project</a></nav><div class="lab-layout"><div class="lab-primary-navigation"><label class="lab-section-picker">Current section<select aria-label="Choose lab section" data-section-picker=""><option value="where-am-i">01 / Where am I?</option><option value="mission">02 / Today's mission</option><option value="architecture">03 / Final architecture image</option><option value="environment">04 / My environment</option><option value="work">05 / Step-by-step work</option><option value="checkpoint">06 / Live checkpoint</option><option value="project">07 / What changed in my project</option><option value="engineer">08 / Engineer Mode</option><option value="help">09 / Help</option></select></label><nav aria-label="Sections of this lab" class="lab-section-nav"><a aria-controls="where-am-i" data-section-link="where-am-i" href="#where-am-i"><i aria-hidden="true" data-section-status="">○</i><span>01</span>Where am I?</a><a aria-controls="mission" data-section-link="mission" href="#mission"><i aria-hidden="true" data-section-status="">○</i><span>02</span>Today's mission</a><a aria-controls="architecture" data-section-link="architecture" href="#architecture"><i aria-hidden="true" data-section-status="">○</i><span>03</span>Final architecture image</a><a aria-controls="environment" data-section-link="environment" href="#environment"><i aria-hidden="true" data-section-status="">○</i><span>04</span>My environment</a><a aria-controls="work" data-section-link="work" href="#work"><i aria-hidden="true" data-section-status="">○</i><span>05</span>Step-by-step work</a><a aria-controls="checkpoint" data-section-link="checkpoint" href="#checkpoint"><i aria-hidden="true" data-section-status="">○</i><span>06</span>Live checkpoint</a><a aria-controls="project" data-section-link="project" href="#project"><i aria-hidden="true" data-section-status="">○</i><span>07</span>What changed in my project</a><a aria-controls="engineer" data-section-link="engineer" href="#engineer"><i aria-hidden="true" data-section-status="">○</i><span>08</span>Engineer Mode</a><a aria-controls="help" data-section-link="help" href="#help"><i aria-hidden="true" data-section-status="">○</i><span>09</span>Help</a></nav><p class="lab-navigation-note">✓ visited · ● current · ○ unvisited<br/> Navigation only, not assessment.</p></div><div class="lab-content-column"><section aria-labelledby="where-am-i-heading" class="lab-section lab-opening" data-primary-panel="where-am-i" id="where-am-i"><div class="lab-primary-heading"><p class="lab-eyebrow">TD06 · <span data-primary-context="">My Laptop</span></p><h2 id="where-am-i-heading" tabindex="-1">01 / WHERE AM I?</h2></div><div class="lab-cover-copy"><h1 id="td6-release-an-exact-artifact-and-practise-rollback">TD6 — Release an exact artifact and practise rollback</h1>
+<p><strong>Duration:</strong> 180 minutes. <strong>Assessment:</strong> TD6 integrates the Final Docker Delivery Pack; it has no separate course-grade weight.</p>
+<div class="lab-source-where"><h2 id="where-are-we-in-the-project">Where are we in the project?</h2>
+<p>TD1–TD5 produced one working API image, private PostgreSQL and proxy stack, persistent data, recovery tests, hardening and an exact-digest security review. TD6 uses <strong>the same repository and Compose stack</strong> to produce a new release. After this lab, the final project is the integrated form of those same files and results.</p>
+</div><p><strong>This stage adds:</strong> An immutable release, smoke tests and a known-good way back.</p></div><div class="lab-primary-actions"><span></span><a class="lab-step-control lab-step-next" href="#mission">Next: Today's mission →</a></div></section><section aria-labelledby="mission-heading" class="lab-section lab-mission" data-primary-panel="mission" id="mission"><div class="lab-primary-heading"><p class="lab-eyebrow">TD06 · <span data-primary-context="">My Laptop</span></p><h2 id="mission-heading" tabindex="-1">02 / TODAY'S MISSION</h2></div><div class="lab-mission"><h2 id="today-s-mission">Today's mission</h2>
+<p>Run source and policy tests, build and publish one release candidate from one full Git SHA, scan and approve its exact digest <strong>D</strong>, deploy D by pulling it on your Docker host, and prove a safe regression fails before rollback to known-good digest <strong>P</strong> and passes afterward.</p>
+</div><div class="lab-primary-actions"><a class="lab-step-control" href="#where-am-i">← Where am I?</a><a class="lab-step-control lab-step-next" href="#architecture">Next: Final architecture image →</a></div></section><section aria-labelledby="architecture-heading" class="lab-section lab-target-architecture" data-primary-panel="architecture" id="architecture"><div class="lab-primary-heading"><p class="lab-eyebrow">TD06 · <span data-primary-context="">My Laptop</span></p><h2 id="architecture-heading" tabindex="-1">03 / FINAL ARCHITECTURE IMAGE</h2></div><figure class="architecture" data-hero-td="6"><img alt="CI builds once and publishes digest D. A human approves that digest; the target pulls and tests it. Passing tests retain D. Failure restores and verifies previous known-good digest P. Application rollback does not rewind database data." loading="lazy" src="../visual_assets/td_architectures/TD6_ARCHITECTURE/hero.png"/><figcaption><span>TD6 / Forward by digest, back by proof</span><button data-zoom-hero="" type="button">Inspect architecture ↗</button></figcaption></figure><div class="lab-primary-actions"><a class="lab-step-control" href="#mission">← Today's mission</a><a class="lab-step-control lab-step-next" href="#environment">Next: My environment →</a></div></section><section aria-labelledby="environment-heading" class="lab-section lab-environment" data-primary-panel="environment" id="environment"><div class="lab-primary-heading"><p class="lab-eyebrow">TD06 · <span data-primary-context="">My Laptop</span></p><h2 id="environment-heading" tabindex="-1">04 / MY ENVIRONMENT</h2></div><div aria-label="Student execution environment" class="world-selector" role="group"><button data-world-select="laptop" type="button">My Laptop</button><button data-world-select="remote" type="button">My Own Cloud</button></div><div class="lab-environment-grid"><div class="lab-prereqs"><details open=""><summary>Before you start</summary><div class="lab-prereq-source"><h2>Before you start</h2>
+<p>Work from your private project repository based on the student starter. It should contain your TD5 Dockerfile, Compose model, app, database and proxy files, tests, and starter runbook/CI files that <strong>you must complete</strong>. Use a private GitHub repository with Actions and GHCR package access. First make sure the TD5 stack passes smoke and regression and runs an exact ghcr.io image digest.</p>
+<p><strong>My Laptop:</strong> run Bash locally or in Ubuntu WSL connected to Docker Desktop. <strong>My Own Cloud:</strong> SSH to your Ubuntu Docker host and run the same project work there; view the loopback proxy through a separate laptop SSH tunnel. Hades is reference only. CI needs GitHub Actions/GHCR. A private package pull may require a short-lived token with package access. If a platform, permission or independent reviewer is unavailable, record <strong>BLOCKED</strong> at that gate; do not invent a successful run or approval.</p>
+<p>Keep your terminal open. Later steps use saved D/P and source SHA values. Never copy credentials into evidence.</p>
+<p>The starter operational scripts stop with exit 64 until you implement their marked tasks. Complete your regression and runtime-contract checks from the published lab requirements; they must fail on a mismatched identity or a broken required behavior. A supplied stub is not an executed check.</p>
+</div></details></div><div class="lab-execution"><div aria-label="Execution context" class="lab-context-cards">
+<div class="lab-context-card" data-execution-note="laptop"><span aria-hidden="true" class="lab-context-icon">⌘</span><div><strong>My Laptop</strong><p>Type in your local Bash terminal. Docker runs on your laptop or inside Docker Desktop’s Linux VM. Open browser checks on your laptop.</p></div></div>
+<div class="lab-context-card" data-execution-note="remote"><span aria-hidden="true" class="lab-context-icon">↗</span><div><strong>My Own Cloud</strong><p>After SSH, type Docker commands in your own Ubuntu server’s terminal. For browser checks, use a separate laptop terminal for the SSH tunnel. The server’s localhost and your laptop’s localhost are different.</p></div></div>
+<p class="lab-engineer-context" data-engineer-context="" hidden="">Engineer Mode is Badr’s sanitized Hades reference. Students do not log in to Hades. Use your own laptop or server for the lab commands.</p>
+</div><a class="lab-setup-link" data-world-href="" href="SETUP.html">Check my setup and tunnel instructions <span aria-hidden="true">↗</span></a></div></div><div class="lab-primary-actions"><a class="lab-step-control" href="#architecture">← Final architecture image</a><a class="lab-step-control lab-step-next" href="#work">Next: Step-by-step work →</a></div></section><section aria-labelledby="work-heading" class="lab-section lab-work" data-primary-panel="work" id="work"><div class="lab-primary-heading"><p class="lab-eyebrow">TD06 · <span data-primary-context="">My Laptop</span></p><h2 id="work-heading" tabindex="-1">05 / STEP-BY-STEP WORK</h2></div><div class="lab-work-intro"><div><p class="lab-eyebrow">05 / STEP-BY-STEP WORK</p><h2>Do the work, one step at a time.</h2><p>Follow the commands in order. Keep the same terminal open so values from earlier steps remain available.</p></div><div class="lab-progress-card"><strong data-progress-count="">0/5</strong><span>steps self-marked</span><div class="lab-progress-track"><span data-progress-fill=""></span></div><small>Stored only in this browser; no Docker or grading check runs here.</small><button data-progress-reset="" type="button">Reset my markers</button></div></div>
+<div aria-label="Choose a lab step" class="lab-stepper" role="group"><button aria-controls="step-1" aria-current="step" class="lab-step-tab" data-step-target="1" type="button"><span class="lab-step-number">01</span><span class="lab-step-tab-title">Record the known-good release and finish safe runbooks · 25 minutes</span><span aria-hidden="true" class="lab-step-dot"></span></button><button aria-controls="step-2" aria-current="false" class="lab-step-tab" data-step-target="2" type="button"><span class="lab-step-number">02</span><span class="lab-step-tab-title">Make CI validate and publish one candidate · 35 minutes</span><span aria-hidden="true" class="lab-step-dot"></span></button><button aria-controls="step-3" aria-current="false" class="lab-step-tab" data-step-target="3" type="button"><span class="lab-step-number">03</span><span class="lab-step-tab-title">Inspect the CI artifact and obtain digest-specific approval · 35 minutes</span><span aria-hidden="true" class="lab-step-dot"></span></button><button aria-controls="step-4" aria-current="false" class="lab-step-tab" data-step-target="4" type="button"><span class="lab-step-number">04</span><span class="lab-step-tab-title">Deploy that digest and test the live service · 35 minutes</span><span aria-hidden="true" class="lab-step-dot"></span></button><button aria-controls="step-5" aria-current="false" class="lab-step-tab" data-step-target="5" type="button"><span class="lab-step-number">05</span><span class="lab-step-tab-title">Inject a safe regression and execute rollback · 30 minutes</span><span aria-hidden="true" class="lab-step-dot"></span></button></div>
+<div class="lab-step-panels"><section aria-label="Step 1: Step 1 — Record the known-good release and finish safe runbooks · 25 minutes" class="lab-step-panel" data-step-panel="1" id="step-1">
+<div class="lab-step-panel-head"><span class="lab-step-panel-index">STEP 01 / 05</span><label class="lab-self-mark"><input data-step-reviewed="1" type="checkbox"/> I reviewed this step</label></div>
+<div class="lab-step-source"><h2>Step 1 — Record the known-good release and finish safe runbooks · 25 minutes</h2>
+<p><strong>Why:</strong> Rollback needs a specific previous digest P and a script that cannot accept a mutable tag. Capture the currently running API reference before any candidate is deployed.</p>
+<pre><code class="language-bash">set -euo pipefail
+. scripts/course-env.sh
+set -a; . ./release.env; set +a
+mkdir -p evidence/TD06
+previous_image="$(docker inspect --format '{{.Config.Image}}' \
+  "$(docker compose -p docker-delivery ps -q delivery-api)")"
+case "$previous_image" in ghcr.io/*@sha256:*) ;; *) echo 'BLOCKED: P is not a GHCR digest'; exit 1;; esac
+printf 'captured_at_utc=%s\nprevious_image=%s\n' \
+  "$(date -u +%FT%TZ)" "$previous_image" &gt; evidence/TD06/previous-release.txt
+bash scripts/smoke.sh | tee evidence/TD06/before-smoke.txt
+bash scripts/regression.sh | tee evidence/TD06/before-regression.txt
+bash -n scripts/deploy.sh scripts/rollback.sh
+set +e
+bash scripts/deploy.sh delivery-api:mutable-tag &gt; evidence/TD06/mutable-rejected.txt 2&gt;&amp;1
+mutable_status=$?
+set -e
+printf 'exit_code=%s\n' "$mutable_status" &gt;&gt; evidence/TD06/mutable-rejected.txt
+test "$mutable_status" -ne 0
+</code></pre>
+<p>Complete your starter scripts/deploy.sh and scripts/rollback.sh yourself. Their contract is: accept only an immutable GHCR digest, record current/previous/pending state on the deployment host, pull instead of build, verify the activated image and service behavior, recover to P after a failed candidate where possible, and preserve the database volume. An interrupted operation must leave a reviewable marker. Test rejection of a mutable tag <strong>before</strong> running a real deployment.</p>
+<p><strong>Expected and verify:</strong> P is a lowercase GHCR digest, baseline smoke/regression pass, and the tag rejection exits nonzero without changing the running image. Run <code>docker inspect --format '{{.Config.Image}}' "$(docker compose -p docker-delivery ps -q delivery-api)"</code> again to compare with P.</p>
+<p><strong>If it fails:</strong> Preserve the error and stop before release. A missing P or failed baseline cannot be repaired by guessing a tag.</p>
+</div>
+<div class="lab-step-actions"><span></span><button class="lab-step-control lab-step-next" data-step-target="2" type="button">Next step →</button></div>
+</section><section aria-label="Step 2: Step 2 — Make CI validate and publish one candidate · 35 minutes" class="lab-step-panel" data-step-panel="2" id="step-2">
+<div class="lab-step-panel-head"><span class="lab-step-panel-index">STEP 02 / 05</span><label class="lab-self-mark"><input data-step-reviewed="2" type="checkbox"/> I reviewed this step</label></div>
+<div class="lab-step-source"><h2>Step 2 — Make CI validate and publish one candidate · 35 minutes</h2>
+<p><strong>Why:</strong> A release digest must come from one known source revision. Complete your starter GitHub Actions workflow. Pull requests validate without package publication. A release-branch run validates source, builds/pushes one API candidate, then creates an SBOM, vulnerability result, digest and source-linked artifact. Give the publishing job package-write permission only where needed, pin third-party actions, and keep SSH/host deployment credentials out of CI.</p>
+<p>Run local syntax and supplied-application checks before pushing your own completed workflow. These checks do not certify your delivery definitions: implement the workflow validation against the public safety requirements, and demonstrate that a deliberately violated requirement is rejected. No private grading validator is included:</p>
+<pre><code class="language-bash">python3 -m venv .venv
+lab_python=.venv/bin/python
+"$lab_python" -m pip install --require-hashes --requirement requirements-dev.txt
+bash -n scripts/deploy.sh scripts/rollback.sh scripts/regression.sh scripts/verify_runtime_contract.sh
+"$lab_python" -m compileall -q app tests
+"$lab_python" -m pytest -q
+docker compose --env-file .env.example -p docker-delivery config --quiet
+git diff --check
+git add .github/workflows/container-delivery.yml scripts/deploy.sh scripts/rollback.sh
+git diff --cached --check
+git commit -m 'td6: define immutable release workflow'
+release_sha="$(git rev-parse HEAD)"
+printf 'release_sha=%s
+' "$release_sha" &gt; evidence/TD06/release-source.txt
+git push origin HEAD
+</code></pre>
+<p>Inspect the Actions run for <strong>this</strong> full source SHA. If a push does not start the workflow, check branch and path filters; if you change them, commit a new revision and use its new SHA. A green badge for another commit is not evidence. If your starter lacks a requirement or validator, record BLOCKED and use the published setup/help route; do not copy a private solution.</p>
+</div>
+<div class="lab-step-actions"><button class="lab-step-control" data-step-target="1" type="button">← Previous step</button><button class="lab-step-control lab-step-next" data-step-target="3" type="button">Next step →</button></div>
+</section><section aria-label="Step 3: Step 3 — Inspect the CI artifact and obtain digest-specific approval · 35 minutes" class="lab-step-panel" data-step-panel="3" id="step-3">
+<div class="lab-step-panel-head"><span class="lab-step-panel-index">STEP 03 / 05</span><label class="lab-self-mark"><input data-step-reviewed="3" type="checkbox"/> I reviewed this step</label></div>
+<div class="lab-step-source"><h2>Step 3 — Inspect the CI artifact and obtain digest-specific approval · 35 minutes</h2>
+<p><strong>Why:</strong> The reviewer approves what CI actually built, not a tag that may move. Audit one run ID and download its exact release artifact. Install/authenticate <code>gh</code> on a trusted terminal for your private repository; no token belongs in evidence.</p>
+<pre><code class="language-bash">run_id="$(gh run list --workflow container-delivery.yml --commit "$release_sha" \
+  --limit 20 --json databaseId,headSha --jq '.[0].databaseId')"
+test -n "$run_id"
+gh run watch "$run_id" --exit-status
+gh run view "$run_id" --json url,headSha,event,status,conclusion \
+  &gt; evidence/TD06/ci-run.json
+python3 - "$release_sha" &lt;&lt;'PY'
+import json, pathlib, sys
+run = json.loads(pathlib.Path('evidence/TD06/ci-run.json').read_text())
+if run.get('headSha') != sys.argv[1] or run.get('conclusion') != 'success':
+    raise SystemExit('BLOCKED: wrong or unsuccessful CI run')
+PY
+mkdir -p evidence/TD06/ci
+gh run download "$run_id" --name release --dir evidence/TD06/ci
+(cd evidence/TD06/ci &amp;&amp; sha256sum --check artifact-checksums.sha256)
+python3 -m json.tool evidence/TD06/ci/sbom.cdx.json &gt;/dev/null
+python3 -m json.tool evidence/TD06/ci/vulnerabilities.json &gt;/dev/null
+candidate_image="$(sed -n 's/^image=//p' evidence/TD06/ci/release.env)"
+artifact_sha="$(sed -n 's/^git_sha=//p' evidence/TD06/ci/release.env)"
+case "$candidate_image" in ghcr.io/*@sha256:*) ;; *) echo 'BLOCKED: D is not a GHCR digest'; exit 1;; esac
+test "$artifact_sha" = "$release_sha"
+test "$candidate_image" != "$previous_image"
+printf 'candidate=%s\nsource=%s\nrun_id=%s\n' \
+  "$candidate_image" "$release_sha" "$run_id" &gt; evidence/TD06/candidate.txt
+</code></pre>
+<p>Review the workflow URL in <code>ci-run.json</code>, job conclusions, scan policy result, CycloneDX file, vulnerability JSON, checksums, full source SHA and exact D. The workflow's vulnerability JSON is intentionally filtered to fixed High/Critical candidates; retain TD5's broader scan for context. A zero row in the filtered file is not proof of zero risk. If possible, independently inspect D with <code>docker buildx imagetools inspect "$candidate_image"</code> after registry authentication.</p>
+<p>Ask an authorized reviewer other than the active deployer to record the decision <strong>for this exact D</strong> in <code>evidence/TD06/APPROVAL.md</code>:</p>
+<pre><code class="language-text">candidate=&lt;exact D&gt;
+source_sha=&lt;40-character release SHA&gt;
+run_url=&lt;actual Actions run URL&gt;
+previous=&lt;exact P&gt;
+reviewer=&lt;reviewer alias&gt;
+decided_at_utc=&lt;actual UTC time&gt;
+decision=APPROVED or REJECTED
+scan_disposition=&lt;actual finding/review decision&gt;
+rollback_trigger=&lt;failed smoke, version, critical CRUD/persistence test, or runtime contract&gt;
+reason=&lt;specific reason&gt;
+</code></pre>
+<p>Record the actual decision; the template is not an approval. If CI, GHCR, artifact or reviewer access is absent, write <strong>BLOCKED</strong> and stop before deployment.</p>
+<p><strong>Expected and verify:</strong> The run SHA equals <code>release_sha</code>, the artifact SHA equals it, checksums pass, and the approval names D and P exactly. Any mismatch or REJECTED decision blocks promotion.</p>
+<p><strong>If it fails:</strong> Reconcile the source, run and digest. Do not edit a downloaded artifact to make identities appear to match.</p>
+</div>
+<div class="lab-step-actions"><button class="lab-step-control" data-step-target="2" type="button">← Previous step</button><button class="lab-step-control lab-step-next" data-step-target="4" type="button">Next step →</button></div>
+</section><section aria-label="Step 4: Step 4 — Deploy that digest and test the live service · 35 minutes" class="lab-step-panel" data-step-panel="4" id="step-4">
+<div class="lab-step-panel-head"><span class="lab-step-panel-index">STEP 04 / 05</span><label class="lab-self-mark"><input data-step-reviewed="4" type="checkbox"/> I reviewed this step</label></div>
+<div class="lab-step-source"><h2>Step 4 — Deploy that digest and test the live service · 35 minutes</h2>
+<p><strong>Why:</strong> The target host must pull the approved D. It must not rebuild. The same commands run on My Laptop's Docker host or your own cloud Docker host; only SSH entry and the browser tunnel differ.</p>
+<p>First check the approval and configure temporary private-package access <strong>on the Docker host</strong>. Run the block in a private terminal with shell tracing off. The temporary Docker credential directory is removed when the shell exits; do not put a token in a file, log or command argument.</p>
+<pre><code class="language-bash">grep -Fx "candidate=$candidate_image" evidence/TD06/APPROVAL.md
+grep -Fx "source_sha=$release_sha" evidence/TD06/APPROVAL.md
+grep -Fx "previous=$previous_image" evidence/TD06/APPROVAL.md
+grep -Fx 'decision=APPROVED' evidence/TD06/APPROVAL.md
+set +x
+ghcr_config="$(mktemp -d)"
+chmod 700 "$ghcr_config"
+export DOCKER_CONFIG="$ghcr_config"
+trap 'docker logout ghcr.io &gt;/dev/null 2&gt;&amp;1 || true; rm -f -- "$DOCKER_CONFIG/config.json"; rmdir -- "$DOCKER_CONFIG"' EXIT
+read -r -p 'GitHub username with package access: ' GHCR_USERNAME
+read -r -s -p 'GHCR read:packages token: ' ghcr_token
+printf '\n'
+printf '%s' "$ghcr_token" | docker login ghcr.io --username "$GHCR_USERNAME" --password-stdin
+unset ghcr_token
+</code></pre>
+<p>If the package is public, a registry login may be unnecessary. For a private package, repository access alone is not package access. Stop as <strong>BLOCKED</strong> if login or pull is denied. Keep this terminal open through Step 5 so rollback can pull P if it is not cached.</p>
+<p>If <code>deploy/state/current-image</code> does not yet exist, first establish P using <code>--initialize</code> after its TD5 checks and reviewer approval. This is a one-time state transition. If it exists, assert it already names P. Then deploy D:</p>
+<pre><code class="language-bash">if test -f deploy/state/current-image; then
+  test "$(cat deploy/state/current-image)" = "$previous_image"
+else
+  bash scripts/deploy.sh --initialize "$previous_image" | tee evidence/TD06/initialize-previous.txt
+fi
+bash scripts/deploy.sh "$candidate_image" | tee evidence/TD06/deploy.txt
+test "$(cat deploy/state/current-image)" = "$candidate_image"
+active_image="$(docker inspect --format '{{.Config.Image}}' \
+  "$(docker compose -p docker-delivery ps -q delivery-api)")"
+test "$active_image" = "$candidate_image"
+EXPECTED_GIT_SHA="$release_sha" bash scripts/smoke.sh | tee evidence/TD06/after-smoke.txt
+DELIVERY_API_IMAGE="$candidate_image" EXPECTED_GIT_SHA="$release_sha" \
+  bash scripts/regression.sh | tee evidence/TD06/after-regression.txt
+test "$(docker inspect --format '{{.Config.Image}}' \
+  "$(docker compose -p docker-delivery ps -q delivery-api)")" = "$candidate_image"
+printf 'active_image=%s\n' "$candidate_image" &gt; evidence/TD06/active-release.txt
+</code></pre>
+<p>The explicit <code>DELIVERY_API_IMAGE=D</code> on regression matters because that test recreates the API container. It prevents a stale <code>release.env</code> or shell variable from silently recreating P. The deploy script checks <code>/version</code> against D's OCI full revision and the target's host publication contract. Regression also creates a real item and verifies it survives API recreation. The PostgreSQL data and secret volumes stay in place.</p>
+<p><strong>Expected and verify:</strong> P is recorded as previous, D as current, the running container reports D, <code>/version.git_sha</code> is <code>release_sha</code>, and smoke plus critical CRUD/persistence regression pass. If any test fails, the runbook attempts bounded recovery to P and retains truthful state.</p>
+<p><strong>If it fails:</strong> Preserve the deploy log, active image and error. Check whether <code>deploy/state/pending-operation</code> exists before retrying. Never delete the database volume or manually call a candidate a success.</p>
+</div>
+<div class="lab-step-actions"><button class="lab-step-control" data-step-target="3" type="button">← Previous step</button><button class="lab-step-control lab-step-next" data-step-target="5" type="button">Next step →</button></div>
+</section><section aria-label="Step 5: Step 5 — Inject a safe regression and execute rollback · 30 minutes" class="lab-step-panel" data-step-panel="5" id="step-5">
+<div class="lab-step-panel-head"><span class="lab-step-panel-index">STEP 05 / 05</span><label class="lab-self-mark"><input data-step-reviewed="5" type="checkbox"/> I reviewed this step</label></div>
+<div class="lab-step-source"><h2>Step 5 — Inject a safe regression and execute rollback · 30 minutes</h2>
+<p><strong>Why:</strong> The same committed test must fail while D is active and pass once P is active. The safe fixture changes the <strong>expected Git SHA</strong>, not application data or host exposure.</p>
+<pre><code class="language-bash">previous_sha="$(docker image inspect --format '{{index .Config.Labels "org.opencontainers.image.revision"}}' "$previous_image")"
+case "$previous_sha" in ????????????????????????????????????????) ;; *) echo 'BLOCKED: P lacks full OCI revision'; exit 1;; esac
+test "$previous_sha" != "$release_sha"
+set +e
+DELIVERY_API_IMAGE="$candidate_image" EXPECTED_GIT_SHA="$previous_sha" \
+  bash scripts/regression.sh &gt; evidence/TD06/regression-before-rollback.txt 2&gt;&amp;1
+regression_status=$?
+set -e
+printf 'exit_code=%s\n' "$regression_status" &gt;&gt; evidence/TD06/regression-before-rollback.txt
+test "$regression_status" -ne 0
+test "$(docker inspect --format '{{.Config.Image}}' \
+  "$(docker compose -p docker-delivery ps -q delivery-api)")" = "$candidate_image"
+bash scripts/rollback.sh | tee evidence/TD06/rollback.txt
+test "$(cat deploy/state/current-image)" = "$previous_image"
+EXPECTED_GIT_SHA="$previous_sha" bash scripts/smoke.sh | tee evidence/TD06/after-rollback-smoke.txt
+DELIVERY_API_IMAGE="$previous_image" EXPECTED_GIT_SHA="$previous_sha" \
+  bash scripts/regression.sh | tee evidence/TD06/regression-after-rollback.txt
+rolled_back_image="$(docker inspect --format '{{.Config.Image}}' \
+  "$(docker compose -p docker-delivery ps -q delivery-api)")"
+test "$rolled_back_image" = "$previous_image"
+printf 'rolled_back_image=%s\n' "$rolled_back_image" &gt; evidence/TD06/rolled-back-release.txt
+</code></pre>
+<p><code>regression-before-rollback.txt</code> must show the expected/observed SHA mismatch and nonzero exit code. <code>regression-after-rollback.txt</code> must show the same suite passing after P returns; <code>rolled-back-release.txt</code> must contain P. A restart of D is not rollback. Application image rollback does <strong>not</strong> restore PostgreSQL data; a real incompatible schema migration needs its own reviewed restore/migration plan and backup. Do not perform a database restore for this safe exercise.</p>
+<p>Write <code>evidence/TD06/OBSERVATIONS.md</code> with actual UTC time, Docker version, release SHA, CI run URL and result, D, P, scan/SBOM checksums, reviewer decision, active image before/after, smoke and regression outputs and exit codes, rollback trigger, and remaining limitation. Use <strong>BLOCKED</strong> for any unexecuted gate. The active image after rollback has P's older OCI source SHA; the operational definition and evidence commit can have a newer SHA. Record both honestly.</p>
+<p><strong>If it fails:</strong> Keep both test outputs, state files and active image coordinate. Stop for diagnosis rather than trying a different digest or changing database data.</p>
+</div>
+<div class="lab-step-actions"><button class="lab-step-control" data-step-target="4" type="button">← Previous step</button><a class="lab-step-control lab-step-next" href="#checkpoint">Open checkpoint →</a></div>
+</section></div><div class="lab-primary-actions"><a class="lab-step-control" href="#environment">← My environment</a><a class="lab-step-control lab-step-next" href="#checkpoint">Next: Live checkpoint →</a></div></section><section aria-labelledby="checkpoint-heading" class="lab-section lab-checkpoint" data-primary-panel="checkpoint" id="checkpoint"><div class="lab-primary-heading"><p class="lab-eyebrow">TD06 · <span data-primary-context="">My Laptop</span></p><h2 id="checkpoint-heading" tabindex="-1">06 / LIVE CHECKPOINT</h2></div><p class="lab-checkpoint-intro">Run the source checks in your terminal, then compare your observations. Browser markers are your own record, not a verification result.</p><div class="lab-checkpoint-source"><h2>Check it</h2>
+<p>Run after Step 5's rollback on the deployment host. This verifies the active P and saved CI/release observations; it does not manufacture CI success or approval.</p>
+<pre><code class="language-bash">set -euo pipefail
+. scripts/course-env.sh
+active_image="$(cat deploy/state/current-image)"
+previous_image="$(sed -n 's/^previous_image=//p' evidence/TD06/previous-release.txt)"
+test "$active_image" = "$previous_image"
+export DELIVERY_API_IMAGE="$active_image"
+api_id="$(docker compose -p docker-delivery ps -q delivery-api)"
+test "$(docker inspect --format '{{.Config.Image}}' "$api_id")" = "$active_image"
+export EXPECTED_GIT_SHA="$(docker image inspect --format '{{index .Config.Labels "org.opencontainers.image.revision"}}' "$active_image")"
+bash scripts/smoke.sh
+bash scripts/regression.sh
+bash scripts/verify_runtime_contract.sh
+(cd evidence/TD06/ci &amp;&amp; sha256sum --check artifact-checksums.sha256)
+grep -Fx 'decision=APPROVED' evidence/TD06/APPROVAL.md
+grep -Eq '^exit_code=[1-9][0-9]*$' evidence/TD06/regression-before-rollback.txt
+python3 - &lt;&lt;'CHECK'
+import json
+from pathlib import Path
+p=Path('evidence/TD06')
+run=json.loads((p/'ci-run.json').read_text())
+sha=(p/'release-source.txt').read_text().strip().split('=',1)[1]
+assert run['conclusion']=='success' and run['headSha']==sha
+assert (p/'after-regression.txt').stat().st_size
+assert (p/'regression-after-rollback.txt').stat().st_size
+CHECK
+printf 'PASS: active rollback target and recorded CI/release checks agree\n'
+</code></pre>
+<p>Expected: P is active, behavior passes, the saved run matches the release SHA, and the deliberate D test has a nonzero result. If an external gate was never run, stop with BLOCKED rather than creating its missing files.</p>
+<h2>Final pack handoff — after TD6</h2>
+<p>Use your own TD1–TD6 repository as the integrated file set and the student-visible Project brief for the submission contract. The final pack uses this repository's <code>Dockerfile</code>, hardened <code>compose.yaml</code>, proxy, database, tests, workflow and runbooks. Verify the <strong>currently active</strong> image and attach an SBOM for that same digest; after the guided rollback, that is normally TD5's P. If identities differ, stop and scan the actual active digest.</p>
+<pre><code class="language-bash">mkdir -p evidence/FINAL final-docker-delivery-pack/security
+active_image="$(docker inspect --format '{{.Config.Image}}' \
+  "$(docker compose -p docker-delivery ps -q delivery-api)")"
+scanned_image="$(cat evidence/TD05/scanned-digest.txt)"
+test "$active_image" = "$scanned_image"
+install -m 0644 evidence/TD05/sbom.cdx.json final-docker-delivery-pack/security/sbom.cdx.json
+python3 -m json.tool final-docker-delivery-pack/security/sbom.cdx.json &gt;/dev/null
+DELIVERY_API_IMAGE="$active_image" bash scripts/smoke.sh | tee evidence/FINAL/integrated-smoke.txt
+DELIVERY_API_IMAGE="$active_image" bash scripts/regression.sh | tee evidence/FINAL/integrated-regression.txt
+test "$(docker inspect --format '{{.Config.Image}}' \
+  "$(docker compose -p docker-delivery ps -q delivery-api)")" = "$active_image"
+</code></pre>
+<p>Write final observations from the outputs actually obtained, including the active digest, source/definition SHAs, recovery status and one remaining limit. Review the generated final material before saving it. A package check is not an instructor grade or proof of unrun deployment.</p>
+<h3>Kubernetes handoff from your project</h3>
+<p>The digest becomes the workload image identity. Proxy/API/DB ports inform Service and Ingress design; <code>/healthz</code> and <code>/readyz</code> map to different probes. Config names and the secret-file path inform ConfigMap/Secret projection, while the PostgreSQL named volume and tested restore inform persistent-data design. UID, capabilities, read-only roots, resource limits and SIGTERM grace inform security and lifecycle settings. Compose <code>depends_on</code> does not become Kubernetes ordering or reconciliation. This is an architectural handoff only; no Kubernetes administration or manifests are part of TD6.</p>
+<div id="final-pack-handoff">Final pack: use the project brief to assemble your own definitions, observations and defense evidence.</div></div><p aria-live="polite" class="lab-check-status" data-check-status=""></p><div class="lab-primary-actions"><a class="lab-step-control" href="#work">← Step-by-step work</a><a class="lab-step-control lab-step-next" href="#project">Next: What changed in my project →</a></div></section><section aria-labelledby="project-heading" class="lab-section lab-project-addition" data-primary-panel="project" id="project"><div class="lab-primary-heading"><p class="lab-eyebrow">TD06 · <span data-primary-context="">My Laptop</span></p><h2 id="project-heading" tabindex="-1">07 / WHAT CHANGED IN MY PROJECT</h2></div><div class="lab-project-content"><h2 id="what-did-we-add-to-the-project">What did we add to the project?</h2>
+<p><strong>Before:</strong> the hardened stack with a tested digest and scan. <strong>This TD added:</strong> source-linked CI, human approval, immutable deployment and rollback. <strong>After:</strong> the verified previous digest P is active after the rollback exercise; D and its evidence are retained. <strong>Next:</strong> integrate these same artifacts for the final project and rehearse your individual explanation during 30 November–4 December 2026.</p>
+<a class="lab-project-link" data-world-href="" href="../project_portal/index.html#stage-6">See the evolving project architecture ↗</a></div><div class="lab-primary-actions"><a class="lab-step-control" href="#checkpoint">← Live checkpoint</a><a class="lab-step-control lab-step-next" href="#engineer">Next: Engineer Mode →</a></div></section><section aria-labelledby="engineer-heading" class="lab-section lab-engineer" data-primary-panel="engineer" id="engineer"><div class="lab-primary-heading"><p class="lab-eyebrow">TD06 · <span data-primary-context="">My Laptop</span></p><h2 id="engineer-heading" tabindex="-1">08 / ENGINEER MODE</h2></div><p class="lab-reference-boundary"><strong>REAL VPS CONTEXT / NO STUDENT ACCESS TO HADES.</strong> See how this concept looks on a real VPS; perform and justify the assessed work on your own machine.</p><div class="lab-engineer-source"><h2>Engineer Mode</h2>
+<p>On a VPS, GitHub Actions builds and publishes the image; the host only pulls an approved digest. Keep registry authentication temporary and host-local. Compare the active image, OCI revision, source SHA and HTTP version before claiming deployment. An interrupted operation requires review of saved state before retry. A rollback to the prior image does not restore database data. Hades is a reference context; no current CI-to-Hades release or rollback result is asserted.</p>
+</div><div class="lab-primary-actions"><a class="lab-step-control" href="#project">← What changed in my project</a><a class="lab-step-control lab-step-next" href="#help">Next: Help →</a></div></section><section aria-labelledby="help-heading" class="lab-section lab-help" data-primary-panel="help" id="help"><div class="lab-primary-heading"><p class="lab-eyebrow">TD06 · <span data-primary-context="">My Laptop</span></p><h2 id="help-heading" tabindex="-1">09 / HELP</h2></div><h2 id="i-m-stuck">I'm stuck</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>First check and correction</th>
+<th>Verify again</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No release workflow run</td>
+<td>Compare pushed SHA, branch and workflow <code>paths</code>; push an actual build-affecting change or use the approved manual trigger</td>
+<td>Run <code>headSha</code> equals release SHA</td>
+</tr>
+<tr>
+<td>PR appears able to publish</td>
+<td>Inspect job <code>if</code> and permissions; keep <code>packages: write</code> only in the publish job</td>
+<td>PR jobs end without package push</td>
+</tr>
+<tr>
+<td>GHCR pull denied</td>
+<td>Confirm package visibility/access and a <code>read:packages</code> token; re-login on the actual Docker host</td>
+<td><code>docker pull D</code> or runbook pull succeeds</td>
+</tr>
+<tr>
+<td>Candidate starts but version mismatches</td>
+<td>Compare OCI revision, artifact SHA, running <code>.Config.Image</code> and <code>/version</code></td>
+<td>All four identify D/source SHA</td>
+</tr>
+<tr>
+<td>Rollback state is missing or pending</td>
+<td>Inspect <code>deploy/state/</code> and preserve <code>pending-operation</code>; reconcile the exact P/D records before retry</td>
+<td>P active and same regression passes</td>
+</tr>
+</tbody>
+</table>
+<p>Share only the command, redacted error, and <strong>My Laptop</strong> or <strong>My Own Cloud</strong>. Never share a registry token, secret, key or raw database dump.</p>
+<div class="lab-primary-actions"><a class="lab-step-control" href="#engineer">← Engineer Mode</a><a href="../project_portal/index.html#defense">Prepare the defense →</a></div></section></div></div></div></main><footer class="portal-footer"><strong>One application. Six labs. One project.</strong> <span>Ask on Discord remotely, or Badr on campus.</span><p data-world-storage-note="">Environment and reading position stay in this browser. They are not assessment evidence.</p></footer><dialog aria-label="Architecture at full size" class="hero-dialog"><button data-close-hero="" type="button">Close ×</button><img alt=""/><a data-full-hero="" rel="noopener" target="_blank">Open full-resolution image · pinch to zoom ↗</a><p></p></dialog><noscript><style>.world-panel[hidden]{display:flex!important}[data-world-select], [data-return-work], [data-zoom-hero]{display:none!important}</style><p class="no-script">Interactive controls need JavaScript. All canonical instructions remain available below or through the course PDFs.</p></noscript></body></html>

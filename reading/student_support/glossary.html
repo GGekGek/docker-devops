@@ -1,0 +1,220 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="author" content="Badr Tajini"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Course Glossary</title><style>
+:root{color-scheme:light}*{box-sizing:border-box}body{margin:0;background:#f5f1e7;color:#153047;font:18px/1.6 Arial,sans-serif}
+header,main,footer{max-width:1000px;margin:auto;padding:24px}header{border-bottom:1px solid #c7ccc9;display:flex;gap:24px;flex-wrap:wrap}
+a{color:#18638a;text-underline-offset:3px}main{background:#fffdf7}h1,h2,h3{font-family:Georgia,serif;line-height:1.2;scroll-margin-top:20px}h1{font-size:clamp(30px,5vw,46px)}h2{margin-top:42px}pre{padding:18px;background:#edf1ef;overflow:auto;font-size:15px;line-height:1.5}code{overflow-wrap:anywhere}pre code{overflow-wrap:normal}table{border-collapse:collapse;width:100%;font-size:16px;display:block;overflow:auto}th,td{padding:10px;border-bottom:1px solid #ccd4d3;text-align:left;vertical-align:top}th{background:#e2edf0}blockquote{margin:20px 0;padding-left:20px;border-left:4px solid #b87911}footer{font-size:14px;color:#53636e}img,svg{max-width:100%}@media(max-width:600px){header,main,footer{padding:18px}body{font-size:17px}}@media print{body,main{background:white}header{display:none}pre{white-space:pre-wrap;overflow-wrap:anywhere}}
+</style></head><body><header><a href="../../course_home/index.html">Course Home</a><a href="../../lab_portal/index.html">Lab Portal</a><a href="../../project_portal/index.html">Project Portal</a></header><main><h1 id="course-glossary">Course Glossary</h1>
+<p>Author &amp; Course Lead — Badr Tajini · ESILV · 2026–2027</p>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Operational meaning in this course</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Artifact</td>
+<td>A file or image produced by a build and identified so it can be verified later.</td>
+</tr>
+<tr>
+<td>Attestation</td>
+<td>Signed or verifiable metadata asserting how an artifact was produced.</td>
+</tr>
+<tr>
+<td>Build context</td>
+<td>Files made available to a Docker build; reduce it with <code>.dockerignore</code>.</td>
+</tr>
+<tr>
+<td>Capability</td>
+<td>A discrete Linux kernel privilege that can be dropped independently of UID 0.</td>
+</tr>
+<tr>
+<td>CI</td>
+<td>Automated integration checks triggered by repository events.</td>
+</tr>
+<tr>
+<td>CD</td>
+<td>Controlled delivery of a releasable artifact; automatic production deployment is not required here.</td>
+</tr>
+<tr>
+<td>Claim</td>
+<td>A falsifiable statement about configuration or runtime behavior.</td>
+</tr>
+<tr>
+<td>Compose</td>
+<td>A declarative model for a related set of containers on a Docker host.</td>
+</tr>
+<tr>
+<td>Container</td>
+<td>A running or stopped process environment created from an image plus runtime configuration.</td>
+</tr>
+<tr>
+<td>Control plane</td>
+<td>The component that decides desired state; Docker Engine has a daemon API, while Kubernetes adds a distributed reconciliation control plane.</td>
+</tr>
+<tr>
+<td>Definition</td>
+<td>Versioned source such as a Dockerfile, Compose file, workflow or runbook.</td>
+</tr>
+<tr>
+<td>Digest</td>
+<td>Content-addressed identifier; unlike a tag, it changes when content changes.</td>
+</tr>
+<tr>
+<td>Docker daemon</td>
+<td>Privileged service managing Docker objects; access to its socket is effectively host-level control.</td>
+</tr>
+<tr>
+<td>Dockerfile</td>
+<td>Ordered build definition for an image.</td>
+</tr>
+<tr>
+<td>Entrypoint</td>
+<td>Executable a container starts as its primary process.</td>
+</tr>
+<tr>
+<td>Evidence</td>
+<td>Captured output tied to a test and a claim.</td>
+</tr>
+<tr>
+<td>Exit status</td>
+<td>Integer returned by a process; zero conventionally means success.</td>
+</tr>
+<tr>
+<td>Git SHA</td>
+<td>Identifier of a Git commit used here to trace source to an image tag.</td>
+</tr>
+<tr>
+<td>GHCR</td>
+<td>GitHub Container Registry.</td>
+</tr>
+<tr>
+<td>Health check</td>
+<td>Repeated probe reporting process/service health; it is not automatically readiness.</td>
+</tr>
+<tr>
+<td>Host port</td>
+<td>Socket on the Docker host mapped to a container port.</td>
+</tr>
+<tr>
+<td>Image</td>
+<td>Immutable filesystem/configuration template used to create containers.</td>
+</tr>
+<tr>
+<td>Image ID</td>
+<td>Local Docker identifier; not a portable release coordinate.</td>
+</tr>
+<tr>
+<td>Immutable release</td>
+<td>Release selected by content digest and protected from silent tag movement.</td>
+</tr>
+<tr>
+<td>Layer</td>
+<td>Content-addressed filesystem change reused across image builds.</td>
+</tr>
+<tr>
+<td>Least privilege</td>
+<td>Grant only the identities, capabilities, mounts and network access required by the contract.</td>
+</tr>
+<tr>
+<td>Loopback</td>
+<td>Address reachable only from the same network namespace, normally <code>127.0.0.1</code>.</td>
+</tr>
+<tr>
+<td>Multi-stage build</td>
+<td>Dockerfile with multiple build stages so tools and source need not enter the runtime image.</td>
+</tr>
+<tr>
+<td>Negative test</td>
+<td>Test proving a prohibited behavior is denied for the intended reason.</td>
+</tr>
+<tr>
+<td>Network namespace</td>
+<td>Kernel isolation of interfaces, routes and sockets for a process group.</td>
+</tr>
+<tr>
+<td>OCI</td>
+<td>Open Container Initiative specifications for images, runtimes and distribution.</td>
+</tr>
+<tr>
+<td>PID 1</td>
+<td>First process in a container namespace, responsible for receiving signals and reaping children.</td>
+</tr>
+<tr>
+<td>Positive test</td>
+<td>Test proving an explicitly allowed behavior succeeds.</td>
+</tr>
+<tr>
+<td>Promotion</td>
+<td>Deliberate move of an already-built artifact into a later environment.</td>
+</tr>
+<tr>
+<td>Readiness</td>
+<td>Ability to serve the complete dependency-backed request contract now.</td>
+</tr>
+<tr>
+<td>Registry</td>
+<td>Service that stores and distributes images by repository, tag and digest.</td>
+</tr>
+<tr>
+<td>Replayability</td>
+<td>Another engineer can rerun the documented test from declared preconditions.</td>
+</tr>
+<tr>
+<td>Residual risk</td>
+<td>Known risk remaining after controls, with an owner or explicit acceptance.</td>
+</tr>
+<tr>
+<td>Rollback</td>
+<td>Restore the previously recorded known-good release.</td>
+</tr>
+<tr>
+<td>Rootless Docker</td>
+<td>Docker daemon and containers operated without a root-owned daemon; an extension topic.</td>
+</tr>
+<tr>
+<td>Runtime contract</td>
+<td>Machine-readable declaration of ports, probes, configuration, persistence, resources, identity, shutdown and recovery.</td>
+</tr>
+<tr>
+<td>SBOM</td>
+<td>Software bill of materials listing components in an artifact.</td>
+</tr>
+<tr>
+<td>Secret</td>
+<td>Sensitive value requiring controlled injection, redaction and rotation.</td>
+</tr>
+<tr>
+<td>Service discovery</td>
+<td>Resolution of a stable service name to a reachable endpoint inside a network.</td>
+</tr>
+<tr>
+<td>Signal</td>
+<td>Kernel notification such as <code>SIGTERM</code> used for graceful shutdown.</td>
+</tr>
+<tr>
+<td>Smoke test</td>
+<td>Cheap test proving the minimum runnable contract.</td>
+</tr>
+<tr>
+<td>Tag</td>
+<td>Mutable human-readable image label; useful for discovery but insufficient as deployment identity.</td>
+</tr>
+<tr>
+<td>Test card</td>
+<td>Structured link between claim, definition, test, result, evidence and recovery.</td>
+</tr>
+<tr>
+<td>Threat model</td>
+<td>Explicit account of assets, trust boundaries, attacker abilities, abuse cases and mitigations.</td>
+</tr>
+<tr>
+<td>Volume</td>
+<td>Docker-managed persistent data location independent of a container lifecycle.</td>
+</tr>
+<tr>
+<td>Vulnerability triage</td>
+<td>Decision process that validates scanner findings, exposure, remediation and accepted residual risk.</td>
+</tr>
+</tbody>
+</table></main><footer>Author &amp; Course Lead — Badr Tajini · ESILV · 2026–2027</footer></body></html>

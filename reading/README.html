@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="Badr Tajini" name="author"/><title>Interactive E-book · Docker DevOps Foundations</title><link href="../premium_portal.css" rel="stylesheet"/><link href="../premium_experience.css" rel="stylesheet"/><link href="../learning_models.css" rel="stylesheet"/><link href="../premium_book.css" rel="stylesheet"/><script defer="" src="../course_data.js"></script><script defer="" src="../premium_experience.js"></script><script defer="" src="../learning_models.js"></script><script defer="" src="../premium_book.js"></script></head><body class="portal-page v5-page premium-book-page" data-world="laptop"><a class="skip-link" href="#main">Skip to content</a><header class="portal-topbar v5-topbar"><a class="portal-brand" href="../course_home/index.html"><span aria-hidden="true" class="portal-mark">d</span><span>DOCKER<br/>DEVOPS FOUNDATIONS</span></a><span class="course-credit">Badr Tajini · ESILV · 2026–2027</span><nav aria-label="Course tools" class="portal-nav"><a href="../interactive_companion/index.html">Companion</a><a href="../lab_portal/index.html">Labs</a><a href="../project_portal/index.html">Project</a><a href="README.html">E-book</a></nav></header><main class="portal-main v5-main" id="main">
+<a class="book-skip" href="#book-reader">Skip to e-book content</a>
+<div class="premium-book" id="premium-book">
+<aside aria-label="E-book navigation" class="book-rail">
+<div class="book-rail-inner">
+<p class="book-small-label">THE COURSE, CHAPTER BY CHAPTER</p>
+<nav aria-label="E-book chapters"><ol class="book-chapter-list"><li><a data-book-nav="" href="#start"><span class="book-nav-number">00</span><span>Start here</span><span aria-hidden="true" class="book-read-tick"></span></a></li><li><a data-book-nav="" href="#cm1"><span class="book-nav-number">01</span><span>Containers &amp; lifecycle</span><span aria-hidden="true" class="book-read-tick"></span></a></li><li><a data-book-nav="" href="#cm2"><span class="book-nav-number">02</span><span>Images &amp; identity</span><span aria-hidden="true" class="book-read-tick"></span></a></li><li><a data-book-nav="" href="#cm3"><span class="book-nav-number">03</span><span>Networks &amp; state</span><span aria-hidden="true" class="book-read-tick"></span></a></li><li><a data-book-nav="" href="#cm4"><span class="book-nav-number">04</span><span>Compose &amp; diagnosis</span><span aria-hidden="true" class="book-read-tick"></span></a></li><li><a data-book-nav="" href="#cm5"><span class="book-nav-number">05</span><span>Security &amp; trust</span><span aria-hidden="true" class="book-read-tick"></span></a></li><li><a data-book-nav="" href="#cm6"><span class="book-nav-number">06</span><span>Release &amp; recovery</span><span aria-hidden="true" class="book-read-tick"></span></a></li><li><a data-book-nav="" href="#support"><span class="book-nav-number">↗</span><span>Support &amp; glossary</span><span aria-hidden="true" class="book-read-tick"></span></a></li></ol></nav>
+<div class="book-mobile-picker"><label for="book-chapter-picker">Jump to a chapter</label><select id="book-chapter-picker"><option value="start">00 · Start here</option><option value="cm1">01 · Containers &amp; lifecycle</option><option value="cm2">02 · Images &amp; identity</option><option value="cm3">03 · Networks &amp; state</option><option value="cm4">04 · Compose &amp; diagnosis</option><option value="cm5">05 · Security &amp; trust</option><option value="cm6">06 · Release &amp; recovery</option><option value="support">↗ · Support &amp; glossary</option></select></div>
+<div class="book-progress-card">
+<div><span>Your reading</span><strong id="book-progress-count">0 / 6</strong></div>
+<progress aria-label="Chapters marked as read" id="book-progress" max="6" value="0"></progress>
+<p>Saved only in this browser. This is not assessment evidence.</p>
+<p id="book-storage-status" role="status"></p>
+</div>
+</div>
+</aside>
+<div class="book-reader" id="book-reader" tabindex="-1">
+<h1 class="book-visually-hidden">Interactive e-book: DevOps Foundations with Docker</h1>
+<section aria-labelledby="start-title" class="book-panel book-intro" id="start">
+<div class="book-intro-layout"><div><p class="book-kicker">AN INTERACTIVE FIELD GUIDE · ESILV 2026–2027</p><h2 id="start-title" tabindex="-1">The Docker course,<br/><em>at your pace.</em></h2><p class="book-intro-lead">One application. Six practical improvements. One project you can explain and recover.</p><p>Follow a visual model, try one conceptual experiment, explain the result, then use the idea in your lab.</p></div><div class="book-intro-aside"><span>01—06</span><p>Six questions. <br/>One growing service. <br/>A path you can explain.</p></div></div>
+<div class="book-intro-world"><section aria-label="Your learning environment" class="world-strip"><div class="world-selector"><button aria-pressed="true" data-world-select="laptop" type="button">My Laptop</button><button aria-pressed="false" data-world-select="remote" type="button">Remote / Cloud</button><button aria-pressed="false" data-world-select="engineer" type="button">Engineer reference</button></div>
+<div class="world-panel" data-world-panel="laptop"><span class="world-symbol">⌘</span><div><strong>My Laptop / local terminal</strong><details><summary>Execution guidance</summary><p>Type in your project folder on your laptop. Open its local browser. Docker Desktop uses a local Linux VM; no SSH is needed.</p></details></div></div>
+<div class="world-panel" data-world-panel="remote" hidden=""><span class="world-symbol">↗</span><div><strong>Remote / Cloud / SSH terminal on your own Ubuntu</strong><details><summary>Execution guidance</summary><p>After SSH, your shell is on the server. Use the laptop’s SSH tunnel to reach the server’s loopback service. Same lab, different host.</p></details></div></div>
+<div class="world-panel" data-world-panel="engineer" hidden=""><span class="world-symbol">◈</span><div><strong>Badr’s Hades reference / no student access</strong><details><summary>Reference evidence boundary</summary><p>A sanitized engineering walkthrough, not a live connection. Historical TD1/TD2 local observations; registry and TD3–TD6 Hades replay remain unexecuted.</p></details><button data-return-work="" type="button">Return to my own work</button></div></div>
+<a class="setup-link" href="../lab_portal/SETUP.html">Environment setup ↗</a></section></div>
+<div class="book-intro-cards"><article><p class="book-step-label">START WITH THE STORY</p><h3>Start — the course story</h3><p>An application running once is a useful beginning. An application that somebody else can build, identify, operate and recover is a delivery system.</p><p>We start with one ready-made web container. Then we build our supplied API, connect its database, operate the whole stack, reduce unnecessary permissions and automate a release. The final project is that same work, integrated and explained.</p><p>Use your laptop by default, or your own Ubuntu cloud server if you want to manage one. <strong>Engineer Mode</strong> shows Badr's approach on Hades; it does not give you access to his machine. The Docker learning goals and grading are the same.</p></article><article><p class="book-step-label">FIND THE PICTURE FIRST</p><h3>Concepts — find the picture first</h3><p>An <strong>image</strong> is a packaged template. A <strong>container</strong> is a particular instance of that image, with its own lifecycle. A <strong>registry</strong> stores images for download. A <strong>digest</strong> identifies exact content; a tag is a name that can move.</p><p>A <strong>network</strong> connects selected containers. A <strong>volume</strong> keeps data outside a container's disposable writable layer. A <strong>release</strong> connects a source revision, an exact image and tests that tell us whether it behaves as intended.</p><p><a href="../interactive_companion/index.html">Explore the Interactive Companion</a>. Its simulations explain these relationships; they do not execute Docker or certify your project.</p></article></div>
+<div class="book-intro-bottom"><p>New to Docker? Check your environment before Chapter 1. TD0 is ungraded preparation.</p><a data-world-link="true" href="../lab_portal/TD00.html">Open TD0 setup →</a><a href="#cm1">Begin Chapter 1 →</a></div>
+<details class="book-original-routes"><summary>Other course routes</summary><p>Read a chapter when you want the story calmly. Open the <strong>Companion</strong> when you want to experiment with a concept; open the <strong>Lab Portal</strong> when you want the commands for today's work.</p><p><a href="../course_home/index.html">Course Home</a> · <a href="../interactive_companion/index.html">Concepts</a> · <a data-world-link="true" href="../lab_portal/index.html">Today's lab</a> · <a data-world-link="true" href="../project_portal/index.html">My project</a></p></details>
+</section>
+<section aria-labelledby="cm1-title" class="book-panel book-chapter" data-book-chapter="cm1" id="cm1">
+<div class="book-chapter-heading">
+<p class="book-kicker">CHAPTER 01 <span>·</span> CM1 / TD01</p>
+<h2 id="cm1-title" tabindex="-1">what is actually running?</h2>
+<p class="book-chapter-deck">Containers &amp; lifecycle · One idea to understand before TD01</p>
+</div>
+<div class="book-hero-figure"><figure class="architecture" data-hero-td="1"><img alt="A pinned image creates a distinct web container. Browser traffic enters the Docker host through 127.0.0.1:8080, then reaches container port 8080. Stopping or removing that container does not remove its source image." loading="lazy" src="../visual_assets/td_architectures/TD1_ARCHITECTURE/hero.png"/><figcaption><span>TD1 / Image and instance</span><button data-zoom-hero="" type="button">Inspect architecture ↗</button></figcaption></figure><p class="book-hero-caption">TD1 establishes the runtime with a ready-made web stand-in; the supplied API starts in TD2. Follow the highlighted relationship before trying the lab.</p></div>
+<div aria-label="Chapter 1 reading steps" class="book-tabs">
+<button aria-controls="cm1-learn" aria-pressed="true" data-book-mode="learn" type="button">LEARN</button>
+<button aria-controls="cm1-play" aria-pressed="false" data-book-mode="play" type="button">PLAY</button>
+<button aria-controls="cm1-why" aria-pressed="false" data-book-mode="why" type="button">WHY?</button>
+<button aria-controls="cm1-deeper" aria-pressed="false" data-book-mode="deeper" type="button">GO DEEPER</button>
+</div>
+<div class="book-mode-panel" data-mode-panel="learn" id="cm1-learn"><p class="book-step-label">01 · Understand the system</p><h3>What is the model telling us?</h3><p>Docker's client sends a request to the Docker Engine. The engine creates and manages containers. The terminal you type in and the host where the engine runs may be different machines. Docker Desktop adds a Linux virtual machine underneath your containers.</p><p>Stopping a container stops its main process; it does not remove the container. Removing a container removes its writable layer. Recreating it from the same image creates a new instance. This is why image identity and saved run instructions matter.</p></div>
+<div class="book-mode-panel" data-mode-panel="play" id="cm1-play"><p class="book-step-label">02 · Change one thing</p><h3>Container lifecycle</h3>
+<div class="book-model-frame">
+<div class="book-model-head"><span>CONCEPTUAL EXPERIMENT</span><strong>Container lifecycle</strong></div>
+<p>Watch what changes when a container stops, starts, or is replaced. Predict the result, use the controls, then explain what changed.</p>
+<div aria-label="Container lifecycle" class="book-model" data-course-model="imageLifecycle"></div>
+<p class="book-model-boundary">This model does not run Docker or verify your lab. Use the lab checks to collect real evidence.</p>
+<noscript><p>Enable JavaScript to use this conceptual experiment. The explanation and lab links remain available below.</p></noscript>
+</div></div>
+<div class="book-mode-panel" data-mode-panel="why" id="cm1-why"><p class="book-step-label">03 · Explain the result</p><h3>Why does this matter?</h3><p>A published port is a route from the host to a container. Binding it to <code>127.0.0.1</code> keeps that host-side entry local. On your laptop, use the browser directly. On your cloud server, use an SSH tunnel from the laptop to that server's loopback.</p><p class="book-check">Before the lab: say what you expect to change, and what observation would prove it.</p></div>
+<div class="book-mode-panel" data-mode-panel="deeper" id="cm1-deeper">
+<p class="book-step-label">04 · Follow the question</p><h3>Read, then test it in your own environment.</h3>
+<div class="book-resource-grid"><a href="../interactive_companion/index.html#foundations">Interactive Companion<span>Detailed explanation and retrieval question ↗</span></a><a href="../1_cm/final/CM1/index.html">CM1 lecture<span>Current visual teaching deck ↗</span></a><a href="../1_cm/final/CM1_delivery_system_and_container_model.pdf">CM1 PDF<span>Read or print the lecture ↗</span></a></div>
+<p class="book-source-link"><a href="../interactive_companion/index.html#foundations">Explore lifecycle</a> · <a data-world-link="true" href="../lab_portal/TD01.html">Try TD1</a></p>
+</div>
+<div class="book-apply"><div><p class="book-small-label">PUT THIS INTO YOUR PROJECT</p><h3>TD1 establishes the runtime for the same project.</h3><p>The lab provides the commands and evidence checks. The project view shows what this stage adds.</p></div><div class="book-apply-actions"><a class="book-primary-link" data-world-link="true" href="../lab_portal/TD01.html#work">See complete TD01 implementation →</a><a data-world-link="true" href="../project_portal/index.html#stage-1">See project after TD01 ↗</a></div></div>
+<div class="book-end-actions"><button aria-pressed="false" class="book-mark-read" data-mark-read="cm1" type="button">Mark this chapter as read</button><a href="#cm2">Next: chapter 2 →</a></div>
+</section>
+<section aria-labelledby="cm2-title" class="book-panel book-chapter" data-book-chapter="cm2" id="cm2">
+<div class="book-chapter-heading">
+<p class="book-kicker">CHAPTER 02 <span>·</span> CM2 / TD02</p>
+<h2 id="cm2-title" tabindex="-1">what exactly did we build?</h2>
+<p class="book-chapter-deck">Images &amp; identity · One idea to understand before TD02</p>
+</div>
+<div class="book-hero-figure"><figure class="architecture" data-hero-td="2"><img alt="Source and Dockerfile are build inputs. The API image is run and tested before publication. The registry stores the resulting artifact; digest D identifies its exact content." loading="lazy" src="../visual_assets/td_architectures/TD2_ARCHITECTURE/hero.png"/><figcaption><span>TD2 / Source to exact artifact</span><button data-zoom-hero="" type="button">Inspect architecture ↗</button></figcaption></figure><p class="book-hero-caption">One application after TD02. Follow the highlighted relationship before trying the lab.</p></div>
+<div aria-label="Chapter 2 reading steps" class="book-tabs">
+<button aria-controls="cm2-learn" aria-pressed="true" data-book-mode="learn" type="button">LEARN</button>
+<button aria-controls="cm2-play" aria-pressed="false" data-book-mode="play" type="button">PLAY</button>
+<button aria-controls="cm2-why" aria-pressed="false" data-book-mode="why" type="button">WHY?</button>
+<button aria-controls="cm2-deeper" aria-pressed="false" data-book-mode="deeper" type="button">GO DEEPER</button>
+</div>
+<div class="book-mode-panel" data-mode-panel="learn" id="cm2-learn"><p class="book-step-label">01 · Understand the system</p><h3>What is the model telling us?</h3><p>The build context is the set of files the builder can see. <code>.dockerignore</code> keeps unrelated files and secrets out. A Dockerfile describes the steps that turn source and dependencies into an image. A multi-stage build separates build tools from the runtime image.</p><p>Cache can make an unchanged step faster, but it does not prove correctness or reproducibility. Check what went into the image, which user runs the application, and what its health and version endpoints actually report.</p></div>
+<div class="book-mode-panel" data-mode-panel="play" id="cm2-play"><p class="book-step-label">02 · Change one thing</p><h3>Artifact identity</h3>
+<div class="book-model-frame">
+<div class="book-model-head"><span>CONCEPTUAL EXPERIMENT</span><strong>Artifact identity</strong></div>
+<p>Move a tag, then compare it with the content identified by a digest. Predict the result, use the controls, then explain what changed.</p>
+<div aria-label="Artifact identity" class="book-model" data-course-context="tag" data-course-model="releaseIdentity"></div>
+<p class="book-model-boundary">This model does not run Docker or verify your lab. Use the lab checks to collect real evidence.</p>
+<noscript><p>Enable JavaScript to use this conceptual experiment. The explanation and lab links remain available below.</p></noscript>
+</div></div>
+<div class="book-mode-panel" data-mode-panel="why" id="cm2-why"><p class="book-step-label">03 · Explain the result</p><h3>Why does this matter?</h3><p>A Git commit identifies source; a registry digest identifies image content. They are related, not interchangeable. Build from the intended source, record the resulting digest, and pull that exact digest when you want the same artifact elsewhere.</p><p class="book-check">Before the lab: say what you expect to change, and what observation would prove it.</p></div>
+<div class="book-mode-panel" data-mode-panel="deeper" id="cm2-deeper">
+<p class="book-step-label">04 · Follow the question</p><h3>Read, then test it in your own environment.</h3>
+<div class="book-resource-grid"><a href="../interactive_companion/index.html#images">Interactive Companion<span>Detailed explanation and retrieval question ↗</span></a><a href="../1_cm/final/CM2/index.html">CM2 lecture<span>Current visual teaching deck ↗</span></a><a href="../1_cm/final/CM2_reproducible_image_engineering.pdf">CM2 PDF<span>Read or print the lecture ↗</span></a></div>
+<p class="book-source-link"><a href="../interactive_companion/index.html#images">Explore images</a> · <a data-world-link="true" href="../lab_portal/TD02.html">Try TD2</a></p>
+</div>
+<div class="book-apply"><div><p class="book-small-label">PUT THIS INTO YOUR PROJECT</p><h3>TD02 develops the same application.</h3><p>The lab provides the commands and evidence checks. The project view shows what this stage adds.</p></div><div class="book-apply-actions"><a class="book-primary-link" data-world-link="true" href="../lab_portal/TD02.html#work">See complete TD02 implementation →</a><a data-world-link="true" href="../project_portal/index.html#stage-2">See project after TD02 ↗</a></div></div>
+<div class="book-end-actions"><button aria-pressed="false" class="book-mark-read" data-mark-read="cm2" type="button">Mark this chapter as read</button><a href="#cm3">Next: chapter 3 →</a></div>
+</section>
+<section aria-labelledby="cm3-title" class="book-panel book-chapter" data-book-chapter="cm3" id="cm3">
+<div class="book-chapter-heading">
+<p class="book-kicker">CHAPTER 03 <span>·</span> CM3 / TD03</p>
+<h2 id="cm3-title" tabindex="-1">what must survive replacement?</h2>
+<p class="book-chapter-deck">Networks &amp; state · One idea to understand before TD03</p>
+</div>
+<div class="book-hero-figure"><figure class="architecture" data-hero-td="3"><img alt="API calls PostgreSQL at postgres:5432 on a private network. Database files live in a named volume. A separate pg_dump backup is checked and restored into a clean, separate destination; persistence alone is not a backup." loading="lazy" src="../visual_assets/td_architectures/TD3_ARCHITECTURE/hero.png"/><figcaption><span>TD3 / Private network, durable data</span><button data-zoom-hero="" type="button">Inspect architecture ↗</button></figcaption></figure><p class="book-hero-caption">One application after TD03. Follow the highlighted relationship before trying the lab.</p></div>
+<div aria-label="Chapter 3 reading steps" class="book-tabs">
+<button aria-controls="cm3-learn" aria-pressed="true" data-book-mode="learn" type="button">LEARN</button>
+<button aria-controls="cm3-play" aria-pressed="false" data-book-mode="play" type="button">PLAY</button>
+<button aria-controls="cm3-why" aria-pressed="false" data-book-mode="why" type="button">WHY?</button>
+<button aria-controls="cm3-deeper" aria-pressed="false" data-book-mode="deeper" type="button">GO DEEPER</button>
+</div>
+<div class="book-mode-panel" data-mode-panel="learn" id="cm3-learn"><p class="book-step-label">01 · Understand the system</p><h3>What is the model telling us?</h3><p>Inside the API container, <code>localhost</code> means the API container itself. The database is another container, so the API connects to the database's name on their private Docker network: <code>postgres:5432</code>. The database does not need a published host port for that conversation.</p><p>Configuration tells the application where to connect. A secret file supplies a sensitive value without baking it into an image or putting it in the command line. Mount only what each service needs, and check actual readability by the service user.</p></div>
+<div class="book-mode-panel" data-mode-panel="play" id="cm3-play"><p class="book-step-label">02 · Change one thing</p><h3>Network and data lifetimes</h3>
+<div class="book-model-frame">
+<div class="book-model-head"><span>CONCEPTUAL EXPERIMENT</span><strong>Network and data lifetimes</strong></div>
+<p>Change the caller and trace which address each service can reach. Predict the result, use the controls, then explain what changed.</p>
+<div aria-label="Network and data lifetimes" class="book-model" data-course-model="networkPath"></div>
+<p class="book-model-boundary">This model does not run Docker or verify your lab. Use the lab checks to collect real evidence.</p>
+<noscript><p>Enable JavaScript to use this conceptual experiment. The explanation and lab links remain available below.</p></noscript>
+</div><details class="book-extra-model"><summary>Explore the caller and private DNS</summary>
+<div class="book-model-frame">
+<div class="book-model-head"><span>CONCEPTUAL EXPERIMENT</span><strong>Caller-relative localhost</strong></div>
+<p>Switch the origin and identify which localhost and service name are valid. Predict the result, use the controls, then explain what changed.</p>
+<div aria-label="Caller-relative localhost" class="book-model" data-course-model="privateDns"></div>
+<p class="book-model-boundary">This model does not run Docker or verify your lab. Use the lab checks to collect real evidence.</p>
+<noscript><p>Enable JavaScript to use this conceptual experiment. The explanation and lab links remain available below.</p></noscript>
+</div></details><details class="book-extra-model"><summary>Explore what survives replacement</summary>
+<div class="book-model-frame">
+<div class="book-model-head"><span>CONCEPTUAL EXPERIMENT</span><strong>Container versus volume lifetime</strong></div>
+<p>Replace the container, then compare a persistent volume with a separate backup. Predict the result, use the controls, then explain what changed.</p>
+<div aria-label="Container versus volume lifetime" class="book-model" data-course-model="persistence"></div>
+<p class="book-model-boundary">This model does not run Docker or verify your lab. Use the lab checks to collect real evidence.</p>
+<noscript><p>Enable JavaScript to use this conceptual experiment. The explanation and lab links remain available below.</p></noscript>
+</div></details></div>
+<div class="book-mode-panel" data-mode-panel="why" id="cm3-why"><p class="book-step-label">03 · Explain the result</p><h3>Why does this matter?</h3><p>A named volume survives replacement of its container. That is persistence, not a backup. A backup is a separate recoverable copy. You know it is useful only after checking its integrity and restoring it into a clean destination, then reading the expected data.</p><p class="book-check">Before the lab: say what you expect to change, and what observation would prove it.</p></div>
+<div class="book-mode-panel" data-mode-panel="deeper" id="cm3-deeper">
+<p class="book-step-label">04 · Follow the question</p><h3>Read, then test it in your own environment.</h3>
+<div class="book-resource-grid"><a href="../interactive_companion/index.html#runtime">Interactive Companion<span>Detailed explanation and retrieval question ↗</span></a><a href="../1_cm/final/CM3/index.html">CM3 lecture<span>Current visual teaching deck ↗</span></a><a href="../1_cm/final/CM3_runtime_contracts_networks_and_state.pdf">CM3 PDF<span>Read or print the lecture ↗</span></a></div>
+<p class="book-source-link"><a href="../interactive_companion/index.html#runtime">Explore networks and storage</a> · <a data-world-link="true" href="../lab_portal/TD03.html">Try TD3</a></p>
+</div>
+<div class="book-apply"><div><p class="book-small-label">PUT THIS INTO YOUR PROJECT</p><h3>TD03 develops the same application.</h3><p>The lab provides the commands and evidence checks. The project view shows what this stage adds.</p></div><div class="book-apply-actions"><a class="book-primary-link" data-world-link="true" href="../lab_portal/TD03.html#work">See complete TD03 implementation →</a><a data-world-link="true" href="../project_portal/index.html#stage-3">See project after TD03 ↗</a></div></div>
+<div class="book-end-actions"><button aria-pressed="false" class="book-mark-read" data-mark-read="cm3" type="button">Mark this chapter as read</button><a href="#cm4">Next: chapter 4 →</a></div>
+</section>
+<section aria-labelledby="cm4-title" class="book-panel book-chapter" data-book-chapter="cm4" id="cm4">
+<div class="book-chapter-heading">
+<p class="book-kicker">CHAPTER 04 <span>·</span> CM4 / TD04</p>
+<h2 id="cm4-title" tabindex="-1">why is this service not ready?</h2>
+<p class="book-chapter-deck">Compose &amp; diagnosis · One idea to understand before TD04</p>
+</div>
+<div class="book-hero-figure"><figure class="architecture" data-hero-td="4"><img alt="Only the proxy is published on host loopback. Proxy and API share the edge network; API and PostgreSQL share the data network. A failed proxy-to-API connection is highlighted as a possible 502 upstream failure, distinct from database readiness failure." loading="lazy" src="../visual_assets/td_architectures/TD4_ARCHITECTURE/hero.png"/><figcaption><span>TD4 / Follow one request</span><button data-zoom-hero="" type="button">Inspect architecture ↗</button></figcaption></figure><p class="book-hero-caption">One application after TD04. Follow the highlighted relationship before trying the lab.</p></div>
+<div aria-label="Chapter 4 reading steps" class="book-tabs">
+<button aria-controls="cm4-learn" aria-pressed="true" data-book-mode="learn" type="button">LEARN</button>
+<button aria-controls="cm4-play" aria-pressed="false" data-book-mode="play" type="button">PLAY</button>
+<button aria-controls="cm4-why" aria-pressed="false" data-book-mode="why" type="button">WHY?</button>
+<button aria-controls="cm4-deeper" aria-pressed="false" data-book-mode="deeper" type="button">GO DEEPER</button>
+</div>
+<div class="book-mode-panel" data-mode-panel="learn" id="cm4-learn"><p class="book-step-label">01 · Understand the system</p><h3>What is the model telling us?</h3><p>Compose describes services, networks, volumes and their relationships in one model. A service is the intended role; a container is a running instance. “Running”, “healthy” and “ready for requests” answer different questions.</p><p>Follow a request from browser to proxy, then API, then database. When it fails, preserve the symptom. State one hypothesis and choose a test that can distinguish it from another explanation. Change one thing, then run the same test again.</p></div>
+<div class="book-mode-panel" data-mode-panel="play" id="cm4-play"><p class="book-step-label">02 · Change one thing</p><h3>Follow the failed request</h3>
+<div class="book-model-frame">
+<div class="book-model-head"><span>CONCEPTUAL EXPERIMENT</span><strong>Follow the failed request</strong></div>
+<p>Trace one request through the proxy, API, and database before choosing a test. Predict the result, use the controls, then explain what changed.</p>
+<div aria-label="Follow the failed request" class="book-model" data-course-model="requestTrace"></div>
+<p class="book-model-boundary">This model does not run Docker or verify your lab. Use the lab checks to collect real evidence.</p>
+<noscript><p>Enable JavaScript to use this conceptual experiment. The explanation and lab links remain available below.</p></noscript>
+</div></div>
+<div class="book-mode-panel" data-mode-panel="why" id="cm4-why"><p class="book-step-label">03 · Explain the result</p><h3>Why does this matter?</h3><p>A useful repair includes regression checks: the original symptom is gone, and the paths that worked before still work. Restarting everything before observing can hide the cause.</p><p class="book-check">Before the lab: say what you expect to change, and what observation would prove it.</p></div>
+<div class="book-mode-panel" data-mode-panel="deeper" id="cm4-deeper">
+<p class="book-step-label">04 · Follow the question</p><h3>Read, then test it in your own environment.</h3>
+<div class="book-resource-grid"><a href="../interactive_companion/index.html#operations">Interactive Companion<span>Detailed explanation and retrieval question ↗</span></a><a href="../1_cm/final/CM4/index.html">CM4 lecture<span>Current visual teaching deck ↗</span></a><a href="../1_cm/final/CM4_compose_and_reliable_operations.pdf">CM4 PDF<span>Read or print the lecture ↗</span></a></div>
+<p class="book-source-link"><a href="../interactive_companion/index.html#operations">Explore readiness</a> · <a data-world-link="true" href="../lab_portal/TD04.html">Try TD4</a></p>
+</div>
+<div class="book-apply"><div><p class="book-small-label">PUT THIS INTO YOUR PROJECT</p><h3>TD04 develops the same application.</h3><p>The lab provides the commands and evidence checks. The project view shows what this stage adds.</p></div><div class="book-apply-actions"><a class="book-primary-link" data-world-link="true" href="../lab_portal/TD04.html#work">See complete TD04 implementation →</a><a data-world-link="true" href="../project_portal/index.html#stage-4">See project after TD04 ↗</a></div></div>
+<div class="book-end-actions"><button aria-pressed="false" class="book-mark-read" data-mark-read="cm4" type="button">Mark this chapter as read</button><a href="#cm5">Next: chapter 5 →</a></div>
+</section>
+<section aria-labelledby="cm5-title" class="book-panel book-chapter" data-book-chapter="cm5" id="cm5">
+<div class="book-chapter-heading">
+<p class="book-kicker">CHAPTER 05 <span>·</span> CM5 / TD05</p>
+<h2 id="cm5-title" tabindex="-1">what are we trusting?</h2>
+<p class="book-chapter-deck">Security &amp; trust · One idea to understand before TD05</p>
+</div>
+<div class="book-hero-figure"><figure class="architecture" data-hero-td="5"><img alt="The same application receives service-specific privilege limits while required temporary and database writes remain possible. A protected secret file is separate from the image. SBOM and scan results are tied to digest D and require human triage." loading="lazy" src="../visual_assets/td_architectures/TD5_ARCHITECTURE/hero.png"/><figcaption><span>TD5 / Useful work, limited authority</span><button data-zoom-hero="" type="button">Inspect architecture ↗</button></figcaption></figure><p class="book-hero-caption">One application after TD05. Follow the highlighted relationship before trying the lab.</p></div>
+<div aria-label="Chapter 5 reading steps" class="book-tabs">
+<button aria-controls="cm5-learn" aria-pressed="true" data-book-mode="learn" type="button">LEARN</button>
+<button aria-controls="cm5-play" aria-pressed="false" data-book-mode="play" type="button">PLAY</button>
+<button aria-controls="cm5-why" aria-pressed="false" data-book-mode="why" type="button">WHY?</button>
+<button aria-controls="cm5-deeper" aria-pressed="false" data-book-mode="deeper" type="button">GO DEEPER</button>
+</div>
+<div class="book-mode-panel" data-mode-panel="learn" id="cm5-learn"><p class="book-step-label">01 · Understand the system</p><h3>What is the model telling us?</h3><p>Least privilege means giving each process the access it needs and limiting the consequences of a mistake. Non-root users, dropped capabilities, a read-only root filesystem and a narrow writable area are different controls; one does not substitute for all the others.</p><p>Test both directions: the application still performs its intended job, and an operation it should not perform is refused. Avoid privileged containers and Docker socket mounts in the application stack.</p></div>
+<div class="book-mode-panel" data-mode-panel="play" id="cm5-play"><p class="book-step-label">02 · Change one thing</p><h3>Test the boundary</h3>
+<div class="book-model-frame">
+<div class="book-model-head"><span>CONCEPTUAL EXPERIMENT</span><strong>Test the boundary</strong></div>
+<p>Compare an allowed application action with one the runtime should refuse. Predict the result, use the controls, then explain what changed.</p>
+<div aria-label="Test the boundary" class="book-model" data-course-model="privilegeBoundary"></div>
+<p class="book-model-boundary">This model does not run Docker or verify your lab. Use the lab checks to collect real evidence.</p>
+<noscript><p>Enable JavaScript to use this conceptual experiment. The explanation and lab links remain available below.</p></noscript>
+</div></div>
+<div class="book-mode-panel" data-mode-panel="why" id="cm5-why"><p class="book-step-label">03 · Explain the result</p><h3>Why does this matter?</h3><p>An SBOM lists components. A vulnerability scan reports findings about a particular artifact at a particular time. Tie both to the exact image digest. Review severity, applicability and possible fixes; state residual risk instead of calling an image “secure” because a command completed.</p><p class="book-check">Before the lab: say what you expect to change, and what observation would prove it.</p></div>
+<div class="book-mode-panel" data-mode-panel="deeper" id="cm5-deeper">
+<p class="book-step-label">04 · Follow the question</p><h3>Read, then test it in your own environment.</h3>
+<div class="book-resource-grid"><a href="../interactive_companion/index.html#security">Interactive Companion<span>Detailed explanation and retrieval question ↗</span></a><a href="../1_cm/final/CM5/index.html">CM5 lecture<span>Current visual teaching deck ↗</span></a><a href="../1_cm/final/CM5_container_and_supply_chain_security.pdf">CM5 PDF<span>Read or print the lecture ↗</span></a></div>
+<p class="book-source-link"><a href="../interactive_companion/index.html#security">Explore trust boundaries</a> · <a data-world-link="true" href="../lab_portal/TD05.html">Try TD5</a></p>
+</div>
+<div class="book-apply"><div><p class="book-small-label">PUT THIS INTO YOUR PROJECT</p><h3>TD05 develops the same application.</h3><p>The lab provides the commands and evidence checks. The project view shows what this stage adds.</p></div><div class="book-apply-actions"><a class="book-primary-link" data-world-link="true" href="../lab_portal/TD05.html#work">See complete TD05 implementation →</a><a data-world-link="true" href="../project_portal/index.html#stage-5">See project after TD05 ↗</a></div></div>
+<div class="book-end-actions"><button aria-pressed="false" class="book-mark-read" data-mark-read="cm5" type="button">Mark this chapter as read</button><a href="#cm6">Next: chapter 6 →</a></div>
+</section>
+<section aria-labelledby="cm6-title" class="book-panel book-chapter" data-book-chapter="cm6" id="cm6">
+<div class="book-chapter-heading">
+<p class="book-kicker">CHAPTER 06 <span>·</span> CM6 / TD06</p>
+<h2 id="cm6-title" tabindex="-1">can we deliver the same artifact and return safely?</h2>
+<p class="book-chapter-deck">Release &amp; recovery · One idea to understand before TD06</p>
+</div>
+<div class="book-hero-figure"><figure class="architecture" data-hero-td="6"><img alt="CI builds once and publishes digest D. A human approves that digest; the target pulls and tests it. Passing tests retain D. Failure restores and verifies previous known-good digest P. Application rollback does not rewind database data." loading="lazy" src="../visual_assets/td_architectures/TD6_ARCHITECTURE/hero.png"/><figcaption><span>TD6 / Forward by digest, back by proof</span><button data-zoom-hero="" type="button">Inspect architecture ↗</button></figcaption></figure><p class="book-hero-caption">One application after TD06. Follow the highlighted relationship before trying the lab.</p></div>
+<div aria-label="Chapter 6 reading steps" class="book-tabs">
+<button aria-controls="cm6-learn" aria-pressed="true" data-book-mode="learn" type="button">LEARN</button>
+<button aria-controls="cm6-play" aria-pressed="false" data-book-mode="play" type="button">PLAY</button>
+<button aria-controls="cm6-why" aria-pressed="false" data-book-mode="why" type="button">WHY?</button>
+<button aria-controls="cm6-deeper" aria-pressed="false" data-book-mode="deeper" type="button">GO DEEPER</button>
+</div>
+<div class="book-mode-panel" data-mode-panel="learn" id="cm6-learn"><p class="book-step-label">01 · Understand the system</p><h3>What is the model telling us?</h3><p>The pipeline validates source and definitions, builds an image, records its identity and checks it. Limit each job's permissions. Publishing an image and deploying it are separate actions; the target host should receive the exact approved digest.</p><p>Smoke tests ask whether the deployed application can perform a few important actions. Keep a previous known-good digest before promotion. If the new version fails, restore that application version and test it again.</p></div>
+<div class="book-mode-panel" data-mode-panel="play" id="cm6-play"><p class="book-step-label">02 · Change one thing</p><h3>A release decision</h3>
+<div class="book-model-frame">
+<div class="book-model-head"><span>CONCEPTUAL EXPERIMENT</span><strong>A release decision</strong></div>
+<p>Approve, deploy, verify, then return to the previous known-good digest when needed. Predict the result, use the controls, then explain what changed.</p>
+<div aria-label="A release decision" class="book-model" data-course-context="release" data-course-model="releaseIdentity"></div>
+<p class="book-model-boundary">This model does not run Docker or verify your lab. Use the lab checks to collect real evidence.</p>
+<noscript><p>Enable JavaScript to use this conceptual experiment. The explanation and lab links remain available below.</p></noscript>
+</div></div>
+<div class="book-mode-panel" data-mode-panel="why" id="cm6-why"><p class="book-step-label">03 · Explain the result</p><h3>Why does this matter?</h3><p>Application rollback does not rewind database data. An old application may be incompatible with a new schema. Data recovery requires its own tested backup and restore procedure; never treat volume deletion as rollback. Kubernetes is the next-course handoff, not another cluster-administration assignment here.</p><p class="book-check">Before the lab: say what you expect to change, and what observation would prove it.</p></div>
+<div class="book-mode-panel" data-mode-panel="deeper" id="cm6-deeper">
+<p class="book-step-label">04 · Follow the question</p><h3>Read, then test it in your own environment.</h3>
+<div class="book-resource-grid"><a href="../interactive_companion/index.html#delivery">Interactive Companion<span>Detailed explanation and retrieval question ↗</span></a><a href="../1_cm/final/CM6/index.html">CM6 lecture<span>Current visual teaching deck ↗</span></a><a href="../1_cm/final/CM6_cicd_release_and_kubernetes_handoff.pdf">CM6 PDF<span>Read or print the lecture ↗</span></a></div>
+<p class="book-source-link"><a href="../interactive_companion/index.html#delivery">Explore release and rollback</a> · <a data-world-link="true" href="../lab_portal/TD06.html">Try TD6</a></p>
+</div>
+<div class="book-apply"><div><p class="book-small-label">PUT THIS INTO YOUR PROJECT</p><h3>TD06 develops the same application.</h3><p>The lab provides the commands and evidence checks. The project view shows what this stage adds.</p></div><div class="book-apply-actions"><a class="book-primary-link" data-world-link="true" href="../lab_portal/TD06.html#work">See complete TD06 implementation →</a><a data-world-link="true" href="../project_portal/index.html#stage-6">See project after TD06 ↗</a></div></div>
+<div class="book-end-actions"><button aria-pressed="false" class="book-mark-read" data-mark-read="cm6" type="button">Mark this chapter as read</button><a href="#support">Next: support →</a></div>
+</section>
+<section aria-labelledby="support-title" class="book-panel book-support" id="support">
+<p class="book-kicker">SUPPORT · THE FULL PATH</p><h2 id="support-title" tabindex="-1">Keep the system<br/><em>understandable.</em></h2><p class="book-chapter-deck">Find the lab route, project handoff, key terms, and help when an observation surprises you.</p>
+<div class="book-support-grid"><details class="book-support-card" open=""><summary><span>Labs</span>Lab connections</summary><div><p><a data-world-link="true" href="../lab_portal/TD00.html">TD0 — tools</a> → <a data-world-link="true" href="../lab_portal/TD01.html">TD1 — container</a> → <a data-world-link="true" href="../lab_portal/TD02.html">TD2 — image</a> → <a data-world-link="true" href="../lab_portal/TD03.html">TD3 — data</a> → <a data-world-link="true" href="../lab_portal/TD04.html">TD4 — operations</a> → <a data-world-link="true" href="../lab_portal/TD05.html">TD5 — security</a> → <a data-world-link="true" href="../lab_portal/TD06.html">TD6 — release</a>.</p><p>There is one lab page for each stage. Its environment box tells you where to type. Its target diagram predicts the system you should observe. Its checks tell you what to verify before moving on.</p></div></details><details class="book-support-card" open=""><summary><span>Project</span>Project connections</summary><div><p>You have already built the project during the labs. Finish the integration, check that it can be replayed, describe one failure and its repair, and practice explaining your own decisions.</p><p>Defense window: <strong>30 November–4 December 2026</strong>. Each student has an individual 8–10 minute defense under the published protocol. The window is not a submission deadline; Badr will communicate appointments and submission arrangements.</p><p><a data-world-link="true" href="../project_portal/index.html">See project progress and defense readiness</a>.</p></div></details><details class="book-support-card" open=""><summary><span>Glossary</span>Glossary</summary><div><ul><li><strong>Host:</strong> the machine running the Docker Engine; with Desktop, the engine is inside its Linux VM.</li><li><strong>Loopback:</strong> an address referring back to the machine or network namespace where the request starts.</li><li><strong>Port publication:</strong> a host-side route to a container port.</li><li><strong>Health:</strong> the result of a configured check; inspect what that check actually tests.</li><li><strong>Readiness:</strong> whether the application can currently serve the intended request, including necessary dependencies.</li><li><strong>Immutable:</strong> identified by content that cannot change under that identifier.</li><li><strong>SBOM:</strong> a software bill of materials, listing components in an artifact.</li><li><strong>Rollback:</strong> return the application to a previous known-good version; data recovery is separate.</li></ul><p><a href="student_support/glossary.html">Go deeper: full glossary</a> · <a href="student_support/REFERENCES.html">Official references</a></p></div></details><details class="book-support-card" open=""><summary><span>Help</span>Help</summary><div><p>Open the current lab's “If it fails” guidance first. Ask on Discord remotely or Badr on campus with the exact command, exact error and <strong>My Laptop / My Own Cloud</strong>. Never send secrets. Engineer Mode is a reference you can consult, not a third runtime to report.</p></div></details></div>
+<div class="book-resource-grid"><a href="student_support/glossary.html">Full glossary<span>Precise terms ↗</span></a><a href="student_support/REFERENCES.html">Official references<span>Primary documentation ↗</span></a><a href="3_project/PROJECT_BRIEF.html">Project requirements and assessment expectations →</a></div>
+<p class="book-support-close">The e-book explains the ideas. Your lab results, source, and recorded observations support your project claims.</p>
+</section>
+<footer class="book-footer"><p>Read a chapter. Test the idea. Verify it in your own lab.</p><button id="book-print" type="button">Print the e-book</button><p aria-live="polite" class="book-visually-hidden" id="book-live-status"></p></footer>
+</div>
+</div></main><footer class="portal-footer"><strong>One application. Six labs. One project.</strong> <span>Ask on Discord remotely, or Badr on campus.</span><p data-world-storage-note="">Environment and reading position stay in this browser. They are not assessment evidence.</p></footer><dialog aria-label="Architecture at full size" class="hero-dialog"><button data-close-hero="" type="button">Close ×</button><img alt=""/><a data-full-hero="" rel="noopener" target="_blank">Open full-resolution image · pinch to zoom ↗</a><p></p></dialog><noscript><style>.world-panel[hidden]{display:flex!important}[data-world-select], [data-return-work], [data-zoom-hero]{display:none!important}</style><p class="no-script">Interactive controls need JavaScript. All canonical instructions remain available below or through the course PDFs.</p></noscript></body></html>

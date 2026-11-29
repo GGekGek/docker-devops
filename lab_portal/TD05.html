@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="Badr Tajini" name="author"/><title>TD5 — Harden the same application · Docker DevOps Foundations</title><link href="../premium_portal.css" rel="stylesheet"/><link href="../premium_experience.css" rel="stylesheet"/><link href="../learning_models.css" rel="stylesheet"/><link href="../premium_journeys.css" rel="stylesheet"/><script defer="" src="../course_data.js"></script><script defer="" src="../premium_experience.js"></script><script defer="" src="../learning_models.js"></script><script defer="" src="../premium_journeys.js"></script></head><body class="portal-page v5-page lab-journey-page" data-world="laptop"><a class="skip-link" href="#main">Skip to content</a><header class="portal-topbar v5-topbar"><a class="portal-brand" href="../course_home/index.html"><span aria-hidden="true" class="portal-mark">d</span><span>DOCKER<br/>DEVOPS FOUNDATIONS</span></a><span class="course-credit">Badr Tajini · ESILV · 2026–2027</span><nav aria-label="Course tools" class="portal-nav"><a href="../interactive_companion/index.html">Companion</a><a href="index.html">Labs</a><a href="../project_portal/index.html">Project</a><a href="../reading/README.html">E-book</a></nav></header><main class="portal-main v5-main" id="main"><div class="lab-journey" data-lab-id="TD05" data-lab-journey=""><div class="lab-world"><section aria-label="Your learning environment" class="world-strip"><div class="world-selector"><button aria-pressed="true" data-world-select="laptop" type="button">My Laptop</button><button aria-pressed="false" data-world-select="remote" type="button">Remote / Cloud</button><button aria-pressed="false" data-world-select="engineer" type="button">Engineer reference</button></div>
+<div class="world-panel" data-world-panel="laptop"><span class="world-symbol">⌘</span><div><strong>My Laptop / local terminal</strong><details><summary>Execution guidance</summary><p>Type in your project folder on your laptop. Open its local browser. Docker Desktop uses a local Linux VM; no SSH is needed.</p></details></div></div>
+<div class="world-panel" data-world-panel="remote" hidden=""><span class="world-symbol">↗</span><div><strong>Remote / Cloud / SSH terminal on your own Ubuntu</strong><details><summary>Execution guidance</summary><p>After SSH, your shell is on the server. Use the laptop’s SSH tunnel to reach the server’s loopback service. Same lab, different host.</p></details></div></div>
+<div class="world-panel" data-world-panel="engineer" hidden=""><span class="world-symbol">◈</span><div><strong>Badr’s Hades reference / no student access</strong><details><summary>Reference evidence boundary</summary><p>A sanitized engineering walkthrough, not a live connection. Historical TD1/TD2 local observations; registry and TD3–TD6 Hades replay remain unexecuted.</p></details><button data-return-work="" type="button">Return to my own work</button></div></div>
+<a class="setup-link" href="SETUP.html">Environment setup ↗</a></section></div><nav aria-label="Lab sequence" class="lab-course-rail"><a data-world-href="" href="TD00.html">TD0</a><a data-world-href="" href="TD01.html">TD1</a><a data-world-href="" href="TD02.html">TD2</a><a data-world-href="" href="TD03.html">TD3</a><a data-world-href="" href="TD04.html">TD4</a><a aria-current="page" data-world-href="" href="TD05.html">TD5</a><a data-world-href="" href="TD06.html">TD6</a><a data-world-href="" href="../project_portal/index.html">Final project</a></nav><div class="lab-layout"><div class="lab-primary-navigation"><label class="lab-section-picker">Current section<select aria-label="Choose lab section" data-section-picker=""><option value="where-am-i">01 / Where am I?</option><option value="mission">02 / Today's mission</option><option value="architecture">03 / Final architecture image</option><option value="environment">04 / My environment</option><option value="work">05 / Step-by-step work</option><option value="checkpoint">06 / Live checkpoint</option><option value="project">07 / What changed in my project</option><option value="engineer">08 / Engineer Mode</option><option value="help">09 / Help</option></select></label><nav aria-label="Sections of this lab" class="lab-section-nav"><a aria-controls="where-am-i" data-section-link="where-am-i" href="#where-am-i"><i aria-hidden="true" data-section-status="">○</i><span>01</span>Where am I?</a><a aria-controls="mission" data-section-link="mission" href="#mission"><i aria-hidden="true" data-section-status="">○</i><span>02</span>Today's mission</a><a aria-controls="architecture" data-section-link="architecture" href="#architecture"><i aria-hidden="true" data-section-status="">○</i><span>03</span>Final architecture image</a><a aria-controls="environment" data-section-link="environment" href="#environment"><i aria-hidden="true" data-section-status="">○</i><span>04</span>My environment</a><a aria-controls="work" data-section-link="work" href="#work"><i aria-hidden="true" data-section-status="">○</i><span>05</span>Step-by-step work</a><a aria-controls="checkpoint" data-section-link="checkpoint" href="#checkpoint"><i aria-hidden="true" data-section-status="">○</i><span>06</span>Live checkpoint</a><a aria-controls="project" data-section-link="project" href="#project"><i aria-hidden="true" data-section-status="">○</i><span>07</span>What changed in my project</a><a aria-controls="engineer" data-section-link="engineer" href="#engineer"><i aria-hidden="true" data-section-status="">○</i><span>08</span>Engineer Mode</a><a aria-controls="help" data-section-link="help" href="#help"><i aria-hidden="true" data-section-status="">○</i><span>09</span>Help</a></nav><p class="lab-navigation-note">✓ visited · ● current · ○ unvisited<br/> Navigation only, not assessment.</p></div><div class="lab-content-column"><section aria-labelledby="where-am-i-heading" class="lab-section lab-opening" data-primary-panel="where-am-i" id="where-am-i"><div class="lab-primary-heading"><p class="lab-eyebrow">TD05 · <span data-primary-context="">My Laptop</span></p><h2 id="where-am-i-heading" tabindex="-1">01 / WHERE AM I?</h2></div><div class="lab-cover-copy"><h1 id="td5-harden-and-inspect-the-same-application">TD5 — Harden and inspect the same application</h1>
+<p><strong>Duration:</strong> 180 minutes. <strong>Assessment:</strong> TD5 contributes 8 course points.</p>
+<div class="lab-source-where"><h2 id="where-are-we-in-the-project">Where are we in the project?</h2>
+<p>TD4 gave us a working proxy → API → PostgreSQL stack, a private database network, a persistent volume, and a known-good API digest. TD5 keeps that stack and digest while reducing what each process can do and recording the software inside the image. TD6 will release the next digest.</p>
+</div><p><strong>This stage adds:</strong> Least-privilege controls and reviewed supply-chain findings.</p></div><div class="lab-primary-actions"><span></span><a class="lab-step-control lab-step-next" href="#mission">Next: Today's mission →</a></div></section><section aria-labelledby="mission-heading" class="lab-section lab-mission" data-primary-panel="mission" id="mission"><div class="lab-primary-heading"><p class="lab-eyebrow">TD05 · <span data-primary-context="">My Laptop</span></p><h2 id="mission-heading" tabindex="-1">02 / TODAY'S MISSION</h2></div><div class="lab-mission"><h2>Today's mission</h2>
+<p>Harden the same working application, prove allowed requests still work and a forbidden root-filesystem write fails for the intended reason, then produce an SBOM and vulnerability scan for the exact running API digest. Create and justify your own controls and a bounded risk decision. Keep the database's required writable data path.</p>
+</div><div class="lab-primary-actions"><a class="lab-step-control" href="#where-am-i">← Where am I?</a><a class="lab-step-control lab-step-next" href="#architecture">Next: Final architecture image →</a></div></section><section aria-labelledby="architecture-heading" class="lab-section lab-target-architecture" data-primary-panel="architecture" id="architecture"><div class="lab-primary-heading"><p class="lab-eyebrow">TD05 · <span data-primary-context="">My Laptop</span></p><h2 id="architecture-heading" tabindex="-1">03 / FINAL ARCHITECTURE IMAGE</h2></div><figure class="architecture" data-hero-td="5"><img alt="The same application receives service-specific privilege limits while required temporary and database writes remain possible. A protected secret file is separate from the image. SBOM and scan results are tied to digest D and require human triage." loading="lazy" src="../visual_assets/td_architectures/TD5_ARCHITECTURE/hero.png"/><figcaption><span>TD5 / Useful work, limited authority</span><button data-zoom-hero="" type="button">Inspect architecture ↗</button></figcaption></figure><div class="lab-primary-actions"><a class="lab-step-control" href="#mission">← Today's mission</a><a class="lab-step-control lab-step-next" href="#environment">Next: My environment →</a></div></section><section aria-labelledby="environment-heading" class="lab-section lab-environment" data-primary-panel="environment" id="environment"><div class="lab-primary-heading"><p class="lab-eyebrow">TD05 · <span data-primary-context="">My Laptop</span></p><h2 id="environment-heading" tabindex="-1">04 / MY ENVIRONMENT</h2></div><div aria-label="Student execution environment" class="world-selector" role="group"><button data-world-select="laptop" type="button">My Laptop</button><button data-world-select="remote" type="button">My Own Cloud</button></div><div class="lab-environment-grid"><div class="lab-prereqs"><details open=""><summary>Before you start</summary><div class="lab-prereq-source"><h2>Before you start</h2>
+<p>Work in your private project repository based on the student starter, where compose.yaml and scripts/ sit together. Keep the TD4 data and secret volumes and use the same Docker host. <strong>My Laptop:</strong> run Bash locally or in Ubuntu WSL with Docker Desktop integration. <strong>My Own Cloud:</strong> SSH to your Ubuntu host and run the same work there; use a laptop SSH tunnel to view the loopback proxy. Hades is an engineering example, not a student login.</p>
+<p>First confirm TD4 smoke and persistence checks pass. Your non-secret release.env must name a real ghcr.io image digest. If your scanner or platform prerequisite is unavailable, record <strong>BLOCKED</strong> with the failed command and reason. Never mount the Docker socket, host root, devices or host namespaces into an application or scanner container. Keep secrets out of command output and Git.</p>
+<p>The starter operational scripts stop with exit 64 until you implement their marked tasks. Complete your regression and runtime-contract checks from the published lab requirements; they must fail on a mismatched identity or a broken required behavior. A supplied stub is not an executed check.</p>
+</div></details></div><div class="lab-execution"><div aria-label="Execution context" class="lab-context-cards">
+<div class="lab-context-card" data-execution-note="laptop"><span aria-hidden="true" class="lab-context-icon">⌘</span><div><strong>My Laptop</strong><p>Type in your local Bash terminal. Docker runs on your laptop or inside Docker Desktop’s Linux VM. Open browser checks on your laptop.</p></div></div>
+<div class="lab-context-card" data-execution-note="remote"><span aria-hidden="true" class="lab-context-icon">↗</span><div><strong>My Own Cloud</strong><p>After SSH, type Docker commands in your own Ubuntu server’s terminal. For browser checks, use a separate laptop terminal for the SSH tunnel. The server’s localhost and your laptop’s localhost are different.</p></div></div>
+<p class="lab-engineer-context" data-engineer-context="" hidden="">Engineer Mode is Badr’s sanitized Hades reference. Students do not log in to Hades. Use your own laptop or server for the lab commands.</p>
+</div><a class="lab-setup-link" data-world-href="" href="SETUP.html">Check my setup and tunnel instructions <span aria-hidden="true">↗</span></a></div></div><div class="lab-primary-actions"><a class="lab-step-control" href="#architecture">← Final architecture image</a><a class="lab-step-control lab-step-next" href="#work">Next: Step-by-step work →</a></div></section><section aria-labelledby="work-heading" class="lab-section lab-work" data-primary-panel="work" id="work"><div class="lab-primary-heading"><p class="lab-eyebrow">TD05 · <span data-primary-context="">My Laptop</span></p><h2 id="work-heading" tabindex="-1">05 / STEP-BY-STEP WORK</h2></div><div class="lab-work-intro"><div><p class="lab-eyebrow">05 / STEP-BY-STEP WORK</p><h2>Do the work, one step at a time.</h2><p>Follow the commands in order. Keep the same terminal open so values from earlier steps remain available.</p></div><div class="lab-progress-card"><strong data-progress-count="">0/5</strong><span>steps self-marked</span><div class="lab-progress-track"><span data-progress-fill=""></span></div><small>Stored only in this browser; no Docker or grading check runs here.</small><button data-progress-reset="" type="button">Reset my markers</button></div></div>
+<div aria-label="Choose a lab step" class="lab-stepper" role="group"><button aria-controls="step-1" aria-current="step" class="lab-step-tab" data-step-target="1" type="button"><span class="lab-step-number">01</span><span class="lab-step-tab-title">Name the threat and exact artifact · 30 minutes</span><span aria-hidden="true" class="lab-step-dot"></span></button><button aria-controls="step-2" aria-current="false" class="lab-step-tab" data-step-target="2" type="button"><span class="lab-step-number">02</span><span class="lab-step-tab-title">Produce an SBOM and scan without a daemon socket · 30 minutes</span><span aria-hidden="true" class="lab-step-dot"></span></button><button aria-controls="step-3" aria-current="false" class="lab-step-tab" data-step-target="3" type="button"><span class="lab-step-number">03</span><span class="lab-step-tab-title">Build your hardening and test the permitted path · 45 minutes</span><span aria-hidden="true" class="lab-step-dot"></span></button><button aria-controls="step-4" aria-current="false" class="lab-step-tab" data-step-target="4" type="button"><span class="lab-step-number">04</span><span class="lab-step-tab-title">Prove a forbidden action fails for the intended reason · 25 minutes</span><span aria-hidden="true" class="lab-step-dot"></span></button><button aria-controls="step-5" aria-current="false" class="lab-step-tab" data-step-target="5" type="button"><span class="lab-step-number">05</span><span class="lab-step-tab-title">Triage, verify recovery and save · 50 minutes</span><span aria-hidden="true" class="lab-step-dot"></span></button></div>
+<div class="lab-step-panels"><section aria-label="Step 1: Step 1 — Name the threat and exact artifact · 30 minutes" class="lab-step-panel" data-step-panel="1" id="step-1">
+<div class="lab-step-panel-head"><span class="lab-step-panel-index">STEP 01 / 05</span><label class="lab-self-mark"><input data-step-reviewed="1" type="checkbox"/> I reviewed this step</label></div>
+<div class="lab-step-source"><h2>Step 1 — Name the threat and exact artifact · 30 minutes</h2>
+<p><strong>Why:</strong> A security control needs an abuse case and a test. A scanner count alone is not a security decision.</p>
+<p>Run this from your project root:</p>
+<pre><code class="language-bash">set -euo pipefail
+. scripts/course-env.sh
+set -a; . ./release.env; set +a
+case "$DELIVERY_API_IMAGE" in ghcr.io/*@sha256:*) ;; *) echo 'BLOCKED: exact GHCR digest required'; exit 1;; esac
+mkdir -p evidence/TD05
+printf 'captured_at_utc=%s\nimage=%s\n' "$(date -u +%FT%TZ)" "$DELIVERY_API_IMAGE" &gt; evidence/TD05/image-under-review.txt
+docker compose -p docker-delivery ps | tee evidence/TD05/before-ps.txt
+bash scripts/smoke.sh | tee evidence/TD05/before-smoke.txt
+bash scripts/regression.sh | tee evidence/TD05/before-regression.txt
+</code></pre>
+<p>Write evidence/TD05/THREAT_MODEL.md. For each asset, identify an attacker path, likely abuse, a specific control and a test that could disprove your claim. Cover the Docker daemon, database network, password file, API/proxy filesystem, image identity and one runtime dependency. For one non-assessed example: a public documentation page should have an owner and review date; test that the link still resolves. Add your actual host observations and justify at least one tradeoff.</p>
+<p><strong>Expected and verify:</strong> Baseline smoke and persistence regression pass, and the scanned image coordinate matches the running container. If they differ, stop before scanning.</p>
+</div>
+<div class="lab-step-actions"><span></span><button class="lab-step-control lab-step-next" data-step-target="2" type="button">Next step →</button></div>
+</section><section aria-label="Step 2: Step 2 — Produce an SBOM and scan without a daemon socket · 30 minutes" class="lab-step-panel" data-step-panel="2" id="step-2">
+<div class="lab-step-panel-head"><span class="lab-step-panel-index">STEP 02 / 05</span><label class="lab-self-mark"><input data-step-reviewed="2" type="checkbox"/> I reviewed this step</label></div>
+<div class="lab-step-source"><h2>Step 2 — Produce an SBOM and scan without a daemon socket · 30 minutes</h2>
+<p><strong>Why:</strong> The SBOM and findings must describe exactly the immutable image from Step 1. Trivy receives a read-only exported image tar, never the daemon socket.</p>
+<pre><code class="language-bash">scan_dir="$(mktemp -d)"
+trap 'rm -f -- "$scan_dir/api.tar"; rmdir -- "$scan_dir"' EXIT
+docker image save --output "$scan_dir/api.tar" "$DELIVERY_API_IMAGE"
+test -s "$scan_dir/api.tar"
+docker run --rm --platform "$COURSE_IMAGE_PLATFORM" \
+  --mount "type=bind,source=$scan_dir,target=/scan,readonly" \
+  "$TRIVY_IMAGE" image --input /scan/api.tar --format cyclonedx \
+  &gt; evidence/TD05/sbom.cdx.json
+docker run --rm --platform "$COURSE_IMAGE_PLATFORM" \
+  --mount "type=bind,source=$scan_dir,target=/scan,readonly" \
+  "$TRIVY_IMAGE" image --input /scan/api.tar --scanners vuln --format json \
+  &gt; evidence/TD05/vulnerabilities.json
+python3 -m json.tool evidence/TD05/sbom.cdx.json &gt;/dev/null
+python3 -m json.tool evidence/TD05/vulnerabilities.json &gt;/dev/null
+printf '%s\n' "$DELIVERY_API_IMAGE" &gt; evidence/TD05/scanned-digest.txt
+sha256sum evidence/TD05/sbom.cdx.json evidence/TD05/vulnerabilities.json \
+  &gt; evidence/TD05/scanner-artifacts.sha256
+rm -f -- "$scan_dir/api.tar"
+rmdir -- "$scan_dir"
+trap - EXIT
+</code></pre>
+<p>The scanner may download or refresh its vulnerability database. Record scanner image version, UTC time, database/update status shown in stderr, and any offline or update failure. A JSON parse alone does not prove database freshness. Keep the unfiltered JSON for review; TD6's release gate applies its own <code>CRITICAL,HIGH</code> and fixed-vulnerability policy. Do not silently reinterpret that filtered CI file as a complete inventory.</p>
+<p><strong>Expected and verify:</strong> Both JSON files are nonempty and parse; <code>scanned-digest.txt</code> equals the Step 1 digest; <code>sha256sum -c evidence/TD05/scanner-artifacts.sha256</code> passes. Inspect <code>sbom.cdx.json</code> for <code>bomFormat: CycloneDX</code> and a <code>components</code> array. Finding counts vary with the actual image and database. Record what you saw, never a prewritten PASS or CVE count.</p>
+<p><strong>If it fails:</strong> Record <strong>BLOCKED: scan/database unavailable</strong> and the exact scanner error. Correct network/cache availability or rerun the pinned scanner. Do not mount <code>/var/run/docker.sock</code> to work around the failure.</p>
+</div>
+<div class="lab-step-actions"><button class="lab-step-control" data-step-target="1" type="button">← Previous step</button><button class="lab-step-control lab-step-next" data-step-target="3" type="button">Next step →</button></div>
+</section><section aria-label="Step 3: Step 3 — Verify the supplied hardening and test the permitted path · 45 minutes" class="lab-step-panel" data-step-panel="3" id="step-3">
+<div class="lab-step-panel-head"><span class="lab-step-panel-index">STEP 03 / 05</span><label class="lab-self-mark"><input data-step-reviewed="3" type="checkbox"/> I reviewed this step</label></div>
+<div class="lab-step-source"><h2>Step 3 — Build your hardening and test the permitted path · 45 minutes</h2>
+<p><strong>Why:</strong> Least privilege matters only when the real API, proxy and database path still works. Edit your own Dockerfile, compose.yaml and Nginx definition. Run the API as a non-root identity, drop unneeded capabilities, prevent privilege gain, make API/proxy roots read-only with only narrow writable temporary paths, and bound resources. Keep the proxy loopback-only and API/database private. PostgreSQL requires its writable named data volume and a documented runtime exception. Mount the password file read-only and give only the processes that need it read access; do not put its value in YAML, environment, image history or evidence.</p>
+<pre><code class="language-bash">docker compose -p docker-delivery config --quiet
+git diff --check
+docker compose -p docker-delivery up --detach --no-build --force-recreate --wait --wait-timeout 120
+bash scripts/smoke.sh | tee evidence/TD05/smoke-hardened.txt
+bash scripts/regression.sh | tee evidence/TD05/regression-hardened.txt
+docker compose -p docker-delivery ps | tee evidence/TD05/hardened-ps.txt
+</code></pre>
+<p>Check healthz, readyz, version, persistence and publication. On your own cloud host, keep the provider firewall closed to application and database ports and use the SSH tunnel for browser access. If a service fails, inspect its bounded logs and the specific permission error; do not switch to root or use chmod 777 as a blanket repair.</p>
+</div>
+<div class="lab-step-actions"><button class="lab-step-control" data-step-target="2" type="button">← Previous step</button><button class="lab-step-control lab-step-next" data-step-target="4" type="button">Next step →</button></div>
+</section><section aria-label="Step 4: Step 4 — Prove a forbidden action fails for the intended reason · 25 minutes" class="lab-step-panel" data-step-panel="4" id="step-4">
+<div class="lab-step-panel-head"><span class="lab-step-panel-index">STEP 04 / 05</span><label class="lab-self-mark"><input data-step-reviewed="4" type="checkbox"/> I reviewed this step</label></div>
+<div class="lab-step-source"><h2>Step 4 — Prove a forbidden action fails for the intended reason · 25 minutes</h2>
+<p><strong>Why:</strong> Pair allowed behavior with a denied action, then inspect the control that caused the denial.</p>
+<pre><code class="language-bash">api_id="$(docker compose -p docker-delivery ps -q delivery-api)"
+proxy_id="$(docker compose -p docker-delivery ps -q proxy)"
+postgres_id="$(docker compose -p docker-delivery ps -q postgres)"
+for id in "$api_id" "$proxy_id" "$postgres_id"; do
+  docker inspect --format 'name={{.Name}} user={{.Config.User}} readonly={{.HostConfig.ReadonlyRootfs}} capdrop={{json .HostConfig.CapDrop}} security={{json .HostConfig.SecurityOpt}} mounts={{json .Mounts}}' "$id"
+done | tee evidence/TD05/runtime-controls.txt
+docker exec "$api_id" sh -c 'id; grep -E "^(CapEff|NoNewPrivs):" /proc/1/status; test -r /run/secrets/postgres_password.txt' \
+  | tee evidence/TD05/api-identity.txt
+docker exec "$proxy_id" sh -c 'id; grep -E "^(CapEff|NoNewPrivs):" /proc/1/status' \
+  | tee evidence/TD05/proxy-identity.txt
+docker top "$postgres_id" -eo user,pid,ppid,args | tee evidence/TD05/postgres-process.txt
+set +e
+docker exec --user 0 "$api_id" sh -c 'touch /app/td05-denied' &gt; evidence/TD05/root-write-denied.txt 2&gt;&amp;1
+write_status=$?
+set -e
+printf 'exit_code=%s\n' "$write_status" &gt;&gt; evidence/TD05/root-write-denied.txt
+test "$write_status" -ne 0
+test "$(docker inspect --format '{{.HostConfig.ReadonlyRootfs}}' "$api_id")" = true
+bash scripts/smoke.sh | tee evidence/TD05/allowed-after-denial.txt
+docker run --rm --platform "$COURSE_IMAGE_PLATFORM" --network none --read-only \
+  --user "$(id -u):$(id -g)" --group-add 20001 --cap-drop ALL \
+  --mount type=volume,source=docker-delivery_course-secret,target=/run/secrets,readonly \
+  --mount "type=bind,source=$PWD/evidence,target=/evidence,readonly" \
+  "$PYTHON_IMAGE" python -c '
+from pathlib import Path
+secret = Path("/run/secrets/postgres_password.txt").read_bytes().strip()
+if not secret:
+    raise SystemExit("STOP: protected password file is empty")
+leaks = [str(p.relative_to("/evidence")) for p in Path("/evidence").rglob("*")
+         if p.is_file() and secret in p.read_bytes()]
+if leaks:
+    print("STOP: remove the password from these evidence files:", *leaks, sep="\n")
+    raise SystemExit(1)
+print("PASS: the current password value was not found in local evidence files")'
+
+</code></pre>
+<p><code>--user 0</code> is a one-off diagnostic: root must still receive a <strong>read-only file system</strong> error at <code>/app</code>. The running API process remains UID 10001. A generic “Permission denied” could be file ownership; it does not by itself prove a read-only mount. Check <code>CapEff: 0000000000000000</code> and <code>NoNewPrivs: 1</code> for API/proxy. The secret-file test checks readability only; never <code>cat</code> its value into evidence. Check the secret's <em>name</em>, not its value, with <code>docker inspect ... .Config.Env</code> if investigating a leak.</p>
+<p><strong>Expected and verify:</strong> Denied touch has a nonzero exit code and the read-only reason; API/proxy roots are read-only with <code>ALL</code> dropped; ordinary endpoint tests still pass. PostgreSQL's steady-state server process is non-root, with its data path writable.</p>
+<p><strong>If it fails:</strong> Preserve outputs, inspect the observed mount and process identity, then fix the owned definition and replay both allowed and denied tests. Do not report a denial caused only by an unrelated missing file or wrong path.</p>
+</div>
+<div class="lab-step-actions"><button class="lab-step-control" data-step-target="3" type="button">← Previous step</button><button class="lab-step-control lab-step-next" data-step-target="5" type="button">Next step →</button></div>
+</section><section aria-label="Step 5: Step 5 — Triage, verify recovery and save · 50 minutes" class="lab-step-panel" data-step-panel="5" id="step-5">
+<div class="lab-step-panel-head"><span class="lab-step-panel-index">STEP 05 / 05</span><label class="lab-self-mark"><input data-step-reviewed="5" type="checkbox"/> I reviewed this step</label></div>
+<div class="lab-step-source"><h2>Step 5 — Triage, verify recovery and save · 50 minutes</h2>
+<p><strong>Why:</strong> A scan is an input to a decision. A security claim must include its limits and show that recovery is still possible.</p>
+<p>Create <code>evidence/TD05/TRIAGE.md</code>. For each High/Critical finding in <strong>your observed scan</strong>, record component/version, fix version or no fix, whether this workload reaches it, attacker path, disposition (rebuild/mitigate/time-bounded accept), owner, review date and residual risk. If there are no High/Critical findings, pick two Medium findings; if there are none, choose two significant SBOM components and explain why no selected CVE appeared. A representative decision is: <em>if a vulnerable package has a fix and is reachable on the API request path, rebuild on a fixed pinned base, scan the <strong>new</strong> digest, and rerun tests before promotion</em>. If no fix exists and the component is unreachable under this architecture, a dated, evidence-backed exception can be considered. Neither decision asserts that a specific CVE exists in your scan.</p>
+<p>Replay the known-good TD4 definition from the recorded SHA, then return to your current definition. Compare the saved known-good definition with your hardened definition and explain any difference. This tests definition replay, not an image rollback. TD6 performs the actual digest rollback. Do not remove named data or secret volumes.</p>
+<pre><code class="language-bash">known_good_sha="$(cat evidence/TD04/known-good-sha.txt)"
+test -n "$known_good_sha"
+rollback_dir="$(mktemp -d)"
+rmdir "$rollback_dir"
+git worktree add --detach "$rollback_dir" "$known_good_sha"
+docker compose -p docker-delivery -f "$rollback_dir/compose.yaml" config --quiet
+docker compose -p docker-delivery -f "$rollback_dir/compose.yaml" up \
+  --detach --no-build --force-recreate --wait --wait-timeout 120
+bash scripts/smoke.sh | tee evidence/TD05/known-good-smoke.txt
+docker compose -p docker-delivery up \
+  --detach --no-build --force-recreate --wait --wait-timeout 120
+bash scripts/smoke.sh | tee evidence/TD05/returned-hardened-smoke.txt
+bash scripts/regression.sh | tee evidence/TD05/returned-hardened-regression.txt
+git worktree remove "$rollback_dir"
+</code></pre>
+<p>Write <code>evidence/TD05/OBSERVATIONS.md</code> with the actual UTC time, Docker version, scanned/running digest, scanner database status, SBOM/scan hashes, one triage decision and expiry, API/proxy controls, allowed and denied outputs with exit codes, recovery outputs, and one remaining limitation. Use <strong>BLOCKED</strong> for any step not run. For a rootful Docker host, daemon-level authority remains a residual risk. Verify <code>sha256sum -c evidence/TD05/scanner-artifacts.sha256</code> after copying evidence.</p>
+<p><strong>Expected and verify:</strong> The hardened definition is active again; smoke and persistence regression pass. <code>git status --short</code> shows only your intended files. A new base image or rebuild produces a new digest and requires a new scan and approval.</p>
+<p><strong>If it fails:</strong> Keep the last known-good coordinate and failure output. Restore the original definition and diagnose before claiming completion. Do not delete PostgreSQL data.</p>
+</div>
+<div class="lab-step-actions"><button class="lab-step-control" data-step-target="4" type="button">← Previous step</button><a class="lab-step-control lab-step-next" href="#checkpoint">Open checkpoint →</a></div>
+</section></div><div class="lab-primary-actions"><a class="lab-step-control" href="#environment">← My environment</a><a class="lab-step-control lab-step-next" href="#checkpoint">Next: Live checkpoint →</a></div></section><section aria-labelledby="checkpoint-heading" class="lab-section lab-checkpoint" data-primary-panel="checkpoint" id="checkpoint"><div class="lab-primary-heading"><p class="lab-eyebrow">TD05 · <span data-primary-context="">My Laptop</span></p><h2 id="checkpoint-heading" tabindex="-1">06 / LIVE CHECKPOINT</h2></div><p class="lab-checkpoint-intro">Run the source checks in your terminal, then compare your observations. Browser markers are your own record, not a verification result.</p><div class="lab-checkpoint-source"><h2 id="check-it">Check it</h2>
+<p>Run these checks on the same Docker host after Step 5. They make real requests and inspect the current stack; the JSON checks also verify the saved scan artifacts.</p>
+<pre><code class="language-bash">set -euo pipefail
+. scripts/course-env.sh
+set -a; . ./release.env; set +a
+api_id="$(docker compose -p docker-delivery ps -q delivery-api)"
+proxy_id="$(docker compose -p docker-delivery ps -q proxy)"
+test "$(docker inspect --format '{{.Config.Image}}' "$api_id")" = "$(cat evidence/TD05/scanned-digest.txt)"
+bash scripts/smoke.sh
+bash scripts/regression.sh
+bash scripts/verify_runtime_contract.sh
+for container in "$api_id" "$proxy_id"; do
+  # regression recreated the API: resolve its current ID again.
+  if test "$container" = "$api_id"; then container="$(docker compose -p docker-delivery ps -q delivery-api)"; fi
+  test "$(docker inspect --format '{{.HostConfig.ReadonlyRootfs}}' "$container")" = true
+  docker inspect --format '{{json .HostConfig.CapDrop}}' "$container" | grep -q 'ALL'
+done
+api_id="$(docker compose -p docker-delivery ps -q delivery-api)"
+test "$(docker exec "$api_id" id -u)" = 10001
+docker exec "$api_id" test -r /run/secrets/postgres_password.txt
+if docker exec --user 0 "$api_id" touch /app/td05-checkpoint-denied; then
+  echo 'FAIL: forbidden write succeeded'; exit 1
+fi
+sha256sum --check evidence/TD05/scanner-artifacts.sha256
+python3 - &lt;&lt;'CHECK'
+import json
+from pathlib import Path
+p=Path('evidence/TD05')
+sbom=json.loads((p/'sbom.cdx.json').read_text())
+assert sbom['bomFormat']=='CycloneDX' and isinstance(sbom['components'],list)
+assert isinstance(json.loads((p/'vulnerabilities.json').read_text()),dict)
+assert (p/'TRIAGE.md').stat().st_size
+CHECK
+printf 'PASS: allowed behavior, denied write and saved scan checks agree\n'
+</code></pre>
+<p>Expected: positive checks pass; the denied write prints a read-only-filesystem error. Missing or stale scanner context is still BLOCKED, even if JSON parses. Step 4 contains the exact no-disclosure evidence scan; rerun it before sharing evidence.</p>
+</div><p aria-live="polite" class="lab-check-status" data-check-status=""></p><div class="lab-primary-actions"><a class="lab-step-control" href="#work">← Step-by-step work</a><a class="lab-step-control lab-step-next" href="#project">Next: What changed in my project →</a></div></section><section aria-labelledby="project-heading" class="lab-section lab-project-addition" data-primary-panel="project" id="project"><div class="lab-primary-heading"><p class="lab-eyebrow">TD05 · <span data-primary-context="">My Laptop</span></p><h2 id="project-heading" tabindex="-1">07 / WHAT CHANGED IN MY PROJECT</h2></div><div class="lab-project-content"><h2 id="what-did-we-add-to-the-project">What did we add to the project?</h2>
+<p><strong>Before:</strong> a working Compose stack and known-good definition. <strong>This TD added:</strong> tested least-privilege controls and digest-linked SBOM, scan and triage. <strong>After:</strong> the same healthy application with allowed and denied actions verified. <strong>Next:</strong> TD6 releases an exact digest and tests the path back.</p>
+<a class="lab-project-link" data-world-href="" href="../project_portal/index.html#stage-5">See the evolving project architecture ↗</a></div><div class="lab-primary-actions"><a class="lab-step-control" href="#checkpoint">← Live checkpoint</a><a class="lab-step-control lab-step-next" href="#engineer">Next: Engineer Mode →</a></div></section><section aria-labelledby="engineer-heading" class="lab-section lab-engineer" data-primary-panel="engineer" id="engineer"><div class="lab-primary-heading"><p class="lab-eyebrow">TD05 · <span data-primary-context="">My Laptop</span></p><h2 id="engineer-heading" tabindex="-1">08 / ENGINEER MODE</h2></div><p class="lab-reference-boundary"><strong>REAL VPS CONTEXT / NO STUDENT ACCESS TO HADES.</strong> See how this concept looks on a real VPS; perform and justify the assessed work on your own machine.</p><div class="lab-engineer-source"><h2>Engineer Mode</h2>
+<p>A real VPS changes where commands run and where evidence is stored; it does not change the threat model. Inspect the active image digest, effective container user, mounts and capabilities, then compare a permitted request with a denied write. A scanner result needs its image digest, database context, time and human triage. PostgreSQL still needs a writable data volume. Hades is an observational reference; no current Hades scan result is asserted.</p>
+</div><div class="lab-primary-actions"><a class="lab-step-control" href="#project">← What changed in my project</a><a class="lab-step-control lab-step-next" href="#help">Next: Help →</a></div></section><section aria-labelledby="help-heading" class="lab-section lab-help" data-primary-panel="help" id="help"><div class="lab-primary-heading"><p class="lab-eyebrow">TD05 · <span data-primary-context="">My Laptop</span></p><h2 id="help-heading" tabindex="-1">09 / HELP</h2></div><h2 id="i-m-stuck">I'm stuck</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>First check and correction</th>
+<th>Verify again</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Trivy cannot update database</td>
+<td>Save stderr; check scanner network/cache, rerun the pinned command</td>
+<td>JSON validity and recorded update status</td>
+</tr>
+<tr>
+<td>API cannot read secret</td>
+<td>Inspect file mode/group and the <code>group_add</code>/secret mount; provision the file through the course setup path</td>
+<td><code>docker exec "$api_id" test -r /run/secrets/postgres_password.txt</code></td>
+</tr>
+<tr>
+<td>Proxy fails with read-only root</td>
+<td>Inspect <code>docker compose logs --tail=80 proxy</code>; use the supplied <code>/tmp</code> Nginx paths</td>
+<td><code>docker compose ... up --wait</code> and smoke</td>
+</tr>
+<tr>
+<td>Denied write says only permission denied</td>
+<td>Check root override, <code>/app</code> mount and <code>ReadonlyRootfs</code>; replay the diagnostic</td>
+<td>Explicit read-only error and allowed smoke</td>
+</tr>
+</tbody>
+</table>
+<p>Share only the command, redacted error, and <strong>My Laptop</strong> or <strong>My Own Cloud</strong>. Never share a password, token, private key or raw database dump.</p>
+<details>
+<summary>Assessment details</summary>
+<h3 id="assessment-checklist-100-raw-points-td05-contributes-8-course-points">Assessment checklist (100 raw points; TD05 contributes 8 course points)</h3>
+<table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th style="text-align:right">Core</th>
+<th style="text-align:right">Depth</th>
+<th style="text-align:right">Total</th>
+<th>Core evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Threat model and prioritization</td>
+<td style="text-align:right">16</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">20</td>
+<td>scoped assets/boundaries/capabilities, six abuse cases and testable mitigations</td>
+</tr>
+<tr>
+<td>SBOM and vulnerability reasoning</td>
+<td style="text-align:right">20</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">25</td>
+<td>digest linkage, valid artifacts, defensible triage and residual risk</td>
+</tr>
+<tr>
+<td>Least-privilege definition</td>
+<td style="text-align:right">24</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">30</td>
+<td>non-root, caps dropped, NNP, read-only, narrow mounts/networks/resources</td>
+</tr>
+<tr>
+<td>Positive/negative verification and recovery</td>
+<td style="text-align:right">20</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">25</td>
+<td>contract passes, controls deny, secrets clean, rollback and peer challenge</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td style="text-align:right"><strong>80</strong></td>
+<td style="text-align:right"><strong>20</strong></td>
+<td style="text-align:right"><strong>100</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Any Docker-socket mount, privileged/host mode, host-root mount, public DB/API, embedded credential or fabricated scan is a core failure and is rejected before dynamic grading. Depth is zero for a criterion whose core gate fails.</p>
+</details>
+<p><a href="TD06.html">Continue to TD6</a>.</p>
+<div class="lab-primary-actions"><a class="lab-step-control" href="#engineer">← Engineer Mode</a><a data-world-href="" href="TD06.html">Continue to TD6 →</a></div></section></div></div></div></main><footer class="portal-footer"><strong>One application. Six labs. One project.</strong> <span>Ask on Discord remotely, or Badr on campus.</span><p data-world-storage-note="">Environment and reading position stay in this browser. They are not assessment evidence.</p></footer><dialog aria-label="Architecture at full size" class="hero-dialog"><button data-close-hero="" type="button">Close ×</button><img alt=""/><a data-full-hero="" rel="noopener" target="_blank">Open full-resolution image · pinch to zoom ↗</a><p></p></dialog><noscript><style>.world-panel[hidden]{display:flex!important}[data-world-select], [data-return-work], [data-zoom-hero]{display:none!important}</style><p class="no-script">Interactive controls need JavaScript. All canonical instructions remain available below or through the course PDFs.</p></noscript></body></html>

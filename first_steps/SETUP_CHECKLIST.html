@@ -1,0 +1,93 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="author" content="Badr Tajini"><title>SETUP CHECKLIST · Docker</title><link rel="stylesheet" href="../student_experience.css"><script defer src="../student_experience.js"></script></head><body class=""><header><span>BADR TAJINI · ESILV · 2026–2027</span><nav aria-label="Course destinations"><a href="../course_home/index.html">Course Home</a><a href="../interactive_companion/index.html">Concepts</a><a href="../lab_portal/index.html">Labs</a><a href="../project_portal/index.html">Project</a><a href="../reading/README.html">E-book</a></nav></header><main><h1 id="set-up-once-then-follow-the-same-labs">Set up once, then follow the same labs</h1>
+<p><strong>Recommended: your own laptop. No school-issued server is required or supplied.</strong></p>
+<p><a href="START_HERE_DOCKER.html">Start here</a> · <a href="CHOOSE_YOUR_ENVIRONMENT.html">Compare environments</a></p>
+<p>This checklist follows the useful order from Badr's Hades setup: choose the machine → install tools → check Docker → open the course and project folders → run a small container → keep evidence. It does not copy Hades's private addresses, accounts or institutional provisioning script. Follow only your lane, not every section.</p>
+<h2 id="a-local-laptop-the-default">A. Local laptop — the default</h2>
+<ol>
+<li>Follow the Windows, Mac or Linux installation panel on <a href="START_HERE_DOCKER.html">Start here</a>. On Windows, Ubuntu 24.04 under WSL2 gives you a Linux terminal; keep Docker Desktop integration enabled and do not install a second Docker Engine inside that Ubuntu.</li>
+<li>Keep the full <strong>student course folder</strong> and your <strong>private project repository</strong> in separate folders. In WSL, use your Ubuntu home directory for both.</li>
+<li>Continue at <strong>D. Shared checks</strong> below. No host address, server fingerprint or SSH tunnel is needed.</li>
+</ol>
+<p>If you choose a local Ubuntu VM, the next section's Ubuntu installation commands apply inside that VM. Its console and local networking replace a cloud account; no VPS purchase is necessary.</p>
+<h2 id="b-optional-ubuntu-vps-your-own-machine">B. Optional Ubuntu VPS — your own machine</h2>
+<h3 id="1-choose-and-secure-access">1. Choose and secure access</h3>
+<p>Choose plain <strong>Ubuntu 24.04 LTS, x86_64/amd64</strong>, at least <strong>2 vCPU / 4 GiB RAM / 40 GiB disk</strong>. Record the price and cancellation procedure privately. Set billing notifications where available; an alert is not necessarily a spending cap.</p>
+<p>Use the provider dashboard's documented SSH-key setup. On your laptop, create a dedicated key only if this name is unused; do not overwrite an existing key:</p>
+<pre><code class="language-bash">ssh-keygen -t ed25519 -f &quot;$HOME/.ssh/docker-course&quot; -C docker-course
+</code></pre>
+<p>Choose a passphrase. Give the provider only the <code>.pub</code> file. The provider supplies the server address and initial login name; Badr does not issue these for your own server. In the provider's trusted web console, display its host fingerprint:</p>
+<pre><code class="language-bash">sudo ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub
+</code></pre>
+<p>On your laptop, enter the two values when prompted and connect:</p>
+<pre><code class="language-bash">read -r -p 'Your server address: ' LAB_HOST
+read -r -p 'Your server login name: ' LAB_USER
+ssh -i &quot;$HOME/.ssh/docker-course&quot; &quot;$LAB_USER@$LAB_HOST&quot;
+</code></pre>
+<p>Compare the first-connection fingerprint with the console value. Stop on a mismatch. If only a root login is supplied, use the provider's documented procedure to create a named sudo-capable account and install your public key for it. Verify the new account in a second terminal before closing your original session. Do the remaining work through that named account.</p>
+<p>In the provider firewall/security group, allow inbound SSH only from your own current public IP where possible. Do not open application, database or Docker API ports. Keep provider-console access available for recovery. Published Docker ports can bypass UFW rules, so UFW alone is not proof of private exposure.</p>
+<h3 id="2-inspect-before-installing-in-the-ubuntu-terminal">2. Inspect before installing — in the Ubuntu terminal</h3>
+<pre><code class="language-bash">cat /etc/os-release
+uname -m
+nproc
+free -h
+df -h /
+command -v docker || true
+</code></pre>
+<p>Expected: Ubuntu 24.04 and <code>x86_64</code>; enough memory and disk. If Docker already exists, run section D first. Do not replace a working installation or delete its containers blindly. These commands are for a fresh, self-owned Ubuntu machine, <strong>not WSL with Desktop, macOS, or Codespaces</strong>.</p>
+<h3 id="3-install-docker-from-its-official-ubuntu-repository">3. Install Docker from its official Ubuntu repository</h3>
+<p>Run one block at a time. <code>sudo</code> authorizes changes to your own machine; <code>apt</code> installs packages. If a command fails, stop and report the error.</p>
+<pre><code class="language-bash">sudo apt update
+sudo apt install ca-certificates curl git python3 python3-venv jq
+sudo install -m 0755 -d /etc/apt/keyrings
+sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
+sudo chmod a+r /etc/apt/keyrings/docker.asc
+</code></pre>
+<p>Register the package repository:</p>
+<pre><code class="language-bash">sudo tee /etc/apt/sources.list.d/docker.sources &lt;&lt;EOF_DOCKER
+Types: deb
+URIs: https://download.docker.com/linux/ubuntu
+Suites: noble
+Components: stable
+Architectures: amd64
+Signed-By: /etc/apt/keyrings/docker.asc
+EOF_DOCKER
+sudo apt update
+sudo apt install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+sudo systemctl enable --now docker
+</code></pre>
+<p>This installs the current stable packages for a beginner setup. It does <strong>not</strong> reproduce the exact package versions recorded for Hades. The course's locked versions remain in <code>0_technical_support/versions.env</code>; record your versions rather than claiming an exact reference match. Do not downgrade an existing host just to imitate Hades.</p>
+<p>Allow your named account to run Docker, if that is acceptable on this personal lab machine:</p>
+<pre><code class="language-bash">sudo usermod -aG docker &quot;$USER&quot;
+</code></pre>
+<p>Docker-group access is effectively root access. Do not grant it to unknown users. Log out and reconnect so the new group takes effect; then continue at D. If Docker still says permission denied, ask for help rather than changing socket permissions.</p>
+<p>Sources: <a href="https://docs.docker.com/engine/install/ubuntu/">Docker's Ubuntu installation</a> and <a href="https://docs.docker.com/engine/install/linux-postinstall/">Linux post-installation</a>.</p>
+<h3 id="4-browser-access-when-a-lab-starts-its-web-container">4. Browser access when a lab starts its web container</h3>
+<p>Run the lab's Docker commands <strong>in the VPS terminal</strong>. Its <code>127.0.0.1</code> is the VPS, not your laptop. Keep the app bound to loopback.</p>
+<p>In a separate <strong>laptop terminal</strong>, enter your host and login again, then leave this tunnel running:</p>
+<pre><code class="language-bash">read -r -p 'Your server address: ' LAB_HOST
+read -r -p 'Your server login name: ' LAB_USER
+ssh -i &quot;$HOME/.ssh/docker-course&quot; -N -L 8080:127.0.0.1:8080 &quot;$LAB_USER@$LAB_HOST&quot;
+</code></pre>
+<p>Open <code>http://127.0.0.1:8080</code> in your laptop browser. Use Ctrl+C in that terminal to close the tunnel. A connection failure before the lab's container starts is expected; a tunnel does not start an application.</p>
+<h2 id="c-optional-codespaces">C. Optional Codespaces</h2>
+<ol>
+<li>Open <strong>your private project repository</strong> on GitHub. Choose <strong>Code → Codespaces → Create codespace</strong>, using a small machine initially. Check personal allowances and who pays before creation.</li>
+<li>Run section D in its terminal. A Codespace is a development container; Docker-in-Docker support and Compose must be available. If Client exists but Server does not respond, ask for help configuring the official Docker-in-Docker dev-container feature. Do not run the VPS systemd installer inside it.</li>
+<li>Use the Ports tab for port 8080 and keep visibility <strong>Private</strong>. The browser's forwarded URL can differ from the lab's internal <code>127.0.0.1:8080</code>; run lab <code>curl</code> probes in the Codespaces terminal.</li>
+<li>Save course and project files under <code>/workspaces</code>, in separate folders. Commit and push your work before stopping. Do not assume Docker volumes will survive a dev-container rebuild.</li>
+<li>Stop the Codespace after class; retained storage still counts. Delete it only once your required work has been saved elsewhere.</li>
+</ol>
+<p>References: <a href="https://docs.github.com/en/codespaces/about-codespaces/deep-dive">Codespaces environment</a>, <a href="https://docs.github.com/en/codespaces/developing-in-a-codespace/forwarding-ports-in-your-codespace">forwarded ports</a>, <a href="https://github.com/devcontainers/features/tree/main/src/docker-in-docker">Docker-in-Docker feature</a>.</p>
+<h2 id="d-shared-checks-in-the-terminal-where-docker-will-run">D. Shared checks — in the terminal where Docker will run</h2>
+<pre><code class="language-bash">git --version
+docker version
+docker compose version
+docker buildx version
+</code></pre>
+<p>Git, Compose and Buildx should print versions; Docker must show <strong>Client and Server</strong>. A Client-only result is not ready. Note your OS, CPU architecture and versions. These are installation checks, not proof that all six labs pass.</p>
+<h3 id="open-your-project">Open your project</h3>
+<p>Follow <a href="../lab_portal/SETUP.html#open-your-project-folder">the current setup page</a> to open the supplied application. No school server, fixed /opt or /srv directory, team ID or repository invitation is needed to try TD0.</p>
+<p><a href="../lab_portal/TD00.html">Start TD0</a>, then use its Next link. The lab helper locates supplied course files from the project and handles evidence packaging later. You record the actual result; it cannot certify Docker behavior.</p>
+<p>From TD2 onward you need your own project repository and private GHCR package permissions. Renting a VPS does not provide registry permissions.</p>
+<p>Support: <strong>Discord remotely; Badr on campus</strong>. Send the command, error and OS. Never share secrets. On a paid server, save your work and cancel/delete the rented resources according to the provider's terms when finished; shutting down a VM may leave charges running.</p>
+</main><footer>One application. Six labs. One project. Ask on Discord remotely, or Badr on campus.</footer></body></html>

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="Badr Tajini" name="author"/><title>TD1 — Run one container · Docker DevOps Foundations</title><link href="../premium_portal.css" rel="stylesheet"/><link href="../premium_experience.css" rel="stylesheet"/><link href="../learning_models.css" rel="stylesheet"/><link href="../premium_journeys.css" rel="stylesheet"/><script defer="" src="../course_data.js"></script><script defer="" src="../premium_experience.js"></script><script defer="" src="../learning_models.js"></script><script defer="" src="../premium_journeys.js"></script></head><body class="portal-page v5-page lab-journey-page" data-world="laptop"><a class="skip-link" href="#main">Skip to content</a><header class="portal-topbar v5-topbar"><a class="portal-brand" href="../course_home/index.html"><span aria-hidden="true" class="portal-mark">d</span><span>DOCKER<br/>DEVOPS FOUNDATIONS</span></a><span class="course-credit">Badr Tajini · ESILV · 2026–2027</span><nav aria-label="Course tools" class="portal-nav"><a href="../interactive_companion/index.html">Companion</a><a href="index.html">Labs</a><a href="../project_portal/index.html">Project</a><a href="../reading/README.html">E-book</a></nav></header><main class="portal-main v5-main" id="main"><div class="lab-journey" data-lab-id="TD01" data-lab-journey=""><div class="lab-world"><section aria-label="Your learning environment" class="world-strip"><div class="world-selector"><button aria-pressed="true" data-world-select="laptop" type="button">My Laptop</button><button aria-pressed="false" data-world-select="remote" type="button">Remote / Cloud</button><button aria-pressed="false" data-world-select="engineer" type="button">Engineer reference</button></div>
+<div class="world-panel" data-world-panel="laptop"><span class="world-symbol">⌘</span><div><strong>My Laptop / local terminal</strong><details><summary>Execution guidance</summary><p>Type in your project folder on your laptop. Open its local browser. Docker Desktop uses a local Linux VM; no SSH is needed.</p></details></div></div>
+<div class="world-panel" data-world-panel="remote" hidden=""><span class="world-symbol">↗</span><div><strong>Remote / Cloud / SSH terminal on your own Ubuntu</strong><details><summary>Execution guidance</summary><p>After SSH, your shell is on the server. Use the laptop’s SSH tunnel to reach the server’s loopback service. Same lab, different host.</p></details></div></div>
+<div class="world-panel" data-world-panel="engineer" hidden=""><span class="world-symbol">◈</span><div><strong>Badr’s Hades reference / no student access</strong><details><summary>Reference evidence boundary</summary><p>A sanitized engineering walkthrough, not a live connection. Historical TD1/TD2 local observations; registry and TD3–TD6 Hades replay remain unexecuted.</p></details><button data-return-work="" type="button">Return to my own work</button></div></div>
+<a class="setup-link" href="SETUP.html">Environment setup ↗</a></section></div><nav aria-label="Lab sequence" class="lab-course-rail"><a data-world-href="" href="TD00.html">TD0</a><a aria-current="page" data-world-href="" href="TD01.html">TD1</a><a data-world-href="" href="TD02.html">TD2</a><a data-world-href="" href="TD03.html">TD3</a><a data-world-href="" href="TD04.html">TD4</a><a data-world-href="" href="TD05.html">TD5</a><a data-world-href="" href="TD06.html">TD6</a><a data-world-href="" href="../project_portal/index.html">Final project</a></nav><div class="lab-layout"><div class="lab-primary-navigation"><label class="lab-section-picker">Current section<select aria-label="Choose lab section" data-section-picker=""><option value="where-am-i">01 / Where am I?</option><option value="mission">02 / Today's mission</option><option value="architecture">03 / Final architecture image</option><option value="environment">04 / My environment</option><option value="work">05 / Step-by-step work</option><option value="checkpoint">06 / Live checkpoint</option><option value="project">07 / What changed in my project</option><option value="engineer">08 / Engineer Mode</option><option value="help">09 / Help</option></select></label><nav aria-label="Sections of this lab" class="lab-section-nav"><a aria-controls="where-am-i" data-section-link="where-am-i" href="#where-am-i"><i aria-hidden="true" data-section-status="">○</i><span>01</span>Where am I?</a><a aria-controls="mission" data-section-link="mission" href="#mission"><i aria-hidden="true" data-section-status="">○</i><span>02</span>Today's mission</a><a aria-controls="architecture" data-section-link="architecture" href="#architecture"><i aria-hidden="true" data-section-status="">○</i><span>03</span>Final architecture image</a><a aria-controls="environment" data-section-link="environment" href="#environment"><i aria-hidden="true" data-section-status="">○</i><span>04</span>My environment</a><a aria-controls="work" data-section-link="work" href="#work"><i aria-hidden="true" data-section-status="">○</i><span>05</span>Step-by-step work</a><a aria-controls="checkpoint" data-section-link="checkpoint" href="#checkpoint"><i aria-hidden="true" data-section-status="">○</i><span>06</span>Live checkpoint</a><a aria-controls="project" data-section-link="project" href="#project"><i aria-hidden="true" data-section-status="">○</i><span>07</span>What changed in my project</a><a aria-controls="engineer" data-section-link="engineer" href="#engineer"><i aria-hidden="true" data-section-status="">○</i><span>08</span>Engineer Mode</a><a aria-controls="help" data-section-link="help" href="#help"><i aria-hidden="true" data-section-status="">○</i><span>09</span>Help</a></nav><p class="lab-navigation-note">✓ visited · ● current · ○ unvisited<br/> Navigation only, not assessment.</p></div><div class="lab-content-column"><section aria-labelledby="where-am-i-heading" class="lab-section lab-opening" data-primary-panel="where-am-i" id="where-am-i"><div class="lab-primary-heading"><p class="lab-eyebrow">TD01 · <span data-primary-context="">My Laptop</span></p><h2 id="where-am-i-heading" tabindex="-1">01 / WHERE AM I?</h2></div><div class="lab-cover-copy"><h1 id="td1-run-and-understand-one-web-container">TD1 — Run and understand one web container</h1>
+<p><strong>Duration:</strong> 180 minutes, including recovery and explanation. <strong>Assessment:</strong> TD1 contributes 8 course points within the TD1–TD5 component.</p>
+<div class="lab-source-where"><h2 id="where-are-we-in-the-project">Where are we in the project?</h2>
+<p>TD0 gave you a working Docker Engine. This first project stage runs a ready-made web image; TD2 will replace it with our own API image.</p>
+</div><p><strong>This stage adds:</strong> A web container you can run, inspect and recreate.</p></div><div class="lab-primary-actions"><span></span><a class="lab-step-control lab-step-next" href="#mission">Next: Today's mission →</a></div></section><section aria-labelledby="mission-heading" class="lab-section lab-mission" data-primary-panel="mission" id="mission"><div class="lab-primary-heading"><p class="lab-eyebrow">TD01 · <span data-primary-context="">My Laptop</span></p><h2 id="mission-heading" tabindex="-1">02 / TODAY'S MISSION</h2></div><div class="lab-mission"><h2 id="today-s-mission">Today's mission</h2>
+<p>Run one pinned web image as a named container, reach it through a loopback-only port, prove what stop/start and removal change, and leave the Docker host clean for TD2.</p>
+</div><div class="lab-primary-actions"><a class="lab-step-control" href="#where-am-i">← Where am I?</a><a class="lab-step-control lab-step-next" href="#architecture">Next: Final architecture image →</a></div></section><section aria-labelledby="architecture-heading" class="lab-section lab-target-architecture" data-primary-panel="architecture" id="architecture"><div class="lab-primary-heading"><p class="lab-eyebrow">TD01 · <span data-primary-context="">My Laptop</span></p><h2 id="architecture-heading" tabindex="-1">03 / FINAL ARCHITECTURE IMAGE</h2></div><figure class="architecture" data-hero-td="1"><img alt="A pinned image creates a distinct web container. Browser traffic enters the Docker host through 127.0.0.1:8080, then reaches container port 8080. Stopping or removing that container does not remove its source image." loading="lazy" src="../visual_assets/td_architectures/TD1_ARCHITECTURE/hero.png"/><figcaption><span>TD1 / Image and instance</span><button data-zoom-hero="" type="button">Inspect architecture ↗</button></figcaption></figure><ul class="lab-architecture-labels"><li>Image → creates a container</li><li>Container → runs the web process</li><li>Host loopback :8080 → container :8080</li></ul><div class="lab-primary-actions"><a class="lab-step-control" href="#mission">← Today's mission</a><a class="lab-step-control lab-step-next" href="#environment">Next: My environment →</a></div></section><section aria-labelledby="environment-heading" class="lab-section lab-environment" data-primary-panel="environment" id="environment"><div class="lab-primary-heading"><p class="lab-eyebrow">TD01 · <span data-primary-context="">My Laptop</span></p><h2 id="environment-heading" tabindex="-1">04 / MY ENVIRONMENT</h2></div><div aria-label="Student execution environment" class="world-selector" role="group"><button data-world-select="laptop" type="button">My Laptop</button><button data-world-select="remote" type="button">My Own Cloud</button></div><div class="lab-environment-grid"><div class="lab-prereqs"><details open=""><summary>Before you start</summary><div class="lab-prereq-source"><h2>Before you start</h2>
+<p>Work in your copy of the supplied project starter. Open Bash in that folder and keep the terminal open through this lab. Run <code>. scripts/course-env.sh</code> to load the course's pinned image reference and platform. You need a working Linux Docker Engine, Git and curl. The <a href="SETUP.html">setup page</a> explains how to prepare them. Record your own commands and actual observations under <code>evidence/TD01/</code>.</p>
+<h3>My Laptop</h3>
+<p>Use your local Bash terminal and Docker Engine (Ubuntu under WSL2 on Windows). When your web container is running, open <code>http://127.0.0.1:8080/</code> in your laptop browser.</p>
+<h3>My Own Cloud</h3>
+<p>SSH to your own Ubuntu server, open your project folder there, and run Docker commands in that SSH terminal. To use your laptop browser, open a second laptop terminal with <code>ssh -N -o ExitOnForwardFailure=yes -L 127.0.0.1:8080:127.0.0.1:8080 your-user@your-server</code>. Browse <code>http://127.0.0.1:8080/</code>. Keep the server's port 8080 closed to the internet.</p>
+<p>Engineer Mode explains how the same concepts apply on Badr's VPS. You do not log in to Hades.</p>
+</div></details></div><div class="lab-execution"><div aria-label="Execution context" class="lab-context-cards">
+<div class="lab-context-card" data-execution-note="laptop"><span aria-hidden="true" class="lab-context-icon">⌘</span><div><strong>My Laptop</strong><p>Type in your local Bash terminal. Docker runs on your laptop or inside Docker Desktop’s Linux VM. Open browser checks on your laptop.</p></div></div>
+<div class="lab-context-card" data-execution-note="remote"><span aria-hidden="true" class="lab-context-icon">↗</span><div><strong>My Own Cloud</strong><p>After SSH, type Docker commands in your own Ubuntu server’s terminal. For browser checks, use a separate laptop terminal for the SSH tunnel. The server’s localhost and your laptop’s localhost are different.</p></div></div>
+<p class="lab-engineer-context" data-engineer-context="" hidden="">Engineer Mode is Badr’s sanitized Hades reference. Students do not log in to Hades. Use your own laptop or server for the lab commands.</p>
+</div><a class="lab-setup-link" data-world-href="" href="SETUP.html">Check my setup and tunnel instructions <span aria-hidden="true">↗</span></a></div></div><div class="lab-primary-actions"><a class="lab-step-control" href="#architecture">← Final architecture image</a><a class="lab-step-control lab-step-next" href="#work">Next: Step-by-step work →</a></div></section><section aria-labelledby="work-heading" class="lab-section lab-work" data-primary-panel="work" id="work"><div class="lab-primary-heading"><p class="lab-eyebrow">TD01 · <span data-primary-context="">My Laptop</span></p><h2 id="work-heading" tabindex="-1">05 / STEP-BY-STEP WORK</h2></div><div class="lab-work-intro"><div><p class="lab-eyebrow">05 / STEP-BY-STEP WORK</p><h2>Do the work, one step at a time.</h2><p>Follow the commands in order. Keep the same terminal open so values from earlier steps remain available.</p></div><div class="lab-progress-card"><strong data-progress-count="">0/5</strong><span>steps self-marked</span><div class="lab-progress-track"><span data-progress-fill=""></span></div><small>Stored only in this browser; no Docker or grading check runs here.</small><button data-progress-reset="" type="button">Reset my markers</button></div></div>
+<div aria-label="Choose a lab step" class="lab-stepper" role="group"><button aria-controls="step-1" aria-current="step" class="lab-step-tab" data-step-target="1" type="button"><span class="lab-step-number">01</span><span class="lab-step-tab-title">Verify Docker and the pinned image · 20 minutes</span><span aria-hidden="true" class="lab-step-dot"></span></button><button aria-controls="step-2" aria-current="false" class="lab-step-tab" data-step-target="2" type="button"><span class="lab-step-number">02</span><span class="lab-step-tab-title">Define and run one web container · 30 minutes</span><span aria-hidden="true" class="lab-step-dot"></span></button><button aria-controls="step-3" aria-current="false" class="lab-step-tab" data-step-target="3" type="button"><span class="lab-step-number">03</span><span class="lab-step-tab-title">Inspect the process and network path · 30 minutes</span><span aria-hidden="true" class="lab-step-dot"></span></button><button aria-controls="step-4" aria-current="false" class="lab-step-tab" data-step-target="4" type="button"><span class="lab-step-number">04</span><span class="lab-step-tab-title">Predict, stop, start, remove and recreate · 55 minutes</span><span aria-hidden="true" class="lab-step-dot"></span></button><button aria-controls="step-5" aria-current="false" class="lab-step-tab" data-step-target="5" type="button"><span class="lab-step-number">05</span><span class="lab-step-tab-title">Check and leave a clean host · 45 minutes</span><span aria-hidden="true" class="lab-step-dot"></span></button></div>
+<div class="lab-step-panels"><section aria-label="Step 1: Step 1 — Verify Docker and pull the pinned image · 20 minutes" class="lab-step-panel" data-step-panel="1" id="step-1">
+<div class="lab-step-panel-head"><span class="lab-step-panel-index">STEP 01 / 05</span><label class="lab-self-mark"><input data-step-reviewed="1" type="checkbox"/> I reviewed this step</label></div>
+<div class="lab-step-source"><h2>Step 1 — Verify Docker and the pinned image · 20 minutes</h2>
+<p>Run these checks from your project root:</p>
+<pre><code class="language-bash">. scripts/course-env.sh
+docker version
+docker info --format 'server={{.Name}} os={{.OSType}}'
+printf 'image=%s\nplatform=%s\n' "$NGINX_IMAGE" "$COURSE_IMAGE_PLATFORM"
+docker pull --platform "$COURSE_IMAGE_PLATFORM" "$NGINX_IMAGE"
+docker image inspect --format 'image_id={{.Id}}' "$NGINX_IMAGE"
+</code></pre>
+<p>Confirm that Docker reports a Linux Server and that <code>NGINX_IMAGE</code> contains <code>@sha256:</code>. Pull that reference for <code>COURSE_IMAGE_PLATFORM</code>, then use <code>docker image inspect</code> to record its local image ID. A successful pull proves image availability; it does not prove HTTP works. If the daemon is missing, start Docker Desktop or inspect the Linux Docker service before continuing.</p>
+</div>
+<div class="lab-step-actions"><span></span><button class="lab-step-control lab-step-next" data-step-target="2" type="button">Next step →</button></div>
+</section><section aria-label="Step 2: Step 2 — Run the named container and reach it · 30 minutes" class="lab-step-panel" data-step-panel="2" id="step-2">
+<div class="lab-step-panel-head"><span class="lab-step-panel-index">STEP 02 / 05</span><label class="lab-self-mark"><input data-step-reviewed="2" type="checkbox"/> I reviewed this step</label></div>
+<div class="lab-step-source"><h2>Step 2 — Define and run one web container · 30 minutes</h2>
+<p>Create <code>scripts/td01-run.sh</code> yourself so a fresh Bash shell can recreate one named <code>td01-web</code> container from <code>NGINX_IMAGE</code>. Give it <code>course.lab=TD01</code> and <code>course.environment=course-lab</code> labels, no restart policy, and a host binding of <code>127.0.0.1:8080</code> to the image's web port 8080. Use <code>docker run --help</code> or the Docker run reference for flag syntax. Check your script with <code>bash -n</code>, execute it, then request <code>http://127.0.0.1:8080/</code> using curl and your browser. Save the real response under <code>evidence/TD01/</code>. If the name or port is occupied, inspect its owner and labels before changing anything.</p>
+</div>
+<div class="lab-step-actions"><button class="lab-step-control" data-step-target="1" type="button">← Previous step</button><button class="lab-step-control lab-step-next" data-step-target="3" type="button">Next step →</button></div>
+</section><section aria-label="Step 3: Step 3 — Inspect the process, state and network path · 30 minutes" class="lab-step-panel" data-step-panel="3" id="step-3">
+<div class="lab-step-panel-head"><span class="lab-step-panel-index">STEP 03 / 05</span><label class="lab-self-mark"><input data-step-reviewed="3" type="checkbox"/> I reviewed this step</label></div>
+<div class="lab-step-source"><h2>Step 3 — Inspect the process and network path · 30 minutes</h2>
+<p>Use these ordinary inspection commands, then save the outputs that support your claim:</p>
+<pre><code class="language-bash">docker ps --filter name=td01-web
+docker ps -a --filter name=td01-web
+docker inspect --format 'id={{.Id}} state={{.State.Status}} image={{.Config.Image}}' td01-web
+docker top td01-web
+docker port td01-web
+docker logs --tail 30 td01-web
+</code></pre>
+<p>Save the actual image reference, container ID, state, processes, port bindings and one HTTP result. Explain in your own words which command proves that the process runs, which proves the host binding, and which proves an HTTP request succeeds. Check that the host IP is loopback; a wildcard binding does not satisfy this lab.</p>
+</div>
+<div class="lab-step-actions"><button class="lab-step-control" data-step-target="2" type="button">← Previous step</button><button class="lab-step-control lab-step-next" data-step-target="4" type="button">Next step →</button></div>
+</section><section aria-label="Step 4: Step 4 — Stop, restart the same container, then recreate a new one · 55 minutes" class="lab-step-panel" data-step-panel="4" id="step-4">
+<div class="lab-step-panel-head"><span class="lab-step-panel-index">STEP 04 / 05</span><label class="lab-self-mark"><input data-step-reviewed="4" type="checkbox"/> I reviewed this step</label></div>
+<div class="lab-step-source"><h2>Step 4 — Predict, stop, start, remove and recreate · 55 minutes</h2>
+<p>Before each change, write a one-line prediction for the container ID, <code>docker ps -a</code> state, HTTP result and image availability. Save the original ID. Stop the container and check its state and HTTP failure. Start the same object and compare its ID with the original. Then stop and remove only your labelled TD1 object, confirm the image remains, and run your saved script to create a new object. Compare the new ID and HTTP response. Save actual outputs, including a failed request; do not write expected values into evidence files.</p>
+</div>
+<div class="lab-step-actions"><button class="lab-step-control" data-step-target="3" type="button">← Previous step</button><button class="lab-step-control lab-step-next" data-step-target="5" type="button">Next step →</button></div>
+</section><section aria-label="Step 5: Step 5 — Check the result and clean up · 45 minutes" class="lab-step-panel" data-step-panel="5" id="step-5">
+<div class="lab-step-panel-head"><span class="lab-step-panel-index">STEP 05 / 05</span><label class="lab-self-mark"><input data-step-reviewed="5" type="checkbox"/> I reviewed this step</label></div>
+<div class="lab-step-source"><h2>Step 5 — Check and leave a clean host · 45 minutes</h2>
+<p>Explain why start preserved the ID while recreation changed it. Confirm that the recreated container uses the pinned image and serves HTTP. Stop and remove only <code>td01-web</code>, leaving the image and your saved script in place for review. Commit the script to your project repository and write <code>evidence/TD01/OBSERVATIONS.md</code> with the commands, observed IDs, HTTP results, and any failed check. Do not use <code>docker system prune</code> or remove unrelated objects. TD2 will use port 8080 for your API image.</p>
+</div>
+<div class="lab-step-actions"><button class="lab-step-control" data-step-target="4" type="button">← Previous step</button><a class="lab-step-control lab-step-next" href="#checkpoint">Open checkpoint →</a></div>
+</section></div><div class="lab-primary-actions"><a class="lab-step-control" href="#environment">← My environment</a><a class="lab-step-control lab-step-next" href="#checkpoint">Next: Live checkpoint →</a></div></section><section aria-labelledby="checkpoint-heading" class="lab-section lab-checkpoint" data-primary-panel="checkpoint" id="checkpoint"><div class="lab-primary-heading"><p class="lab-eyebrow">TD01 · <span data-primary-context="">My Laptop</span></p><h2 id="checkpoint-heading" tabindex="-1">06 / LIVE CHECKPOINT</h2></div><p class="lab-checkpoint-intro">Run the source checks in your terminal, then compare your observations. Browser markers are your own record, not a verification result.</p><div class="lab-checkpoint-source"><h2>Check it</h2>
+<p>Run the syntax and cleanup checks:</p>
+<pre><code class="language-bash">. scripts/course-env.sh
+bash -n scripts/td01-run.sh
+if docker container inspect td01-web &gt;/dev/null 2&gt;&amp;1; then echo 'TD1 container remains'; exit 1; fi
+docker image inspect "$NGINX_IMAGE" &gt;/dev/null
+</code></pre>
+<p>Review your saved evidence: the original and restarted IDs match, the recreated ID differs, HTTP worked while running and failed while stopped, and the saved port binding used <code>127.0.0.1</code>. Explain each result in <code>evidence/TD01/OBSERVATIONS.md</code>. Open your saved observation files and compare them with the commands you actually ran; these checks do not award a grade. If anything is missing, repeat the relevant observation and record the real output.</p>
+</div><p aria-live="polite" class="lab-check-status" data-check-status=""></p><div class="lab-primary-actions"><a class="lab-step-control" href="#work">← Step-by-step work</a><a class="lab-step-control lab-step-next" href="#project">Next: What changed in my project →</a></div></section><section aria-labelledby="project-heading" class="lab-section lab-project-addition" data-primary-panel="project" id="project"><div class="lab-primary-heading"><p class="lab-eyebrow">TD01 · <span data-primary-context="">My Laptop</span></p><h2 id="project-heading" tabindex="-1">07 / WHAT CHANGED IN MY PROJECT</h2></div><div class="lab-project-content"><h2 id="what-did-we-add-to-the-project">What did we add to the project?</h2>
+<p><strong>Before:</strong> Docker Engine, no application container. <strong>This TD added:</strong> a repeatable pinned-image run command and observed lifecycle. <strong>After:</strong> the web container is removed, the image and definition remain. <strong>Next:</strong> TD2 builds an API image from the supplied project source.</p>
+<a class="lab-project-link" data-world-href="" href="../project_portal/index.html#stage-1">See the evolving project architecture ↗</a></div><div class="lab-primary-actions"><a class="lab-step-control" href="#checkpoint">← Live checkpoint</a><a class="lab-step-control lab-step-next" href="#engineer">Next: Engineer Mode →</a></div></section><section aria-labelledby="engineer-heading" class="lab-section lab-engineer" data-primary-panel="engineer" id="engineer"><div class="lab-primary-heading"><p class="lab-eyebrow">TD01 · <span data-primary-context="">My Laptop</span></p><h2 id="engineer-heading" tabindex="-1">08 / ENGINEER MODE</h2></div><p class="lab-reference-boundary"><strong>REAL VPS CONTEXT / NO STUDENT ACCESS TO HADES.</strong> See how this concept looks on a real VPS; perform and justify the assessed work on your own machine.</p><div class="lab-engineer-source"><h2>Engineer Mode</h2>
+<p>On Badr's Ubuntu VPS, SSH selects a remote Docker host; it does not change the meaning of image, container, host loopback or container ID. Think through where <code>docker inspect</code> runs and why a laptop browser needs an SSH tunnel to reach a service bound to the VPS loopback address. The full Hades command sequence and observations are held in the instructor release. Use your own laptop or server for this lab.</p>
+</div><div class="lab-primary-actions"><a class="lab-step-control" href="#project">← What changed in my project</a><a class="lab-step-control lab-step-next" href="#help">Next: Help →</a></div></section><section aria-labelledby="help-heading" class="lab-section lab-help" data-primary-panel="help" id="help"><div class="lab-primary-heading"><p class="lab-eyebrow">TD01 · <span data-primary-context="">My Laptop</span></p><h2 id="help-heading" tabindex="-1">09 / HELP</h2></div><h2 id="i-m-stuck">I'm stuck</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Check</th>
+<th>First correction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Docker shows Client only</td>
+<td><code>docker version</code></td>
+<td>Start Docker Desktop, or inspect <code>sudo systemctl status docker</code> on your own Ubuntu host. Then rerun <code>docker version</code>.</td>
+</tr>
+<tr>
+<td>Name <code>td01-web</code> already exists</td>
+<td><code>docker ps -a --filter name=td01-web</code> and inspect both <code>course.*</code> labels</td>
+<td>Remove only a verified TD1 object with <code>docker rm -f td01-web</code>, then rerun <code>bash scripts/td01-run.sh</code>.</td>
+</tr>
+<tr>
+<td>Port 8080 is allocated</td>
+<td><code>docker ps --format '{{.Names}} {{.Ports}}'</code></td>
+<td>Stop the identified lab container if you own it; rerun the saved TD1 command.</td>
+</tr>
+<tr>
+<td>Browser fails on cloud but server curl works</td>
+<td>Check SSH tunnel terminal</td>
+<td>Reopen the tunnel shown in <strong>My Own Cloud</strong>; keep Docker published to server loopback.</td>
+</tr>
+<tr>
+<td>Container exits or HTTP fails</td>
+<td><code>docker logs --tail 40 td01-web</code> and <code>docker port td01-web</code></td>
+<td>Correct the reported cause and rerun; never call <code>docker ps</code> alone proof of health.</td>
+</tr>
+</tbody>
+</table>
+<p>Send only the exact command, exact error, and <strong>My Laptop</strong> or <strong>My Own Cloud</strong>. Never include credentials.</p>
+<details>
+<summary>Assessment details</summary>
+<h3 id="assessment-checklist-100-raw-points-td01-contributes-8-course-points">Assessment checklist (100 raw points; TD01 contributes 8 course points)</h3>
+<table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th style="text-align:right">Core</th>
+<th style="text-align:right">Depth</th>
+<th style="text-align:right">Total</th>
+<th>Required evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Versioned, digest-pinned definition</td>
+<td style="text-align:right">20</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">25</td>
+<td>Script, Git SHA and inspected image reference</td>
+</tr>
+<tr>
+<td>Replayable positive and negative tests</td>
+<td style="text-align:right">20</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">25</td>
+<td>Four test cards with actual exit statuses</td>
+</tr>
+<tr>
+<td>Runtime interpretation</td>
+<td style="text-align:right">20</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">25</td>
+<td>Process, state, port and targeted log evidence explained correctly</td>
+</tr>
+<tr>
+<td>Recreate/recovery and evidence hygiene</td>
+<td style="text-align:right">20</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">25</td>
+<td>Fresh-shell replay, bounded reset, checksums and clean secret scan</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td style="text-align:right"><strong>80</strong></td>
+<td style="text-align:right"><strong>20</strong></td>
+<td style="text-align:right"><strong>100</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Missing digest identity, wildcard publication, fabricated evidence or an unreplayable definition is a core failure. Depth is zero for a criterion whose core gate fails; extension work is ignored until core failures are repaired.</p>
+</details>
+<p><a href="TD02.html">Continue to TD2</a>.</p>
+<div class="lab-primary-actions"><a class="lab-step-control" href="#engineer">← Engineer Mode</a><a data-world-href="" href="TD02.html">Continue to TD2 →</a></div></section></div></div></div></main><footer class="portal-footer"><strong>One application. Six labs. One project.</strong> <span>Ask on Discord remotely, or Badr on campus.</span><p data-world-storage-note="">Environment and reading position stay in this browser. They are not assessment evidence.</p></footer><dialog aria-label="Architecture at full size" class="hero-dialog"><button data-close-hero="" type="button">Close ×</button><img alt=""/><a data-full-hero="" rel="noopener" target="_blank">Open full-resolution image · pinch to zoom ↗</a><p></p></dialog><noscript><style>.world-panel[hidden]{display:flex!important}[data-world-select], [data-return-work], [data-zoom-hero]{display:none!important}</style><p class="no-script">Interactive controls need JavaScript. All canonical instructions remain available below or through the course PDFs.</p></noscript></body></html>

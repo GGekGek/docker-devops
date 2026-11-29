@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="Badr Tajini" name="author"/><title>SETUP · Docker DevOps Foundations</title><link href="../premium_portal.css" rel="stylesheet"/><link href="../premium_experience.css" rel="stylesheet"/><link href="../learning_models.css" rel="stylesheet"/><script defer="" src="../course_data.js"></script><script defer="" src="../premium_experience.js"></script><script defer="" src="../learning_models.js"></script></head><body class="portal-page v5-page v5-reference" data-world="laptop"><a class="skip-link" href="#main">Skip to content</a><header class="portal-topbar v5-topbar"><a class="portal-brand" href="../course_home/index.html"><span aria-hidden="true" class="portal-mark">d</span><span>DOCKER<br/>DEVOPS FOUNDATIONS</span></a><span class="course-credit">Badr Tajini · ESILV · 2026–2027</span><nav aria-label="Course tools" class="portal-nav"><a href="../interactive_companion/index.html">Companion</a><a href="index.html">Labs</a><a href="../project_portal/index.html">Project</a><a href="../reading/README.html">E-book</a></nav></header><main class="portal-main v5-main" id="main"><section aria-label="Your learning environment" class="world-strip"><div class="world-selector"><button aria-pressed="true" data-world-select="laptop" type="button">My Laptop</button><button aria-pressed="false" data-world-select="remote" type="button">Remote / Cloud</button><button aria-pressed="false" data-world-select="engineer" type="button">Engineer reference</button></div>
+<div class="world-panel" data-world-panel="laptop"><span class="world-symbol">⌘</span><div><strong>My Laptop / local terminal</strong><details><summary>Execution guidance</summary><p>Type in your project folder on your laptop. Open its local browser. Docker Desktop uses a local Linux VM; no SSH is needed.</p></details></div></div>
+<div class="world-panel" data-world-panel="remote" hidden=""><span class="world-symbol">↗</span><div><strong>Remote / Cloud / SSH terminal on your own Ubuntu</strong><details><summary>Execution guidance</summary><p>After SSH, your shell is on the server. Use the laptop’s SSH tunnel to reach the server’s loopback service. Same lab, different host.</p></details></div></div>
+<div class="world-panel" data-world-panel="engineer" hidden=""><span class="world-symbol">◈</span><div><strong>Badr’s Hades reference / no student access</strong><details><summary>Reference evidence boundary</summary><p>A sanitized engineering walkthrough, not a live connection. Historical TD1/TD2 local observations; registry and TD3–TD6 Hades replay remain unexecuted.</p></details><button data-return-work="" type="button">Return to my own work</button></div></div>
+<a class="setup-link" href="SETUP.html">Environment setup ↗</a></section><article class="reference-reading"><h1 id="choose-where-you-will-work">Choose where you will work</h1>
+<p><strong>Start with My Laptop if you can. No school machine is required or supplied.</strong> Both routes do the same labs and have the same maximum grade. Hades is an optional reference to watch, never a student login.</p>
+<p><a href="TD00.html">Open TD0</a> · <a href="index.html">Return to the Lab Portal</a></p>
+<h2 id="my-laptop-recommended">My Laptop — recommended</h2>
+<p>Open a terminal on your own computer. Docker runs locally, and your browser reaches <code>http://127.0.0.1:8080</code> when the lab starts its web container.</p>
+<details open=""><summary>Windows</summary>
+<p>Use <strong>Docker Desktop with Ubuntu 24.04 under WSL2</strong>. This keeps all lab commands, paths and file permissions in one Linux terminal while Docker Desktop supplies the engine. No SSH is needed.</p>
+<ol>
+<li>Install <a href="https://docs.docker.com/desktop/setup/install/windows-install/">Docker Desktop</a> and start it in Linux-container mode.</li>
+<li>In administrator PowerShell, run <code>wsl --list --verbose</code>. If Ubuntu 24.04 is absent, run <code>wsl --install -d Ubuntu-24.04</code>. Restart if requested, then create your own Ubuntu username. Check that the distribution uses WSL version 2.</li>
+<li>Enable Ubuntu-24.04 under Docker Desktop → Settings → Resources → WSL Integration. Do not install a second Docker Engine inside Ubuntu.</li>
+<li>Open <strong>Ubuntu</strong>, then run <code>sudo apt update</code> and <code>sudo apt install -y git python3 python3-venv curl jq gh coreutils util-linux</code> if these tools are missing. These are your local Ubuntu permissions, not a school account.</li>
+<li>Keep the course and project in your Ubuntu home folder. With <a href="https://code.visualstudio.com/download">VS Code</a>, install its WSL extension and open that folder through WSL. Use the Ubuntu Bash terminal for all lab commands.</li>
+</ol>
+<p>Native PowerShell/Git Bash is not the command route for these labs: Docker path conversion and secret-file permissions differ. This WSL route is documented, but its complete TD0–TD6 runtime replay remains pending.</p>
+<p><a href="https://learn.microsoft.com/en-us/windows/wsl/install">Microsoft's WSL instructions</a> · <a href="https://docs.docker.com/desktop/features/wsl/">Docker's WSL integration</a></p>
+</details>
+<details><summary>macOS</summary>
+<p>Install <a href="https://docs.docker.com/desktop/setup/install/mac-install/">Docker Desktop</a> for your Intel or Apple silicon Mac, <a href="https://code.visualstudio.com/download">VS Code</a>, <a href="https://git-scm.com/install/mac">Git</a> and <a href="https://www.python.org/downloads/macos/">Python 3</a>. Open Docker Desktop. In Terminal, type <code>bash</code> so the lab commands use the expected shell. Apple silicon runs the course's pinned amd64 images through emulation; if a pinned image cannot run, report that exact error rather than replacing its digest with an unrelated image.</p>
+</details>
+<details><summary>Linux</summary>
+<p>Install <a href="https://docs.docker.com/engine/install/">Docker Engine</a>, the <a href="https://docs.docker.com/compose/install/linux/">Compose plugin</a>, Git, Python 3 and VS Code. Follow your distribution's installation instructions. Open Terminal and use Bash. For Ubuntu 24.04, the optional <a href="../first_steps/SETUP_CHECKLIST.html">Ubuntu installation checklist</a> shows Docker's official package repository commands. Only run installation commands on a machine you own or administer.</p>
+</details>
+<p>In your chosen terminal, check one command at a time:</p>
+<pre><code class="language-bash">git --version
+python3 --version
+docker version
+docker compose version
+docker buildx version
+</code></pre>
+<p>Docker must show both <strong>Client and Server</strong>. A Client-only result means the engine is not reachable. On Desktop, check the app is running; on Linux, ask for help with the service and account permissions. Do not make the Docker socket world-writable.</p>
+<h2 id="my-own-cloud-optional">My Own Cloud — optional</h2>
+<p>Your laptop connects to <strong>your own Ubuntu server</strong> by SSH; Docker runs on that server. You own the account, access and bill. Use Ubuntu 24.04 x86_64 with at least 2 vCPU, 4 GiB RAM and 40 GiB disk; 80 GiB disk is more comfortable. This is a planning baseline, not a tested guarantee for every provider.</p>
+<ol>
+<li>Choose a compatible VPS, create your own login and SSH key, and verify its fingerprint using the provider's trusted console.</li>
+<li>Use the <a href="../first_steps/SETUP_CHECKLIST.html">Ubuntu setup checklist</a> to install Docker on the server. The <a href="../first_steps/CHOOSE_YOUR_ENVIRONMENT.html">provider comparison</a> is optional background, not another assignment.</li>
+<li>SSH into the server and keep your project folder there. Run the same lab commands in that SSH terminal.</li>
+<li>When a lab starts its web service, leave a second <strong>laptop terminal</strong> open with an SSH tunnel. Enter your own values when asked:</li>
+</ol>
+<pre><code class="language-bash">read -r -p 'Your server address: ' LAB_HOST
+read -r -p 'Your server login: ' LAB_USER
+ssh -N -o ExitOnForwardFailure=yes -L 127.0.0.1:8080:127.0.0.1:8080 "$LAB_USER@$LAB_HOST"
+</code></pre>
+<p>Use your configured SSH key, adding <code>-i</code> with its path if necessary. Open <code>http://127.0.0.1:8080</code> in the laptop browser. The tunnel forwards to server loopback; it does not start the application. Close it with Ctrl+C after the exercise.</p>
+<p>Keep application and database ports private. Do not open 8080 or 5432 publicly to work around a tunnel error. Restrict inbound SSH in the provider firewall where practical. Stopping a VM does not necessarily end its charges.</p>
+<h2 id="command-line-tools-used-by-the-complete-solution">Command-line tools used in the labs</h2>
+<p>On Ubuntu 24.04 (local, WSL, or your own server), install missing utilities once:</p>
+<pre><code class="language-bash">sudo apt update
+sudo apt install -y git python3 python3-venv curl jq gh coreutils util-linux
+</code></pre>
+<p>On macOS, after installing <a href="https://brew.sh/">Homebrew</a>, use its Bash and GNU
+utilities for the same commands. The deployment scripts use <code>flock</code> and GNU file
+utilities; the built-in macOS Bash is too old for some shell expansions.</p>
+<pre><code class="language-bash">brew install bash python@3.12 git jq gh coreutils flock
+export PATH="$(brew --prefix coreutils)/libexec/gnubin:$(brew --prefix python@3.12)/libexec/bin:$(brew --prefix)/bin:$PATH"
+"$(brew --prefix)/bin/bash"
+</code></pre>
+<p>Keep this Bash terminal for the lab. Check <code>bash --version</code>, <code>python3 --version</code>,
+<code>jq --version</code>, <code>sha256sum --version</code>, and <code>command -v flock</code>. The application lock
+is for Python 3.12. Before TD6, run <code>gh auth login</code> in your own terminal and verify
+with <code>gh auth status</code>; do not record its authentication material. GHCR authentication
+is a separate boundary explained in TD2.</p>
+<p><a href="https://formulae.brew.sh/formula/coreutils">Homebrew coreutils</a> ·
+<a href="https://formulae.brew.sh/formula/flock">Homebrew flock</a> ·
+<a href="https://cli.github.com/manual/gh_auth_login">GitHub CLI authentication</a>.
+These installation instructions do not constitute a completed macOS/WSL runtime replay.</p>
+<h2 id="confirm-the-docker-host-before-any-lab">Confirm the Docker host before any lab</h2>
+<p>Run this in the terminal where you will type Docker commands: your laptop terminal for My Laptop, or your SSH terminal for My Own Cloud. The course expects the daemon on that machine. Docker Desktop’s local Linux VM is valid; an SSH/TCP Docker endpoint is not this course’s route.</p>
+<pre><code class="language-bash">(
+  set -eu
+  if [ -n "${DOCKER_HOST:-}" ] || [ -n "${DOCKER_CONTEXT:-}" ]; then
+    echo 'STOP: a Docker environment override is active. Ask for help before continuing.'
+    exit 1
+  fi
+  course_context="$(docker context show)"
+  course_endpoint="$(docker context inspect "$course_context" --format '{{.Endpoints.docker.Host}}')"
+  printf 'Context: %s\nEndpoint: %s\n' "$course_context" "$course_endpoint"
+  case "$course_endpoint" in
+    unix://*) ;;
+    *) echo 'STOP: select the local Linux engine or Docker Desktop Linux engine context.'; exit 1 ;;
+  esac
+  docker info --format 'Server: {{.Name}} / {{.OSType}}'
+  test "$(docker info --format '{{.OSType}}')" = linux
+)
+</code></pre>
+<p>Continue only if this finishes successfully and names the engine you intended. Desktop may show <code>desktop-linux</code> or <code>default</code> through WSL integration, both with a local Unix socket. Linux usually shows <code>default</code>; a rootless local Unix socket is also valid. If the endpoint or server is unexpected, stop before creating or removing anything. Do not change context or overrides blindly: ask on Discord remotely, or Badr on campus. Repeat this check when you change terminals or Docker settings.</p>
+<h2>Start your own project</h2>
+<p><a href="../project_starter.zip">Download the project starter</a>. Extract it into a folder
+you own, outside the course ZIP viewer. Open <code>project_starter</code> in VS Code and Bash.
+The supplied app and tests are ready; the Dockerfile, Compose and workflow contain
+marked tasks for you to complete across the labs. An incomplete task is not a pass.</p>
+<p>For My Laptop, work in this local folder. For Remote / Cloud, copy the starter to
+your own server using SFTP, SSH there and open its project folder. Do not copy
+credentials or an existing secret file into the course distribution.</p>
+<pre><code class="language-bash">pwd
+test -f Dockerfile &amp;&amp; test -f scripts/course-env.sh
+. scripts/course-env.sh
+git init -b coursework
+read -r -p 'Your commit name: ' COMMIT_NAME
+read -r -p 'Your commit email: ' COMMIT_EMAIL
+git config user.name "$COMMIT_NAME"
+git config user.email "$COMMIT_EMAIL"
+git status --short
+</code></pre>
+<p>If this folder already has a Git history, retain it and skip <code>git init</code>. Inspect
+<code>.gitignore</code> before your first commit. Add the supplied source and scaffold files,
+not credentials, <code>.env</code>, backups or evidence containing private data. Then commit
+your starting point. TD1 needs no GitHub invitation or registry access.</p>
+<p>Before TD2, create a private empty GitHub repository, copy its SSH or HTTPS clone
+URL, and use <code>git remote add origin YOUR_REPOSITORY_URL</code> then <code>git push -u origin HEAD</code>.
+If origin exists, inspect it with <code>git remote -v</code> first. Never put a token in a URL.
+Share your repository with Badr and your partner. GitHub Classroom is optional.</p>
+<p><a href="TD01.html">Continue to TD1</a>. Use the task steps and collect your own observations.</p>
+<h2 id="if-your-laptop-cannot-run-docker">If your laptop cannot run Docker</h2>
+<p>Ask on Discord remotely or Badr on campus. Codespaces can be a secondary fallback, but it is not another assignment or an additional environment button. Its dev container must provide a working Docker daemon and Compose; its private port forwarding and volume persistence differ from a normal VPS. See the <a href="../first_steps/CHOOSE_YOUR_ENVIRONMENT.html">secondary reference</a> before consuming an allowance. Full Desktop/ARM/Codespaces runtime acceptance has not been established by a documentation check.</p>
+<h2 id="ready">Ready</h2>
+<p><a href="TD00.html">Start TD0 — make Docker work</a>. If something fails, send only the exact command, exact error, and <strong>My Laptop / My Own Cloud</strong> (plus your operating system when useful). Never send a password, token or private key.</p>
+</article></main><footer class="portal-footer"><strong>One application. Six labs. One project.</strong> <span>Ask on Discord remotely, or Badr on campus.</span><p data-world-storage-note="">Environment and reading position stay in this browser. They are not assessment evidence.</p></footer><dialog aria-label="Architecture at full size" class="hero-dialog"><button data-close-hero="" type="button">Close ×</button><img alt=""/><a data-full-hero="" rel="noopener" target="_blank">Open full-resolution image · pinch to zoom ↗</a><p></p></dialog><noscript><style>.world-panel[hidden]{display:flex!important}[data-world-select], [data-return-work], [data-zoom-hero]{display:none!important}</style><p class="no-script">Interactive controls need JavaScript. All canonical instructions remain available below or through the course PDFs.</p></noscript></body></html>

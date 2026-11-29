@@ -1,0 +1,103 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="author" content="Badr Tajini"><title>CHOOSE YOUR ENVIRONMENT · Docker</title><link rel="stylesheet" href="../student_experience.css"><script defer src="../student_experience.js"></script></head><body class=""><header><span>BADR TAJINI · ESILV · 2026–2027</span><nav aria-label="Course destinations"><a href="../course_home/index.html">Course Home</a><a href="../interactive_companion/index.html">Concepts</a><a href="../lab_portal/index.html">Labs</a><a href="../project_portal/index.html">Project</a><a href="../reading/README.html">E-book</a></nav></header><main><h1 id="choose-where-docker-runs">Choose where Docker runs</h1>
+<p><strong>Use your own laptop if you can. This is the recommended course route.</strong> No school server is being supplied. You do not need an issued host address, Unix account or server fingerprint to start. Paying for a VPS earns no extra marks.</p>
+<p>You may use your own local environment, GitHub Codespaces, or a VPS from Hostinger, Netcup, Hetzner, AWS, Azure or IONOS. Choose one working environment and keep using it. Permission to choose a provider does not mean every plan or operating system has passed all the course's runtime tests.</p>
+<p><a href="START_HERE_DOCKER.html">Return to Start here</a> · <a href="SETUP_CHECKLIST.html">Setup checklist and commands</a></p>
+<h2 id="my-recommendation">My recommendation</h2>
+<ol>
+<li><strong>Local first:</strong> Windows with Docker Desktop and optionally Ubuntu 24.04 on WSL2; macOS with Docker Desktop; Linux with Docker Engine. No rental bill, no remote login, and your files stay on your computer. Downloading images and using GitHub still require internet access.</li>
+<li><strong>If your laptop cannot run Docker:</strong> try Codespaces within your personal allowance, or Azure for Students if eligible. Check the limits before starting.</li>
+<li><strong>If you specifically want server administration practice:</strong> rent a small Ubuntu 24.04 x86_64 VPS. You own the account, access and bill. Netcup is the provider used for Badr's Hades reference machine; a different plan is not automatically the same tested environment.</li>
+</ol>
+<p>For an Ubuntu VM/VPS, plan for <strong>2 vCPU, 4 GiB RAM and 40 GiB disk minimum; 80 GiB disk is more comfortable</strong>. This is the course's planning baseline, not a provider performance guarantee. Leave additional memory and disk for your laptop's own operating system. The current course image locks target <strong>linux/amd64</strong>: ARM machines, including Apple silicon and ARM VPS offers, may require emulation. TD0 is a useful first check; it does not certify the later security and persistence labs.</p>
+<h2 id="provider-comparison">Provider comparison</h2>
+<p>Official information checked on <strong>25 September 2026</strong>. Prices, eligibility and regional capacity can change. “Free credit”, “free allowance”, “refund guarantee” and “free forever” are different offers. Check the final price including tax, storage, network and IP charges before confirming an order.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>What is good</th>
+<th>What to watch</th>
+<th>Free status and course fit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Local + Docker Personal</strong></td>
+<td>Simplest default; no VPS bill; files and tools remain available between lessons.</td>
+<td>Needs sufficient laptop resources; Desktop runs Linux containers through a VM; native host PID and permissions differ from a Linux server.</td>
+<td>Docker Personal is free for students and educators. It provides Docker tools, <strong>not a free VPS</strong>. <a href="https://www.docker.com/products/personal/">Docker Personal</a></td>
+</tr>
+<tr>
+<td><strong>GitHub Codespaces</strong></td>
+<td>Browser editor and terminal; useful on a weak or locked-down laptop; close to the Git repository.</td>
+<td>Metered compute and retained storage; Docker/Compose must actually work in the chosen dev container; rebuilds can discard state outside the persistent workspace. Keep forwarded ports private.</td>
+<td>Personal GitHub Free includes 120 core-hours and 15 GB-month storage per month: about 60 running hours on 2 cores. Not an always-on VPS. <a href="https://docs.github.com/en/billing/concepts/product-billing/github-codespaces">Billing</a></td>
+</tr>
+<tr>
+<td><strong>Netcup VPS</strong></td>
+<td>Full Linux control; suitable Ubuntu server model; familiar from Hades.</td>
+<td>Inspect the exact SKU: x86 and ARM offers differ. Some contracts commit you for months; stopping the VM does not cancel the contract. Do not assume VPS has the same CPU/SLA terms as a Root Server.</td>
+<td>Paid. No verified permanent free VPS offer. <a href="https://www.netcup.com/en/server/vps">VPS catalogue</a></td>
+</tr>
+<tr>
+<td><strong>Hetzner Cloud</strong></td>
+<td>Straightforward Linux cloud servers; hourly billing with a monthly cap suits a bounded lab.</td>
+<td>Stopped servers remain billable until deleted; public IPs and other resources can add cost. Choose x86, not an ARM CAX plan, for the closest course match.</td>
+<td>Paid. No verified permanent free tier. <a href="https://www.hetzner.com/cloud/">Cloud</a> · <a href="https://docs.hetzner.com/cloud/billing/faq/">Billing</a></td>
+</tr>
+<tr>
+<td><strong>Hostinger VPS</strong></td>
+<td>Full root access and Ubuntu options; accessible management interface.</td>
+<td>Promotional rates may require long prepayment and increase at renewal. The cheapest plan may miss the CPU baseline. Choose VPS, not shared website hosting.</td>
+<td>Paid; a money-back period is not a free VPS tier. <a href="https://www.hostinger.com/vps-hosting">VPS</a></td>
+</tr>
+<tr>
+<td><strong>IONOS VPS</strong></td>
+<td>Linux VM with root access and a management console; suitable server category.</td>
+<td>Check minimum resources, commitment, renewal and add-ons rather than only the headline offer.</td>
+<td>Paid; no verified ongoing free VPS tier. <a href="https://www.ionos.com/servers/vps">VPS</a></td>
+</tr>
+<tr>
+<td><strong>AWS EC2</strong></td>
+<td>Flexible Ubuntu VMs; useful exposure to a major cloud's network and identity controls.</td>
+<td>More account/network/billing concepts than needed to learn Docker. A paid account can incur costs beyond credits; small free shapes may be too small.</td>
+<td>Current new-customer Free Plan: $100 initial credit, up to $100 more through activities, at most 6 months or until credit runs out. This is not the old universal “12 months free EC2” promise. <a href="https://aws.amazon.com/free/">Current offer</a></td>
+</tr>
+<tr>
+<td><strong>Azure for Students</strong></td>
+<td>Eligible university students can use credit without a credit card; full Linux VM option.</td>
+<td>Student verification, regional capacity and VM quotas apply. Compute, disks and network resources consume the budget.</td>
+<td>$100 credit for 12 months, subject to eligibility; annual renewal while eligible is offered. Not an unlimited free VM. <a href="https://azure.microsoft.com/en-us/free/students/">Student offer</a></td>
+</tr>
+<tr>
+<td><strong>Oracle Cloud Always Free</strong></td>
+<td>A genuine recurring free-compute offer from an established provider.</td>
+<td>Capacity can be unavailable; idle instances may be reclaimed. AMD micro machines have only 1 GB RAM each. The larger free Ampere option is ARM, unlike the course lock.</td>
+<td>Current official A1 allowance corresponds to <strong>2 OCPUs / 12 GB RAM</strong>, within monthly limits. Interesting for experimentation, unreliable as the only classroom plan. <a href="https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm">Official limits</a></td>
+</tr>
+<tr>
+<td><strong>Google Cloud Free Tier</strong></td>
+<td>Established provider with a recurring eligible e2-micro allowance.</td>
+<td>Restricted US regions and small resources; billing account required; usage outside limits can cost money. Its free 30 GB standard-disk allowance is below the course's 40 GiB planning baseline.</td>
+<td>Genuine limited free tier; the separate new-customer trial is $300 for 90 days. Not a full-course free-server guarantee. <a href="https://docs.cloud.google.com/free/docs/free-cloud-features">Official limits</a></td>
+</tr>
+</tbody>
+</table>
+<p><strong>There is no verified, universally available, permanent free x86 VPS at our full course baseline in this shortlist.</strong> Local is the dependable no-rental option. Azure student credit and Codespaces allowances are more useful beginner fallbacks than chasing an unknown “free VPS” vendor.</p>
+<h2 id="can-we-trust-the-flywp-list">Can we trust the FlyWP list?</h2>
+<p>The <a href="https://flywp.com/blog/9769/best-free-docker-hosting-platforms/">FlyWP article</a> is a commercial blog, useful for discovering names. It is not the authority for provider limits or course compatibility. For example, its Oracle 4 OCPU / 24 GB claim differs from the current official 2 OCPU / 12 GB allowance linked above. Also, Fly.io's current new-account offer is only <strong>2 VM-hours or 7 days</strong>, not permanent free hosting: <a href="https://fly.io/docs/about/free-trial/">official trial</a>.</p>
+<p>An application platform that accepts a Docker image is not necessarily a machine where you can run the Docker daemon, inspect containers, manage networks, keep named volumes and perform recovery exercises. Check those capabilities before choosing. We do not need WordPress hosting or FlyWP's management product for this course.</p>
+<h2 id="what-github-classroom-does-and-does-not-do">What GitHub Classroom does — and does not do</h2>
+<ul>
+<li><strong>GitHub repository:</strong> stores your source files, commits and collaboration history.</li>
+<li><strong>GitHub Classroom:</strong> helps Badr distribute a starter repository, associate work with a student/pair, and collect or review assignments. It is an administrative convenience, not a Docker requirement.</li>
+<li><strong>GitHub Actions:</strong> runs the later automation pipeline.</li>
+<li><strong>GHCR:</strong> stores the container images you publish from TD2 onward. Repository access does not automatically establish package access.</li>
+<li><strong>Codespaces:</strong> optionally supplies the development computer in your browser.</li>
+</ul>
+<p>If Badr sends a Classroom invitation, accept it: it creates your team's private project repository. If no invitation exists, use a normal <strong>private GitHub repository containing the course student starter</strong>, and give Badr and your partner access. Confirm the repository and team identifiers with Badr so submissions can be matched correctly. Do not upload the full instructor course bundle. There is no reason to wait for a Classroom invitation to complete TD0.</p>
+<p>Existing scripts use the name <code>CLASSROOM_REPOSITORY</code>; it means the repository's short name, even when the repository was created without Classroom. It is not a credential. Later scripts still contain managed-host assumptions; changing that name alone does not make them portable.</p>
+<p><a href="https://docs.github.com/en/education/manage-coursework-with-github-classroom/get-started-with-github-classroom/about-github-classroom">GitHub's explanation of Classroom</a>.</p>
+<h2 id="get-help">Get help</h2>
+<p>Ask on <strong>Discord remotely</strong>, or ask <strong>Badr on campus</strong>. Include your operating system, the exact command and the error. Never post tokens, passwords or private keys. For an optional paid server, use its provider support for account, invoice and recovery-console issues.</p>
+</main><footer>One application. Six labs. One project. Ask on Discord remotely, or Badr on campus.</footer></body></html>
