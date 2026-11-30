@@ -25,6 +25,12 @@ services:
     memswap_limit: 128m
     cpus: 0.5
     pids_limit: 64
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:8080/healthz || exit 1"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
 
   delivery-api:
     image: "${DELIVERY_API_IMAGE:?DELIVERY_API_IMAGE is not set, load release.env}"
