@@ -11,6 +11,15 @@ services:
   proxy:
     image: "${NGINX_IMAGE:?NGINX_IMAGE is not set, load scripts/course-env.sh}"
     labels: *course-labels
+    # TD05: non-root, read-only root, no capabilities, no privilege gain.
+    user: "101:101"
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=16m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
     # The proxy is the only service that publishes a host port, on loopback only.
     ports:
       - "127.0.0.1:8080:8080"
@@ -35,6 +44,15 @@ services:
   delivery-api:
     image: "${DELIVERY_API_IMAGE:?DELIVERY_API_IMAGE is not set, load release.env}"
     labels: *course-labels
+    # TD05: non-root, read-only root, no capabilities, no privilege gain.
+    user: "10001:10001"
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=16m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
     # No ports: reachable only as delivery-api:8000 from the private networks.
     environment:
       POSTGRES_HOST: postgres
@@ -58,6 +76,13 @@ services:
   postgres:
     image: "${POSTGRES_IMAGE:?POSTGRES_IMAGE is not set, load scripts/course-env.sh}"
     labels: *course-labels
+    # TD05 runtime exceptions: writable named data volume, writable root filesystem.
+    # Runs as the postgres uid of this image, with no capabilities and no privilege gain.
+    user: "70:70"
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
     # No ports: only the API reaches it, over the internal backend network.
     environment:
       POSTGRES_DB: delivery
