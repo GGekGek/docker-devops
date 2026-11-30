@@ -51,3 +51,4 @@ htmlcov/
 
 # Tests non nécessaires au runtime
 tests/.secrets/
+backups/

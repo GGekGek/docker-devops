@@ -14,3 +14,4 @@ deploy/state/
 secrets/
 *:Zone.Identifier
 .secrets/
+backups/
