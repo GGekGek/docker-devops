@@ -100,7 +100,8 @@ $(printf '%s\n' "$gate_find" | sed 's/^/    /')
 ## What was verified
 $verified
 ## Remaining limitations
-- scripts/deploy.sh and scripts/rollback.sh were never exercised on a real candidate, so the failing-then-passing regression demonstration and the rollback itself are not evidenced here.
+- scripts/deploy.sh ran once for real, to deploy the locally built rebuild that is now P (evidence/TD06/p2-deploy.txt, deploy-state/history.log). It never deployed a CI-built approved candidate. scripts/rollback.sh never ran, so the failing-then-passing regression demonstration and the rollback itself are not evidenced here.
+- P is that locally built rebuild, which exposes its revision. It was established by the deployer alone, without reviewer approval. The TD5 scan and SBOM describe the previous image (b727f306...); the scan of the active digest is in evidence/FINAL/scan-active.
 - Their state layout (deploy-state/release-state.env, no --initialize option) differs from the course runbook text (deploy/state/..., --initialize); they need adapting before a real deployment.
 - Identity of P (OCI revision against /version): $(na "$ident")
 - Application image rollback does not restore PostgreSQL data; no database restore was performed.

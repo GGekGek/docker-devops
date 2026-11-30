@@ -32,6 +32,16 @@ RUN python -m venv /opt/venv \
 # ---------- Stage 2 : runtime ----------
 FROM ${PYTHON_IMAGE} AS runtime
 
+
+# TD06 release gate: install the fixed Debian packages named by the scan. The pinned base is kept;
+# exact versions make the build fail visibly if a fix is not available.
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends --only-upgrade \
+      apt=3.0.4 libapt-pkg7.0=3.0.4 libpcre2-8-0=10.46-1~deb13u3 \
+      libssl3t64=3.5.7-1~deb13u3 openssl=3.5.7-1~deb13u3 openssl-provider-legacy=3.5.7-1~deb13u3 \
+      libzstd1=1.5.7+dfsg-1+deb13u1 zlib1g=1:1.3.dfsg+really1.3.1-1+deb13u1 \
+ && rm -rf /var/lib/apt/lists/*
+
 ARG APP_VERSION
 ARG GIT_SHA
 ARG SOURCE_URL
