@@ -109,11 +109,14 @@ done
 echo "== verification de la somme de controle =="
 sha256sum -c "$OUT/td03.dump.sha256" || fail "somme de controle differente"
 echo "== pg_restore =="
+restore_start_ns="$(date +%s%N)"
 if ! docker exec -i "$RESTORE" pg_restore --exit-on-error --no-owner --no-privileges \
      -U "$DB_USER" -d "$DB_NAME" < "$DUMP" > "$OUT/pg_restore-output.txt" 2>&1; then
   cat "$OUT/pg_restore-output.txt" >&2
   fail "pg_restore a echoue"
 fi
+restore_end_ns="$(date +%s%N)"
+echo "pg_restore elapsed: $(( (restore_end_ns - restore_start_ns) / 1000000 )) ms" | tee "$OUT/restore-timing.txt"
 echo "restauration terminee (sortie de pg_restore dans $OUT/pg_restore-output.txt)"
 
 # --- 6. Comparaison avec la base originale ---
