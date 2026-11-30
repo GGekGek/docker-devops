@@ -50,4 +50,4 @@ htmlcov/
 .idea/
 
 # Tests non nécessaires au runtime
-tests/
+tests/.secrets/

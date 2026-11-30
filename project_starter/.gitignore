@@ -13,3 +13,4 @@ deploy/state/
 /.course/
 secrets/
 *:Zone.Identifier
+.secrets/
