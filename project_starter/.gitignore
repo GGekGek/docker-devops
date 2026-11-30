@@ -15,3 +15,4 @@ secrets/
 *:Zone.Identifier
 .secrets/
 backups/
+deploy-state/
