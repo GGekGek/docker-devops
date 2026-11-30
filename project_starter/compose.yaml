@@ -1,54 +1,93 @@
+# TD04: one Compose model for the TD3 runtime (proxy + API + PostgreSQL).
+# Load the pinned image references first:
+#   set -a; . scripts/course-env.sh; . ./release.env; set +a
 name: docker-delivery
 
-# This file is a valid YAML scaffold, not a deployable reference stack.
-# TD03 uses explicit docker-run definitions; TD04 completes this model.
+x-course-labels: &course-labels
+  course.lab: TD04
+  course.environment: course-lab
+
 services:
-  postgres:
-    image: postgres:16-alpine@sha256:1a66d744c1b459e13b05a8fca341da84cb63383e99ce262210efee5a319d4551
-    environment:
-      POSTGRES_DB: ${POSTGRES_DB:-delivery}
-      POSTGRES_USER: ${POSTGRES_USER:-delivery}
-      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
-    volumes:
-      # Course-owned schema input. This is not the persistent data mount;
-      # students add that separate named volume in TD04.
-      - ./db/init/001-schema.sql:/docker-entrypoint-initdb.d/001-schema.sql:ro
-    # STUDENT-TASK(TD04): define the protected secret mount, persistent named
-    # volume, private data network, dependency-backed health check, restart
-    # behavior, shutdown budget and measurable resource controls. Retain the
-    # supplied narrow initialization mount and prove it from a new course volume.
-
-  delivery-api:
-    image: "${DELIVERY_API_IMAGE:?Set DELIVERY_API_IMAGE in .env}"
-    build:
-      context: .
-      dockerfile: Dockerfile
-      args:
-        APP_VERSION: ${APP_VERSION:-0.1.0-dev}
-        GIT_SHA: ${GIT_SHA:-local}
-    environment:
-      APP_ENVIRONMENT: ${APP_ENVIRONMENT:-course-lab}
-      DATABASE_HOST: postgres
-      DATABASE_PORT: "5432"
-      POSTGRES_DB: ${POSTGRES_DB:-delivery}
-      POSTGRES_USER: ${POSTGRES_USER:-delivery}
-      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
-    # STUDENT-TASK(TD04): add the secret, dependency readiness, edge/data
-    # networks, internal-only port contract, health check, restart behavior,
-    # shutdown budget and resource controls.
-    # STUDENT-TASK(TD05): after reliable operation passes, prove the non-root,
-    # read-only, capability, privilege and temporary-filesystem controls.
-
   proxy:
-    image: nginxinc/nginx-unprivileged:1.29-alpine@sha256:8059701048a6cc7d64e8ab2812a44be70161bfa9ecfc01d69e95b8ff2a648705
+    image: "${NGINX_IMAGE:?NGINX_IMAGE is not set, load scripts/course-env.sh}"
+    labels: *course-labels
+    # The proxy is the only service that publishes a host port, on loopback only.
     ports:
-      - "127.0.0.1:${COURSE_HTTP_PORT:-8080}:8080"
+      - "127.0.0.1:8080:8080"
     volumes:
       - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
-    # STUDENT-TASK(TD04): add API readiness dependency, the edge network,
-    # proxy health, restart behavior, shutdown budget and resource controls.
-    # STUDENT-TASK(TD05): apply and test the proxy least-privilege controls.
+    depends_on:
+      delivery-api:
+        condition: service_healthy
+    networks:
+      - frontend
+    mem_limit: 128m
+    memswap_limit: 128m
+    cpus: 0.5
+    pids_limit: 64
 
-# STUDENT-TASK(TD04): declare isolated edge/data networks, the named database
-# volume and the file-backed Compose secret. The database and API must never
-# receive host port publications.
+  delivery-api:
+    image: "${DELIVERY_API_IMAGE:?DELIVERY_API_IMAGE is not set, load release.env}"
+    labels: *course-labels
+    # No ports: reachable only as delivery-api:8000 from the private networks.
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: "5432"
+      POSTGRES_DB: delivery
+      POSTGRES_USER: delivery
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+    volumes:
+      - postgres-secret:/run/secrets:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - frontend
+      - backend
+    mem_limit: 256m
+    memswap_limit: 256m
+    cpus: 0.5
+    pids_limit: 100
+
+  postgres:
+    image: "${POSTGRES_IMAGE:?POSTGRES_IMAGE is not set, load scripts/course-env.sh}"
+    labels: *course-labels
+    # No ports: only the API reaches it, over the internal backend network.
+    environment:
+      POSTGRES_DB: delivery
+      POSTGRES_USER: delivery
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - postgres-secret:/run/secrets:ro
+      - ./db/init/001-schema.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      # TCP on 127.0.0.1: the temporary init server only listens on a socket.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -p 5432 -U delivery -d delivery"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+    networks:
+      - backend
+    mem_limit: 512m
+    memswap_limit: 512m
+    cpus: 1.0
+    pids_limit: 200
+
+networks:
+  frontend:
+    labels: *course-labels
+  backend:
+    # No route to the host or the internet; only the API and PostgreSQL attach.
+    internal: true
+    labels: *course-labels
+
+volumes:
+  # Created in TD3, kept as they are: Compose never creates or removes them.
+  postgres-data:
+    external: true
+    name: td03-postgres-data
+  postgres-secret:
+    external: true
+    name: td03-postgres-secret
