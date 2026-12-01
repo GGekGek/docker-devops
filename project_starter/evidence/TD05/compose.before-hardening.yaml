@@ -1,0 +1,99 @@
+# TD04: one Compose model for the TD3 runtime (proxy + API + PostgreSQL).
+# Load the pinned image references first:
+#   set -a; . scripts/course-env.sh; . ./release.env; set +a
+name: docker-delivery
+
+x-course-labels: &course-labels
+  course.lab: TD04
+  course.environment: course-lab
+
+services:
+  proxy:
+    image: "${NGINX_IMAGE:?NGINX_IMAGE is not set, load scripts/course-env.sh}"
+    labels: *course-labels
+    # The proxy is the only service that publishes a host port, on loopback only.
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      delivery-api:
+        condition: service_healthy
+    networks:
+      - frontend
+    mem_limit: 128m
+    memswap_limit: 128m
+    cpus: 0.5
+    pids_limit: 64
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:8080/healthz || exit 1"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+
+  delivery-api:
+    image: "${DELIVERY_API_IMAGE:?DELIVERY_API_IMAGE is not set, load release.env}"
+    labels: *course-labels
+    # No ports: reachable only as delivery-api:8000 from the private networks.
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: "5432"
+      POSTGRES_DB: delivery
+      POSTGRES_USER: delivery
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+    volumes:
+      - postgres-secret:/run/secrets:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - frontend
+      - backend
+    mem_limit: 256m
+    memswap_limit: 256m
+    cpus: 0.5
+    pids_limit: 100
+
+  postgres:
+    image: "${POSTGRES_IMAGE:?POSTGRES_IMAGE is not set, load scripts/course-env.sh}"
+    labels: *course-labels
+    # No ports: only the API reaches it, over the internal backend network.
+    environment:
+      POSTGRES_DB: delivery
+      POSTGRES_USER: delivery
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - postgres-secret:/run/secrets:ro
+      - ./db/init/001-schema.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      # TCP on 127.0.0.1: the temporary init server only listens on a socket.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -p 5432 -U delivery -d delivery"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+    networks:
+      - backend
+    mem_limit: 512m
+    memswap_limit: 512m
+    cpus: 1.0
+    pids_limit: 200
+
+networks:
+  frontend:
+    labels: *course-labels
+  backend:
+    # No route to the host or the internet; only the API and PostgreSQL attach.
+    internal: true
+    labels: *course-labels
+
+volumes:
+  # Created in TD3, kept as they are: Compose never creates or removes them.
+  postgres-data:
+    external: true
+    name: td03-postgres-data
+  postgres-secret:
+    external: true
+    name: td03-postgres-secret

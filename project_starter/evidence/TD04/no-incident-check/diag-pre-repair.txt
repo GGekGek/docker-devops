@@ -1,0 +1,26 @@
+== service states ==
+/docker-delivery-proxy-1 state=running restarts=0 health=healthy
+/docker-delivery-delivery-api-1 state=running restarts=0 health=healthy
+/docker-delivery-postgres-1 state=running restarts=0 health=healthy
+== API inside its own container (127.0.0.1:8000) ==
+GET /healthz -> 200 {"application":"delivery-api","status":"ok"}
+GET /readyz -> 200 {"dependency":"postgres","status":"ready"}
+== API by service name from the frontend network (bypasses the proxy) ==
+GET /healthz -> 200 {"application":"delivery-api","status":"ok"}
+GET /readyz -> 200 {"dependency":"postgres","status":"ready"}
+== PostgreSQL readiness ==
+127.0.0.1:5432 - accepting connections
+== what the proxy saw at incident time ==
+status through the proxy: 200
+no error lines in the saved proxy log
+== last API log lines at incident time ==
+delivery-api-1  | {"timestamp":"2026-11-30T13:26:38.722149+00:00","level":"INFO","service":"delivery-api","logger":"app","message":"request_complete","event":"request_complete","request_id":"d42e3d40-df5f-4ada-8bb9-50bc40d19e00","method":"GET","path":"/healthz","status":200,"duration_ms":0.06}
+delivery-api-1  | {"timestamp":"2026-11-30T13:26:44.527818+00:00","level":"INFO","service":"delivery-api","logger":"app","message":"request_complete","event":"request_complete","request_id":"5b955a07-a364-434f-9544-8b6d50a34167","method":"GET","path":"/healthz","status":200,"duration_ms":0.07}
+delivery-api-1  | {"timestamp":"2026-11-30T13:26:54.233269+00:00","level":"INFO","service":"delivery-api","logger":"app","message":"request_complete","event":"request_complete","request_id":"9f266ab6-a263-45a7-98a8-92bde9988c52","method":"GET","path":"/healthz","status":200,"duration_ms":0.06}
+delivery-api-1  | {"timestamp":"2026-11-30T13:27:04.270645+00:00","level":"INFO","service":"delivery-api","logger":"app","message":"request_complete","event":"request_complete","request_id":"062f3ebf-f5a5-46d8-8df2-3e151ffccb19","method":"GET","path":"/healthz","status":200,"duration_ms":0.07}
+delivery-api-1  | {"timestamp":"2026-11-30T13:27:08.798236+00:00","level":"INFO","service":"delivery-api","logger":"app","message":"request_complete","event":"request_complete","request_id":"fd4f567e-58db-419d-ac1c-1fd32320c780","method":"GET","path":"/healthz","status":200,"duration_ms":0.07}
+delivery-api-1  | {"timestamp":"2026-11-30T13:27:14.305779+00:00","level":"INFO","service":"delivery-api","logger":"app","message":"request_complete","event":"request_complete","request_id":"823700aa-d47d-4f0f-9e44-cf0016ce2221","method":"GET","path":"/healthz","status":200,"duration_ms":0.07}
+delivery-api-1  | {"timestamp":"2026-11-30T13:27:24.028258+00:00","level":"INFO","service":"delivery-api","logger":"app","message":"request_complete","event":"request_complete","request_id":"2a5e1982-367a-420d-b32e-1bea15c98773","method":"GET","path":"/healthz","status":200,"duration_ms":0.07}
+delivery-api-1  | {"timestamp":"2026-11-30T13:27:34.059761+00:00","level":"INFO","service":"delivery-api","logger":"app","message":"request_complete","event":"request_complete","request_id":"4f44b777-93e5-46af-b5d4-5b266551b8ca","method":"GET","path":"/healthz","status":200,"duration_ms":0.07}
+delivery-api-1  | {"timestamp":"2026-11-30T13:27:38.877488+00:00","level":"INFO","service":"delivery-api","logger":"app","message":"request_complete","event":"request_complete","request_id":"64832c7c-3da5-446d-81c5-375e8f79ce2d","method":"GET","path":"/healthz","status":200,"duration_ms":0.06}
+delivery-api-1  | {"timestamp":"2026-11-30T13:27:40.277280+00:00","level":"INFO","service":"delivery-api","logger":"app","message":"request_complete","event":"request_complete","request_id":"bedfb6fc-f2d4-43d4-bd1e-eda0c6e6049a","method":"GET","path":"/healthz","status":200,"duration_ms":0.07}

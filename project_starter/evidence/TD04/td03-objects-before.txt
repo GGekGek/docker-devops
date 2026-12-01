@@ -1,0 +1,15 @@
+== docker volume ls ==
+DRIVER    VOLUME NAME
+local     local-infra_data-volume
+local     local-infra_l2r-volume
+local     local-infra_localstack-volume
+local     td03-postgres-data
+local     td03-postgres-secret
+== old containers ==
+/td03-delivery-api {"course.environment":"course-lab","course.lab":"TD03","desktop.docker.io/wsl-distro":"Ubuntu","org.opencontainers.image.revision":"213a2ea12d8ce7f5f7a3a591ac698376a3e876f1","org.opencontainers.image.source":"https://github.com/GGekGek/docker-devops","org.opencontainers.image.version":"0.2.0"}
+/td03-postgres {"course.environment":"course-lab","course.lab":"TD03","desktop.docker.io/wsl-distro":"Ubuntu"}
+== old network ==
+td03-private {"course.environment":"course-lab","course.lab":"TD03"}
+== named volumes to keep ==
+td03-postgres-data {"course.environment":"course-lab","course.lab":"TD03"}
+td03-postgres-secret {"course.environment":"course-lab","course.lab":"TD03"}

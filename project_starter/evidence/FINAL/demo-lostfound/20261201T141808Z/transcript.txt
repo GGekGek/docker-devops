@@ -1,0 +1,130 @@
+
+===== 0. Preflight =====
+G OCI revision = 0605044588b9e40f8e2baeaecf48b988cf106039
+P (running)  = ghcr.io/ggekgek/docker-devops/delivery-api@sha256:ea91b7a0f3dea87fb1a040a650b5c1f0e8fe1d6cead71ce13e19a2e09be2945b
+G (candidate)= ghcr.io/ggekgek/docker-devops/delivery-api@sha256:52bf8bc32da8cbbaaa276375e2fc8bcec5482776762b13ae136e2a21735c96b2
+P /version git_sha = 37da16ceb76e77b1553e1c711f134bd94b5a0fe4
+
+===== 1. MONDAY: reception records the keys (fictitious data, no personal data) =====
+{"created_at":"Tue, 01 Dec 2026 14:18:11 GMT","id":5,"name":"Set of keys - room B204 (demo)"}
+item id = 5
+{"created_at":"Tue, 01 Dec 2026 14:18:11 GMT","id":5,"name":"Set of keys - room B204 (demo)"}
+
+===== 2. TUESDAY a: deploy G with a failing post-deploy check (fault injection) -> automatic recovery to P =====
+2026-12-01T14:18:11Z pulling ghcr.io/ggekgek/docker-devops/delivery-api@sha256:52bf8bc32da8cbbaaa276375e2fc8bcec5482776762b13ae136e2a21735c96b2
+ghcr.io/ggekgek/docker-devops/delivery-api@sha256:52bf8bc32da8cbbaaa276375e2fc8bcec5482776762b13ae136e2a21735c96b2: Pulling from ggekgek/docker-devops/delivery-api
+Digest: sha256:52bf8bc32da8cbbaaa276375e2fc8bcec5482776762b13ae136e2a21735c96b2
+Status: Image is up to date for ghcr.io/ggekgek/docker-devops/delivery-api@sha256:52bf8bc32da8cbbaaa276375e2fc8bcec5482776762b13ae136e2a21735c96b2
+ghcr.io/ggekgek/docker-devops/delivery-api@sha256:52bf8bc32da8cbbaaa276375e2fc8bcec5482776762b13ae136e2a21735c96b2
+2026-12-01T14:18:11Z candidate revision: 0605044588b9e40f8e2baeaecf48b988cf106039
+2026-12-01T14:18:11Z activating ghcr.io/ggekgek/docker-devops/delivery-api@sha256:52bf8bc32da8cbbaaa276375e2fc8bcec5482776762b13ae136e2a21735c96b2
+ Container docker-delivery-delivery-api-1 Recreate 
+ Container docker-delivery-delivery-api-1 Recreated 
+ Container docker-delivery-delivery-api-1 Starting 
+ Container docker-delivery-delivery-api-1 Started 
+ Container docker-delivery-delivery-api-1 Waiting 
+ Container docker-delivery-delivery-api-1 Healthy 
+2026-12-01T14:18:20Z identity: /version reports 0605044588b9e40f8e2baeaecf48b988cf106039, equal to the OCI revision
+2026-12-01T14:18:20Z verify: smoke check failed
+2026-12-01T14:18:20Z candidate failed verification; recovering to the recorded release ghcr.io/ggekgek/docker-devops/delivery-api@sha256:ea91b7a0f3dea87fb1a040a650b5c1f0e8fe1d6cead71ce13e19a2e09be2945b
+ghcr.io/ggekgek/docker-devops/delivery-api@sha256:ea91b7a0f3dea87fb1a040a650b5c1f0e8fe1d6cead71ce13e19a2e09be2945b: Pulling from ggekgek/docker-devops/delivery-api
+Digest: sha256:ea91b7a0f3dea87fb1a040a650b5c1f0e8fe1d6cead71ce13e19a2e09be2945b
+Status: Image is up to date for ghcr.io/ggekgek/docker-devops/delivery-api@sha256:ea91b7a0f3dea87fb1a040a650b5c1f0e8fe1d6cead71ce13e19a2e09be2945b
+ghcr.io/ggekgek/docker-devops/delivery-api@sha256:ea91b7a0f3dea87fb1a040a650b5c1f0e8fe1d6cead71ce13e19a2e09be2945b
+ Container docker-delivery-delivery-api-1 Recreate 
+ Container docker-delivery-delivery-api-1 Recreated 
+ Container docker-delivery-delivery-api-1 Starting 
+ Container docker-delivery-delivery-api-1 Started 
+ Container docker-delivery-delivery-api-1 Waiting 
+ Container docker-delivery-delivery-api-1 Healthy 
+2026-12-01T14:18:27Z identity: /version reports 37da16ceb76e77b1553e1c711f134bd94b5a0fe4, equal to the OCI revision
+2026-12-01T14:18:27Z verify: image, health, identity, smoke and database confirmed for ghcr.io/ggekgek/docker-devops/delivery-api@sha256:ea91b7a0f3dea87fb1a040a650b5c1f0e8fe1d6cead71ce13e19a2e09be2945b
+FAILED: candidate ghcr.io/ggekgek/docker-devops/delivery-api@sha256:52bf8bc32da8cbbaaa276375e2fc8bcec5482776762b13ae136e2a21735c96b2 did not pass verification; recovered to ghcr.io/ggekgek/docker-devops/delivery-api@sha256:ea91b7a0f3dea87fb1a040a650b5c1f0e8fe1d6cead71ce13e19a2e09be2945b
+exit code: 1 (expected 1)
+running now: ghcr.io/ggekgek/docker-devops/delivery-api@sha256:ea91b7a0f3dea87fb1a040a650b5c1f0e8fe1d6cead71ce13e19a2e09be2945b
+at_utc=2026-12-01T14:18:27Z
+operation=deploy
+candidate=ghcr.io/ggekgek/docker-devops/delivery-api@sha256:52bf8bc32da8cbbaaa276375e2fc8bcec5482776762b13ae136e2a21735c96b2
+running=ghcr.io/ggekgek/docker-devops/delivery-api@sha256:ea91b7a0f3dea87fb1a040a650b5c1f0e8fe1d6cead71ce13e19a2e09be2945b
+reason=verification failed
+recovered=yes
+PROVEN: G failed verification and deploy.sh recovered to P
+RECORD UNCHANGED: id 5 name 'Set of keys - room B204 (demo)'
+
+===== 3. TUESDAY b: deploy G for real (the check passes) =====
+2026-12-01T14:18:28Z pulling ghcr.io/ggekgek/docker-devops/delivery-api@sha256:52bf8bc32da8cbbaaa276375e2fc8bcec5482776762b13ae136e2a21735c96b2
+ghcr.io/ggekgek/docker-devops/delivery-api@sha256:52bf8bc32da8cbbaaa276375e2fc8bcec5482776762b13ae136e2a21735c96b2: Pulling from ggekgek/docker-devops/delivery-api
+Digest: sha256:52bf8bc32da8cbbaaa276375e2fc8bcec5482776762b13ae136e2a21735c96b2
+Status: Image is up to date for ghcr.io/ggekgek/docker-devops/delivery-api@sha256:52bf8bc32da8cbbaaa276375e2fc8bcec5482776762b13ae136e2a21735c96b2
+ghcr.io/ggekgek/docker-devops/delivery-api@sha256:52bf8bc32da8cbbaaa276375e2fc8bcec5482776762b13ae136e2a21735c96b2
+2026-12-01T14:18:28Z candidate revision: 0605044588b9e40f8e2baeaecf48b988cf106039
+2026-12-01T14:18:28Z activating ghcr.io/ggekgek/docker-devops/delivery-api@sha256:52bf8bc32da8cbbaaa276375e2fc8bcec5482776762b13ae136e2a21735c96b2
+ Container docker-delivery-delivery-api-1 Recreate 
+ Container docker-delivery-delivery-api-1 Recreated 
+ Container docker-delivery-delivery-api-1 Starting 
+ Container docker-delivery-delivery-api-1 Started 
+ Container docker-delivery-delivery-api-1 Waiting 
+ Container docker-delivery-delivery-api-1 Healthy 
+2026-12-01T14:18:35Z identity: /version reports 0605044588b9e40f8e2baeaecf48b988cf106039, equal to the OCI revision
+PASS: liveness, readiness, and release-identity checks succeeded
+2026-12-01T14:18:35Z verify: image, health, identity, smoke and database confirmed for ghcr.io/ggekgek/docker-devops/delivery-api@sha256:52bf8bc32da8cbbaaa276375e2fc8bcec5482776762b13ae136e2a21735c96b2
+2026-12-01T14:18:35Z DEPLOYED ghcr.io/ggekgek/docker-devops/delivery-api@sha256:52bf8bc32da8cbbaaa276375e2fc8bcec5482776762b13ae136e2a21735c96b2 (previous ghcr.io/ggekgek/docker-devops/delivery-api@sha256:ea91b7a0f3dea87fb1a040a650b5c1f0e8fe1d6cead71ce13e19a2e09be2945b recorded)
+exit code: 0 (expected 0)
+G /version git_sha = 0605044588b9e40f8e2baeaecf48b988cf106039
+RECORD UNCHANGED: id 5 name 'Set of keys - room B204 (demo)'
+
+===== 4. TUESDAY c: operator rollback G -> P (rollback.sh) =====
+2026-12-01T14:18:35Z rolling back ghcr.io/ggekgek/docker-devops/delivery-api@sha256:52bf8bc32da8cbbaaa276375e2fc8bcec5482776762b13ae136e2a21735c96b2 to ghcr.io/ggekgek/docker-devops/delivery-api@sha256:ea91b7a0f3dea87fb1a040a650b5c1f0e8fe1d6cead71ce13e19a2e09be2945b
+ghcr.io/ggekgek/docker-devops/delivery-api@sha256:ea91b7a0f3dea87fb1a040a650b5c1f0e8fe1d6cead71ce13e19a2e09be2945b: Pulling from ggekgek/docker-devops/delivery-api
+Digest: sha256:ea91b7a0f3dea87fb1a040a650b5c1f0e8fe1d6cead71ce13e19a2e09be2945b
+Status: Image is up to date for ghcr.io/ggekgek/docker-devops/delivery-api@sha256:ea91b7a0f3dea87fb1a040a650b5c1f0e8fe1d6cead71ce13e19a2e09be2945b
+ghcr.io/ggekgek/docker-devops/delivery-api@sha256:ea91b7a0f3dea87fb1a040a650b5c1f0e8fe1d6cead71ce13e19a2e09be2945b
+ Container docker-delivery-delivery-api-1 Recreate 
+ Container docker-delivery-delivery-api-1 Recreated 
+ Container docker-delivery-delivery-api-1 Starting 
+ Container docker-delivery-delivery-api-1 Started 
+ Container docker-delivery-delivery-api-1 Waiting 
+ Container docker-delivery-delivery-api-1 Healthy 
+2026-12-01T14:18:43Z identity: /version reports 37da16ceb76e77b1553e1c711f134bd94b5a0fe4, equal to the OCI revision
+PASS: liveness, readiness, and release-identity checks succeeded
+2026-12-01T14:18:43Z verify: image, health, identity, smoke and database confirmed for ghcr.io/ggekgek/docker-devops/delivery-api@sha256:ea91b7a0f3dea87fb1a040a650b5c1f0e8fe1d6cead71ce13e19a2e09be2945b
+API item matches the TD3 observation: id 3 td03-persist-20261130110528
+database rows match the TD3 observation
+API image is ghcr.io/ggekgek/docker-devops/delivery-api@sha256:ea91b7a0f3dea87fb1a040a650b5c1f0e8fe1d6cead71ce13e19a2e09be2945b
+only the proxy is published, on 127.0.0.1:8080
+ALL REGRESSION CHECKS PASSED
+2026-12-01T14:18:44Z ROLLED BACK to ghcr.io/ggekgek/docker-devops/delivery-api@sha256:ea91b7a0f3dea87fb1a040a650b5c1f0e8fe1d6cead71ce13e19a2e09be2945b (replaced release ghcr.io/ggekgek/docker-devops/delivery-api@sha256:52bf8bc32da8cbbaaa276375e2fc8bcec5482776762b13ae136e2a21735c96b2 recorded as previous)
+exit code: 0 (expected 0)
+
+===== 5. WEDNESDAY: the student comes back. CHECK 1 previous version, CHECK 2 original record =====
+{"application":"delivery-api","environment":"course-lab","git_sha":"37da16ceb76e77b1553e1c711f134bd94b5a0fe4","version":"0.3.0"}
+CHECK 1 PASS: previous version running (37da16ceb76e77b1553e1c711f134bd94b5a0fe4)
+RECORD UNCHANGED: id 5 name 'Set of keys - room B204 (demo)'
+CHECK 2 PASS: original record available
+
+===== 6. Finish on the new release G =====
+2026-12-01T14:18:44Z pulling ghcr.io/ggekgek/docker-devops/delivery-api@sha256:52bf8bc32da8cbbaaa276375e2fc8bcec5482776762b13ae136e2a21735c96b2
+ghcr.io/ggekgek/docker-devops/delivery-api@sha256:52bf8bc32da8cbbaaa276375e2fc8bcec5482776762b13ae136e2a21735c96b2: Pulling from ggekgek/docker-devops/delivery-api
+Digest: sha256:52bf8bc32da8cbbaaa276375e2fc8bcec5482776762b13ae136e2a21735c96b2
+Status: Image is up to date for ghcr.io/ggekgek/docker-devops/delivery-api@sha256:52bf8bc32da8cbbaaa276375e2fc8bcec5482776762b13ae136e2a21735c96b2
+ghcr.io/ggekgek/docker-devops/delivery-api@sha256:52bf8bc32da8cbbaaa276375e2fc8bcec5482776762b13ae136e2a21735c96b2
+2026-12-01T14:18:44Z candidate revision: 0605044588b9e40f8e2baeaecf48b988cf106039
+2026-12-01T14:18:44Z activating ghcr.io/ggekgek/docker-devops/delivery-api@sha256:52bf8bc32da8cbbaaa276375e2fc8bcec5482776762b13ae136e2a21735c96b2
+ Container docker-delivery-delivery-api-1 Recreate 
+ Container docker-delivery-delivery-api-1 Recreated 
+ Container docker-delivery-delivery-api-1 Starting 
+ Container docker-delivery-delivery-api-1 Started 
+ Container docker-delivery-delivery-api-1 Waiting 
+ Container docker-delivery-delivery-api-1 Healthy 
+2026-12-01T14:18:51Z identity: /version reports 0605044588b9e40f8e2baeaecf48b988cf106039, equal to the OCI revision
+PASS: liveness, readiness, and release-identity checks succeeded
+2026-12-01T14:18:51Z verify: image, health, identity, smoke and database confirmed for ghcr.io/ggekgek/docker-devops/delivery-api@sha256:52bf8bc32da8cbbaaa276375e2fc8bcec5482776762b13ae136e2a21735c96b2
+2026-12-01T14:18:51Z DEPLOYED ghcr.io/ggekgek/docker-devops/delivery-api@sha256:52bf8bc32da8cbbaaa276375e2fc8bcec5482776762b13ae136e2a21735c96b2 (previous ghcr.io/ggekgek/docker-devops/delivery-api@sha256:ea91b7a0f3dea87fb1a040a650b5c1f0e8fe1d6cead71ce13e19a2e09be2945b recorded)
+exit code: 0 (expected 0)
+RECORD UNCHANGED: id 5 name 'Set of keys - room B204 (demo)'
+final state:
+current=ghcr.io/ggekgek/docker-devops/delivery-api@sha256:52bf8bc32da8cbbaaa276375e2fc8bcec5482776762b13ae136e2a21735c96b2
+previous=ghcr.io/ggekgek/docker-devops/delivery-api@sha256:ea91b7a0f3dea87fb1a040a650b5c1f0e8fe1d6cead71ce13e19a2e09be2945b
+updated_at_utc=2026-12-01T14:18:51Z
+
+DEMO COMPLETE. Evidence: evidence/FINAL/demo-lostfound/20261201T141808Z  (no secret, token or database dump is stored there)

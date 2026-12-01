@@ -1,0 +1,52 @@
+ Network td05-negative_default Creating 
+ Network td05-negative_default Creating 
+ Network td05-negative_default Created 
+ Network td05-negative_default Created 
+ Container td05-negative-proxy-1 Creating 
+ Container td05-negative-delivery-api-1 Creating 
+ Container td05-negative-postgres-1 Creating 
+ Container td05-negative-proxy-1 Created 
+ Container td05-negative-delivery-api-1 Created 
+ Container td05-negative-postgres-1 Created 
+ Container td05-negative-proxy-1 Starting 
+ Container td05-negative-delivery-api-1 Starting 
+ Container td05-negative-postgres-1 Starting 
+ Container td05-negative-proxy-1 Started 
+ Container td05-negative-delivery-api-1 Started 
+ Container td05-negative-postgres-1 Started 
+VIOLATION: proxy publishes no host port
+VIOLATION: delivery-api publishes host ports: 127.0.0.1:18081->8000/tcp 
+VIOLATION: postgres is attached to the non-internal network td05-negative_default
+VIOLATION: proxy and postgres share a network: td05-negative_default
+VIOLATION: delivery-api receives the password through its environment
+VIOLATION: delivery-api has no POSTGRES_PASSWORD_FILE
+VIOLATION: postgres has no POSTGRES_PASSWORD_FILE
+VIOLATION: proxy has no memory limit
+VIOLATION: proxy has no CPU limit
+VIOLATION: proxy has no process limit
+VIOLATION: delivery-api has no memory limit
+VIOLATION: delivery-api has no CPU limit
+VIOLATION: delivery-api has no process limit
+VIOLATION: postgres has no memory limit
+VIOLATION: postgres has no CPU limit
+VIOLATION: postgres has no process limit
+VIOLATION: proxy runs as root or has no configured user ('')
+VIOLATION: proxy does not drop ALL capabilities
+VIOLATION: proxy lacks no-new-privileges
+VIOLATION: proxy root filesystem is writable
+VIOLATION: proxy PID 1 has effective capabilities
+VIOLATION: proxy PID 1 can gain privileges
+VIOLATION: delivery-api runs as root or has no configured user ('')
+VIOLATION: delivery-api does not drop ALL capabilities
+VIOLATION: delivery-api lacks no-new-privileges
+VIOLATION: delivery-api root filesystem is writable
+VIOLATION: delivery-api PID 1 has effective capabilities
+VIOLATION: delivery-api PID 1 can gain privileges
+VIOLATION: postgres runs as root or has no configured user ('')
+VIOLATION: postgres does not drop ALL capabilities
+VIOLATION: postgres lacks no-new-privileges
+VIOLATION: postgres PID 1 has effective capabilities
+VIOLATION: postgres PID 1 can gain privileges
+RUNTIME CONTRACT VIOLATED: 33 violation(s)
+exit_code=1
+PASS: the verifier rejected the violating project (exit 1)

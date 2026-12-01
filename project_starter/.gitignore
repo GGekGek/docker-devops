@@ -9,7 +9,6 @@ __pycache__/
 /backups/
 /.course-operations.log
 deploy/state/
-/evidence/
 /.course/
 secrets/
 *:Zone.Identifier

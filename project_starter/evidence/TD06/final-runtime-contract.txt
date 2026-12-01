@@ -1,0 +1,69 @@
+PASS: service proxy is running
+PASS: service delivery-api is running
+PASS: service postgres is running
+== 1. Publication: only the proxy, only on loopback ==
+PASS: proxy is published on loopback only: 127.0.0.1:8080->8080/tcp 
+PASS: delivery-api publishes no host port
+PASS: postgres publishes no host port
+== 2. Private networks: the database is reachable only by the API ==
+PASS: postgres network docker-delivery_backend is internal
+PASS: proxy and postgres share no network
+== 3. File secrets ==
+PASS: delivery-api has no password value in its environment
+PASS: delivery-api reads the password from the file /run/secrets/postgres_password
+PASS: delivery-api mounts /run/secrets read-only
+PASS: delivery-api can read /run/secrets/postgres_password
+PASS: secret file mode 440 gives nothing to other users
+PASS: postgres has no password value in its environment
+PASS: postgres reads the password from the file /run/secrets/postgres_password
+PASS: postgres mounts /run/secrets read-only
+PASS: postgres can read /run/secrets/postgres_password
+PASS: secret file mode 440 gives nothing to other users
+PASS: proxy does not mount the secret directory
+== 4. Bounded resources ==
+PASS: proxy memory limit is 134217728
+PASS: proxy swap equals memory (no extra swap)
+PASS: proxy CPU limit is 500000000 nano-CPUs
+PASS: proxy process limit is 64
+PASS: delivery-api memory limit is 268435456
+PASS: delivery-api swap equals memory (no extra swap)
+PASS: delivery-api CPU limit is 500000000 nano-CPUs
+PASS: delivery-api process limit is 100
+PASS: postgres memory limit is 536870912
+PASS: postgres swap equals memory (no extra swap)
+PASS: postgres CPU limit is 1000000000 nano-CPUs
+PASS: postgres process limit is 200
+== 5. Required hardening ==
+PASS: proxy configured user is 101:101
+PASS: proxy is not privileged
+PASS: proxy drops all capabilities
+PASS: proxy adds no capability
+PASS: proxy sets no-new-privileges
+PASS: proxy does not mount the Docker socket
+PASS: proxy does not use host networking
+PASS: proxy root filesystem is read-only
+PASS: proxy PID 1 has no effective capability
+PASS: proxy PID 1 has NoNewPrivs=1
+PASS: proxy image is pinned by digest
+PASS: delivery-api configured user is 10001:10001
+PASS: delivery-api is not privileged
+PASS: delivery-api drops all capabilities
+PASS: delivery-api adds no capability
+PASS: delivery-api sets no-new-privileges
+PASS: delivery-api does not mount the Docker socket
+PASS: delivery-api does not use host networking
+PASS: delivery-api root filesystem is read-only
+PASS: delivery-api PID 1 has no effective capability
+PASS: delivery-api PID 1 has NoNewPrivs=1
+PASS: delivery-api image is pinned by digest
+PASS: postgres configured user is 70:70
+PASS: postgres is not privileged
+PASS: postgres drops all capabilities
+PASS: postgres adds no capability
+PASS: postgres sets no-new-privileges
+PASS: postgres does not mount the Docker socket
+PASS: postgres does not use host networking
+PASS: postgres PID 1 has no effective capability
+PASS: postgres PID 1 has NoNewPrivs=1
+PASS: postgres image is pinned by digest
+RUNTIME CONTRACT SATISFIED

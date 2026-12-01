@@ -1,0 +1,62 @@
+== 1. Runtime controls (from docker inspect) ==
+name=/docker-delivery-delivery-api-1 user=10001:10001 readonly=true capdrop=["ALL"] security=["no-new-privileges:true"] mounts=[{"Type":"volume","Name":"td03-postgres-secret","Source":"/var/lib/docker/volumes/td03-postgres-secret/_data","Destination":"/run/secrets","Driver":"local","Mode":"ro","RW":false,"Propagation":""}]
+name=/docker-delivery-proxy-1 user=101:101 readonly=true capdrop=["ALL"] security=["no-new-privileges:true"] mounts=[{"Type":"bind","Source":"/home/ewen/Docker_DevOps_Foundations_ESILV_2026-2027_DVL_final/project_starter/nginx/nginx.conf","Destination":"/etc/nginx/nginx.conf","Mode":"ro","RW":false,"Propagation":"rprivate"}]
+name=/docker-delivery-postgres-1 user=70:70 readonly=false capdrop=["ALL"] security=["no-new-privileges:true"] mounts=[{"Type":"bind","Source":"/run/desktop/mnt/host/wsl/docker-desktop-bind-mounts/Ubuntu/6b16fc0be178a0d1d26ef736d9e38c1a8ea4caf51d584ab4c3fd2d13da321049","Destination":"/docker-entrypoint-initdb.d/01-init.sql","Mode":"ro","RW":false,"Propagation":"rprivate"},{"Type":"volume","Name":"td03-postgres-secret","Source":"/var/lib/docker/volumes/td03-postgres-secret/_data","Destination":"/run/secrets","Driver":"local","Mode":"ro","RW":false,"Propagation":""},{"Type":"volume","Name":"td03-postgres-data","Source":"/var/lib/docker/volumes/td03-postgres-data/_data","Destination":"/var/lib/postgresql/data","Driver":"local","Mode":"rw","RW":true,"Propagation":""}]
+== 2. API identity ==
+uid=10001(app) gid=10001(app) groups=10001(app)
+CapEff:	0000000000000000
+NoNewPrivs:	1
+70:10001 440 /run/secrets/postgres_password
+secret file readable by the API process
+PASS: API has no effective capability
+PASS: API has NoNewPrivs=1
+PASS: API can read the secret file (it needs it)
+== 3. Proxy identity ==
+uid=101(nginx) gid=101(nginx) groups=101(nginx)
+CapEff:	0000000000000000
+NoNewPrivs:	1
+secret file not present in the proxy
+PASS: proxy has no effective capability
+PASS: proxy has NoNewPrivs=1
+PASS: proxy cannot see the secret file
+== 4. PostgreSQL steady-state process ==
+USER                PID                 PPID                COMMAND
+70                  77442               77418               postgres
+70                  77472               77442               postgres: checkpointer
+70                  77473               77442               postgres: background writer
+70                  77475               77442               postgres: walwriter
+70                  77476               77442               postgres: autovacuum launcher
+70                  77477               77442               postgres: logical replication launcher
+postgres pid=1 Uid: 70 70 70 70 
+postgres pid=14 Uid: 70 70 70 70 
+postgres pid=15 Uid: 70 70 70 70 
+postgres pid=17 Uid: 70 70 70 70 
+postgres pid=18 Uid: 70 70 70 70 
+postgres pid=19 Uid: 70 70 70 70 
+sh pid=84 Uid: 70 70 70 70 
+sh pid=90 Uid: 70 70 70 70 
+data path writable by the server user
+PASS: PostgreSQL main process does not run as root
+PASS: PostgreSQL data path is writable by its non-root user
+== 5. Denied actions (root, one-off diagnostic) ==
+PASS: API root writing to /app: refused with a read-only file system error (exit 1)
+PASS: proxy root writing to /etc/nginx: refused with a read-only file system error (exit 1)
+FAIL: API root writing to the secret mount: refused but NOT for the read-only reason, inconclusive: touch: cannot touch '/run/secrets/td05-denied': Permission denied
+touch: cannot touch '/app/td05-denied': Read-only file system
+exit_code=1
+== 6. Allowed behaviour still works ==
+PASS: liveness, readiness, and release-identity checks succeeded
+PASS: smoke check passes after the denied actions
+== 7. Secret value absent from local evidence ==
+secret volume: td03-postgres-secret, permitted group: 10001
+Unable to find image 'python:3.12-slim@sha256:44ff437bba879d4941b710a369a8f19266aea34b29002807f0c487fabc9eec9b' locally
+docker.io/library/python@sha256:44ff437bba879d4941b710a369a8f19266aea34b29002807f0c487fabc9eec9b: Pulling from library/python
+6b37362b3da7: Already exists
+3764a9a7d1e8: Already exists
+b0dc7f87bef1: Already exists
+06ad939ed42b: Already exists
+Digest: sha256:44ff437bba879d4941b710a369a8f19266aea34b29002807f0c487fabc9eec9b
+Status: Downloaded newer image for python@sha256:44ff437bba879d4941b710a369a8f19266aea34b29002807f0c487fabc9eec9b
+PASS: the current password value was not found in local evidence files
+PASS: secret scan of evidence/ passed
+== Summary: 1 failed check(s) ==

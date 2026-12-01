@@ -1,0 +1,11 @@
+unfiltered inventory by severity: {'HIGH': 61, 'LOW': 92, 'MEDIUM': 147, 'UNKNOWN': 18}
+gate findings: 8 in 8 component(s)
+- apt 3.0.3 -> fix 3.0.4 | HIGH | os-pkgs | /scan/api.tar (debian 13.7) | 1 id(s): CVE-2026-109518
+- libapt-pkg7.0 3.0.3 -> fix 3.0.4 | HIGH | os-pkgs | /scan/api.tar (debian 13.7) | 1 id(s): CVE-2026-109518
+- libpcre2-8-0 10.46-1~deb13u2 -> fix 10.46-1~deb13u3 | HIGH | os-pkgs | /scan/api.tar (debian 13.7) | 1 id(s): CVE-2026-103111
+- libssl3t64 3.5.7-1~deb13u2 -> fix 3.5.7-1~deb13u3 | HIGH | os-pkgs | /scan/api.tar (debian 13.7) | 1 id(s): CVE-2026-84782
+- libzstd1 1.5.7+dfsg-1 -> fix 1.5.7+dfsg-1+deb13u1 | HIGH | os-pkgs | /scan/api.tar (debian 13.7) | 1 id(s): CVE-2026-124851
+- openssl 3.5.7-1~deb13u2 -> fix 3.5.7-1~deb13u3 | HIGH | os-pkgs | /scan/api.tar (debian 13.7) | 1 id(s): CVE-2026-84782
+- openssl-provider-legacy 3.5.7-1~deb13u2 -> fix 3.5.7-1~deb13u3 | HIGH | os-pkgs | /scan/api.tar (debian 13.7) | 1 id(s): CVE-2026-84782
+- zlib1g 1:1.3.dfsg+really1.3.1-1+b1 -> fix 1:1.3.dfsg+really1.3.1-1+deb13u1 | HIGH | os-pkgs | /scan/api.tar (debian 13.7) | 1 id(s): CVE-2026-85091
+skeleton written to evidence/TD06/ci-artifact/TRIAGE.skeleton.md

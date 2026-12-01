@@ -1,0 +1,1 @@
+ghcr.io/ggekgek/docker-devops/delivery-api@sha256:52bf8bc32da8cbbaaa276375e2fc8bcec5482776762b13ae136e2a21735c96b2

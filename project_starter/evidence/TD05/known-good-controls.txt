@@ -1,0 +1,3 @@
+service=proxy id=d548b5df5ab49f50452381fdf4f16fe4c59b505407fa65638169ac9a88e74d36 user=101 readonly=false capdrop=null security=null image=nginxinc/nginx-unprivileged:1.29-alpine@sha256:8059701048a6cc7d64e8ab2812a44be70161bfa9ecfc01d69e95b8ff2a648705
+service=delivery-api id=bd3ebc4855cef053202bb5ad52e4f552dad9a6b8917811c8d611e284a5fe4560 user=10001:10001 readonly=false capdrop=null security=null image=ghcr.io/ggekgek/docker-devops/delivery-api@sha256:b727f306e4fa2f78fa4470d915c81a52667878985d95278566134523b4d1509e
+service=postgres id=8072100f10870024e30a72abe036e93638638ca43419a1a2ac5922d5d115650d user= readonly=false capdrop=null security=null image=postgres:16-alpine@sha256:1a66d744c1b459e13b05a8fca341da84cb63383e99ce262210efee5a319d4551

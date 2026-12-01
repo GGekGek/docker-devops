@@ -1,0 +1,4 @@
+== conteneurs TD03 restants (aucun attendu) ==
+== volumes conserves ==
+td03-postgres-data {"course.environment":"course-lab","course.lab":"TD03"}
+td03-postgres-secret {"course.environment":"course-lab","course.lab":"TD03"}

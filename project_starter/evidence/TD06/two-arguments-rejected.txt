@@ -1,0 +1,2 @@
+REJECTED: exactly one image coordinate is required (ghcr.io/<owner>/<repo>@sha256:<64 hex>)
+exit_code=2

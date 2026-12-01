@@ -1,0 +1,31 @@
+
+===== 0. Preflight =====
+P (running)  = ghcr.io/ggekgek/docker-devops/delivery-api@sha256:ea91b7a0f3dea87fb1a040a650b5c1f0e8fe1d6cead71ce13e19a2e09be2945b
+G (candidate)= ghcr.io/ggekgek/docker-devops/delivery-api@sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+P /version git_sha = 37da16ceb76e77b1553e1c711f134bd94b5a0fe4
+
+===== 1. MONDAY: reception records the keys (fictitious data, no personal data) =====
+{"created_at":"Tue, 01 Dec 2026 14:10:37 GMT","id":4,"name":"Set of keys - room B204 (demo)"}
+item id = 4
+{"created_at":"Tue, 01 Dec 2026 14:10:37 GMT","id":4,"name":"Set of keys - room B204 (demo)"}
+
+===== 2. TUESDAY a: deploy G with a failing post-deploy check (fault injection) -> automatic recovery to P =====
+2026-12-01T14:10:37Z pulling ghcr.io/ggekgek/docker-devops/delivery-api@sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+Error response from daemon: Get "https://ghcr.io/v2/ggekgek/docker-devops/delivery-api/manifests/sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef": unauthorized
+FAILED: pull failed or the pulled digest does not match; nothing was changed
+exit code: 1 (expected 1)
+running now: ghcr.io/ggekgek/docker-devops/delivery-api@sha256:ea91b7a0f3dea87fb1a040a650b5c1f0e8fe1d6cead71ce13e19a2e09be2945b
+at_utc=2026-12-01T14:10:38Z
+operation=deploy
+candidate=ghcr.io/ggekgek/docker-devops/delivery-api@sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+running=ghcr.io/ggekgek/docker-devops/delivery-api@sha256:ea91b7a0f3dea87fb1a040a650b5c1f0e8fe1d6cead71ce13e19a2e09be2945b
+reason=pull failed or the pulled digest does not match; nothing was changed
+recovered=not-needed
+RECORD UNCHANGED: id 4 name 'Set of keys - room B204 (demo)'
+
+===== 3. TUESDAY b: deploy G for real (the check passes) =====
+2026-12-01T14:10:38Z pulling ghcr.io/ggekgek/docker-devops/delivery-api@sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+Error response from daemon: Get "https://ghcr.io/v2/ggekgek/docker-devops/delivery-api/manifests/sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef": unauthorized
+FAILED: pull failed or the pulled digest does not match; nothing was changed
+exit code: 1 (expected 0)
+UNEXPECTED exit code, stopping: nothing is hidden or retried

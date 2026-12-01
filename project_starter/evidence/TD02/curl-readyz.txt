@@ -1,0 +1,11 @@
+HTTP/1.1 503 SERVICE UNAVAILABLE
+Server: gunicorn
+Date: Mon, 30 Nov 2026 00:28:45 GMT
+Connection: close
+Content-Type: application/json
+Content-Length: 47
+X-Request-ID: 5344e89a-6c7c-4f55-a715-61e64bf43942
+
+{"dependency":"postgres","status":"not_ready"}
+
+HTTP_STATUS=503

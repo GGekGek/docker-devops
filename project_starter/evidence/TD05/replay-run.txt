@@ -1,0 +1,123 @@
+known-good definition: 70941fcfe03f68354fb3af863572618086737ac1
+hardened definition  : 599aaddb5d7af1ceb2c5e4c6b045e0b90d2e8e21
+== before the replay ==
+service=proxy id=f31bef272977c4eb483ccac065a2b7d5bb00e217c5443b40810069e84d94a72c user=101:101 readonly=true capdrop=["ALL"] security=["no-new-privileges:true"] image=nginxinc/nginx-unprivileged:1.29-alpine@sha256:8059701048a6cc7d64e8ab2812a44be70161bfa9ecfc01d69e95b8ff2a648705
+service=delivery-api id=b77f52b07719d4211134f12c5c9b797990b262fa6feaf3544b71a0478677e458 user=10001:10001 readonly=true capdrop=["ALL"] security=["no-new-privileges:true"] image=ghcr.io/ggekgek/docker-devops/delivery-api@sha256:b727f306e4fa2f78fa4470d915c81a52667878985d95278566134523b4d1509e
+service=postgres id=1e4302c484809252d50d6fbe56acb464ee1c6a2fdff3ffacad741d9fb2209676 user=70:70 readonly=false capdrop=["ALL"] security=["no-new-privileges:true"] image=postgres:16-alpine@sha256:1a66d744c1b459e13b05a8fca341da84cb63383e99ce262210efee5a319d4551
+Preparing worktree (detached HEAD 70941fc)
+HEAD is now at 70941fc td4 e2
+== definition differences, known-good -> hardened ==
+--- /tmp/tmp.u25GVxDIzs/project_starter/compose.yaml	2026-11-30 16:42:02.220349927 +0100
++++ compose.yaml	2026-11-30 16:30:00.700712423 +0100
+@@ -11,6 +11,15 @@
+   proxy:
+     image: "${NGINX_IMAGE:?NGINX_IMAGE is not set, load scripts/course-env.sh}"
+     labels: *course-labels
++    # TD05: non-root, read-only root, no capabilities, no privilege gain.
++    user: "101:101"
++    read_only: true
++    tmpfs:
++      - /tmp:rw,noexec,nosuid,nodev,size=16m
++    cap_drop:
++      - ALL
++    security_opt:
++      - no-new-privileges:true
+     # The proxy is the only service that publishes a host port, on loopback only.
+     ports:
+       - "127.0.0.1:8080:8080"
+@@ -35,6 +44,15 @@
+   delivery-api:
+     image: "${DELIVERY_API_IMAGE:?DELIVERY_API_IMAGE is not set, load release.env}"
+     labels: *course-labels
++    # TD05: non-root, read-only root, no capabilities, no privilege gain.
++    user: "10001:10001"
++    read_only: true
++    tmpfs:
++      - /tmp:rw,noexec,nosuid,nodev,size=16m
++    cap_drop:
++      - ALL
++    security_opt:
++      - no-new-privileges:true
+     # No ports: reachable only as delivery-api:8000 from the private networks.
+     environment:
+       POSTGRES_HOST: postgres
+@@ -58,6 +76,13 @@
+   postgres:
+     image: "${POSTGRES_IMAGE:?POSTGRES_IMAGE is not set, load scripts/course-env.sh}"
+     labels: *course-labels
++    # TD05 runtime exceptions: writable named data volume, writable root filesystem.
++    # Runs as the postgres uid of this image, with no capabilities and no privilege gain.
++    user: "70:70"
++    cap_drop:
++      - ALL
++    security_opt:
++      - no-new-privileges:true
+     # No ports: only the API reaches it, over the internal backend network.
+     environment:
+       POSTGRES_DB: delivery
+nginx.conf: identical
+== replaying the known-good definition ==
+ Container docker-delivery-postgres-1 Recreate 
+ Container docker-delivery-postgres-1 Recreated 
+ Container docker-delivery-delivery-api-1 Recreate 
+ Container docker-delivery-delivery-api-1 Recreated 
+ Container docker-delivery-proxy-1 Recreate 
+ Container docker-delivery-proxy-1 Recreated 
+ Container docker-delivery-postgres-1 Starting 
+ Container docker-delivery-postgres-1 Started 
+ Container docker-delivery-postgres-1 Waiting 
+ Container docker-delivery-postgres-1 Healthy 
+ Container docker-delivery-delivery-api-1 Starting 
+ Container docker-delivery-delivery-api-1 Started 
+ Container docker-delivery-delivery-api-1 Waiting 
+ Container docker-delivery-delivery-api-1 Healthy 
+ Container docker-delivery-proxy-1 Starting 
+ Container docker-delivery-proxy-1 Started 
+ Container docker-delivery-delivery-api-1 Waiting 
+ Container docker-delivery-postgres-1 Waiting 
+ Container docker-delivery-proxy-1 Waiting 
+ Container docker-delivery-delivery-api-1 Healthy 
+ Container docker-delivery-postgres-1 Healthy 
+ Container docker-delivery-proxy-1 Healthy 
+service=proxy id=d548b5df5ab49f50452381fdf4f16fe4c59b505407fa65638169ac9a88e74d36 user=101 readonly=false capdrop=null security=null image=nginxinc/nginx-unprivileged:1.29-alpine@sha256:8059701048a6cc7d64e8ab2812a44be70161bfa9ecfc01d69e95b8ff2a648705
+service=delivery-api id=bd3ebc4855cef053202bb5ad52e4f552dad9a6b8917811c8d611e284a5fe4560 user=10001:10001 readonly=false capdrop=null security=null image=ghcr.io/ggekgek/docker-devops/delivery-api@sha256:b727f306e4fa2f78fa4470d915c81a52667878985d95278566134523b4d1509e
+service=postgres id=8072100f10870024e30a72abe036e93638638ca43419a1a2ac5922d5d115650d user= readonly=false capdrop=null security=null image=postgres:16-alpine@sha256:1a66d744c1b459e13b05a8fca341da84cb63383e99ce262210efee5a319d4551
+PASS: liveness, readiness, and release-identity checks succeeded
+== returning to the hardened definition ==
+ Container docker-delivery-postgres-1 Recreate 
+ Container docker-delivery-postgres-1 Recreated 
+ Container docker-delivery-delivery-api-1 Recreate 
+ Container docker-delivery-delivery-api-1 Recreated 
+ Container docker-delivery-proxy-1 Recreate 
+ Container docker-delivery-proxy-1 Recreated 
+ Container docker-delivery-postgres-1 Starting 
+ Container docker-delivery-postgres-1 Started 
+ Container docker-delivery-postgres-1 Waiting 
+ Container docker-delivery-postgres-1 Healthy 
+ Container docker-delivery-delivery-api-1 Starting 
+ Container docker-delivery-delivery-api-1 Started 
+ Container docker-delivery-delivery-api-1 Waiting 
+ Container docker-delivery-delivery-api-1 Healthy 
+ Container docker-delivery-proxy-1 Starting 
+ Container docker-delivery-proxy-1 Started 
+ Container docker-delivery-postgres-1 Waiting 
+ Container docker-delivery-proxy-1 Waiting 
+ Container docker-delivery-delivery-api-1 Waiting 
+ Container docker-delivery-delivery-api-1 Healthy 
+ Container docker-delivery-postgres-1 Healthy 
+ Container docker-delivery-proxy-1 Healthy 
+service=proxy id=6f63028887dc5eb10c16b60d8b4cee814dc98b6e198a17da6e36c24df9e5ec5d user=101:101 readonly=true capdrop=["ALL"] security=["no-new-privileges:true"] image=nginxinc/nginx-unprivileged:1.29-alpine@sha256:8059701048a6cc7d64e8ab2812a44be70161bfa9ecfc01d69e95b8ff2a648705
+service=delivery-api id=e200e2aa95a52e43a29e66e83e8e18d1d11a9bab5aa803e26ed42b758fdbd800 user=10001:10001 readonly=true capdrop=["ALL"] security=["no-new-privileges:true"] image=ghcr.io/ggekgek/docker-devops/delivery-api@sha256:b727f306e4fa2f78fa4470d915c81a52667878985d95278566134523b4d1509e
+service=postgres id=5b6ee3182a90ea5af7c55ac9c3ccee8734e00628db602c49d196a93ae141f66d user=70:70 readonly=false capdrop=["ALL"] security=["no-new-privileges:true"] image=postgres:16-alpine@sha256:1a66d744c1b459e13b05a8fca341da84cb63383e99ce262210efee5a319d4551
+PASS: liveness, readiness, and release-identity checks succeeded
+API item matches the TD3 observation: id 3 td03-persist-20261130110528
+database rows match the TD3 observation
+API image is ghcr.io/ggekgek/docker-devops/delivery-api@sha256:b727f306e4fa2f78fa4470d915c81a52667878985d95278566134523b4d1509e
+only the proxy is published, on 127.0.0.1:8080
+ALL REGRESSION CHECKS PASSED
+TD03 named volumes unchanged
+NAME                             IMAGE                                                                                                                COMMAND                  SERVICE        CREATED          STATUS                    PORTS
+docker-delivery-delivery-api-1   ghcr.io/ggekgek/docker-devops/delivery-api@sha256:b727f306e4fa2f78fa4470d915c81a52667878985d95278566134523b4d1509e   "gunicorn --bind 0.0…"   delivery-api   19 seconds ago   Up 11 seconds (healthy)   8000/tcp
+docker-delivery-postgres-1       postgres:16-alpine@sha256:1a66d744c1b459e13b05a8fca341da84cb63383e99ce262210efee5a319d4551                           "docker-entrypoint.s…"   postgres       19 seconds ago   Up 17 seconds (healthy)   5432/tcp
+docker-delivery-proxy-1          nginxinc/nginx-unprivileged:1.29-alpine@sha256:8059701048a6cc7d64e8ab2812a44be70161bfa9ecfc01d69e95b8ff2a648705      "/docker-entrypoint.…"   proxy          18 seconds ago   Up 6 seconds (healthy)    127.0.0.1:8080->8080/tcp
+Replay finished: the hardened definition is active again.

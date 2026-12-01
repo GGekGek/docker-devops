@@ -1,0 +1,9 @@
+== DNS et port PostgreSQL depuis un pair ==
+postgres:5432 - accepting connections
+== Requetes HTTP vers delivery-api:8000 ==
+GET /healthz -> HTTP 200 {"application":"delivery-api","status":"ok"}
+
+GET /version -> HTTP 200 {"application":"delivery-api","environment":"course-lab","git_sha":"unknown","version":"0.0.0-dev"}
+
+GET /readyz -> HTTP 200 {"dependency":"postgres","status":"ready"}
+

@@ -1,0 +1,8 @@
+HTTP/1.1 200 OK
+Server: nginx
+Date: Mon, 30 Nov 2026 13:27:40 GMT
+Content-Type: application/json
+Content-Length: 45
+Connection: keep-alive
+X-Request-ID: bedfb6fc-f2d4-43d4-bd1e-eda0c6e6049a
+

@@ -1,0 +1,12 @@
+build, publish and document one candidate	UNKNOWN STEP	2026-11-30T17:11:31.1391502Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/docker-devops/docker-devops
+build, publish and document one candidate	UNKNOWN STEP	2026-11-30T17:11:31.1412920Z Removing SSH command configuration
+build, publish and document one candidate	UNKNOWN STEP	2026-11-30T17:11:31.1417748Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+build, publish and document one candidate	UNKNOWN STEP	2026-11-30T17:11:31.1440461Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+build, publish and document one candidate	UNKNOWN STEP	2026-11-30T17:11:31.1612031Z Removing HTTP extra header
+build, publish and document one candidate	UNKNOWN STEP	2026-11-30T17:11:31.1615304Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+build, publish and document one candidate	UNKNOWN STEP	2026-11-30T17:11:31.1636273Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+build, publish and document one candidate	UNKNOWN STEP	2026-11-30T17:11:31.1797221Z Removing includeIf entries pointing to credentials config files
+build, publish and document one candidate	UNKNOWN STEP	2026-11-30T17:11:31.1802554Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+build, publish and document one candidate	UNKNOWN STEP	2026-11-30T17:11:31.1826428Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+build, publish and document one candidate	UNKNOWN STEP	2026-11-30T17:11:31.2127565Z Cleaning up orphan processes
+build, publish and document one candidate	UNKNOWN STEP	2026-11-30T17:11:31.2399821Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

@@ -1,0 +1,146 @@
+name: docker-delivery
+services:
+  delivery-api:
+    cap_drop:
+      - ALL
+    cpus: 0.5
+    depends_on:
+      postgres:
+        condition: service_healthy
+        required: true
+    environment:
+      POSTGRES_DB: delivery
+      POSTGRES_HOST: postgres
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+      POSTGRES_PORT: "5432"
+      POSTGRES_USER: delivery
+    image: ghcr.io/ggekgek/docker-devops/delivery-api@sha256:b727f306e4fa2f78fa4470d915c81a52667878985d95278566134523b4d1509e
+    labels:
+      course.environment: course-lab
+      course.lab: TD04
+    mem_limit: "268435456"
+    memswap_limit: "268435456"
+    networks:
+      backend: null
+      frontend: null
+    pids_limit: 100
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=16m
+    user: 10001:10001
+    volumes:
+      - type: volume
+        source: postgres-secret
+        target: /run/secrets
+        read_only: true
+        volume: {}
+  postgres:
+    cap_drop:
+      - ALL
+    cpus: 1
+    environment:
+      POSTGRES_DB: delivery
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+      POSTGRES_USER: delivery
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -h 127.0.0.1 -p 5432 -U delivery -d delivery
+      timeout: 3s
+      interval: 5s
+      retries: 12
+      start_period: 10s
+    image: postgres:16-alpine@sha256:1a66d744c1b459e13b05a8fca341da84cb63383e99ce262210efee5a319d4551
+    labels:
+      course.environment: course-lab
+      course.lab: TD04
+    mem_limit: "536870912"
+    memswap_limit: "536870912"
+    networks:
+      backend: null
+    pids_limit: 200
+    security_opt:
+      - no-new-privileges:true
+    user: 70:70
+    volumes:
+      - type: volume
+        source: postgres-data
+        target: /var/lib/postgresql/data
+        volume: {}
+      - type: volume
+        source: postgres-secret
+        target: /run/secrets
+        read_only: true
+        volume: {}
+      - type: bind
+        source: /home/ewen/Docker_DevOps_Foundations_ESILV_2026-2027_DVL_final/project_starter/db/init/001-schema.sql
+        target: /docker-entrypoint-initdb.d/01-init.sql
+        read_only: true
+        bind: {}
+  proxy:
+    cap_drop:
+      - ALL
+    cpus: 0.5
+    depends_on:
+      delivery-api:
+        condition: service_healthy
+        required: true
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - wget -q -O /dev/null http://127.0.0.1:8080/healthz || exit 1
+      timeout: 3s
+      interval: 10s
+      retries: 3
+      start_period: 5s
+    image: nginxinc/nginx-unprivileged:1.29-alpine@sha256:8059701048a6cc7d64e8ab2812a44be70161bfa9ecfc01d69e95b8ff2a648705
+    labels:
+      course.environment: course-lab
+      course.lab: TD04
+    mem_limit: "134217728"
+    memswap_limit: "134217728"
+    networks:
+      frontend: null
+    pids_limit: 64
+    ports:
+      - mode: ingress
+        host_ip: 127.0.0.1
+        target: 8080
+        published: "8080"
+        protocol: tcp
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=16m
+    user: 101:101
+    volumes:
+      - type: bind
+        source: /home/ewen/Docker_DevOps_Foundations_ESILV_2026-2027_DVL_final/project_starter/nginx/nginx.conf
+        target: /etc/nginx/nginx.conf
+        read_only: true
+        bind: {}
+networks:
+  backend:
+    name: docker-delivery_backend
+    internal: true
+    labels:
+      course.environment: course-lab
+      course.lab: TD04
+  frontend:
+    name: docker-delivery_frontend
+    labels:
+      course.environment: course-lab
+      course.lab: TD04
+volumes:
+  postgres-data:
+    name: td03-postgres-data
+    external: true
+  postgres-secret:
+    name: td03-postgres-secret
+    external: true
+x-course-labels:
+  course.environment: course-lab
+  course.lab: TD04

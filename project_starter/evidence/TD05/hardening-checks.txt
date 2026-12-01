@@ -1,0 +1,61 @@
+-- proxy
+PASS: proxy configured user is 101:101
+PASS: proxy process uid is 101
+PASS: proxy drops all capabilities
+PASS: proxy adds no capability
+   PID 1 status: CapEff: 0000000000000000 NoNewPrivs: 1 
+PASS: proxy PID 1 has no effective capability
+PASS: proxy PID 1 has NoNewPrivs=1
+PASS: proxy root filesystem is mounted read-only
+PASS: proxy cannot write to / even as root
+PASS: proxy can write to its tmpfs /tmp
+PASS: proxy Memory limit is 134217728
+PASS: proxy NanoCpus limit is 500000000
+PASS: proxy PidsLimit limit is 64
+-- delivery-api
+PASS: delivery-api configured user is 10001:10001
+PASS: delivery-api process uid is 10001
+PASS: delivery-api drops all capabilities
+PASS: delivery-api adds no capability
+   PID 1 status: CapEff: 0000000000000000 NoNewPrivs: 1 
+PASS: delivery-api PID 1 has no effective capability
+PASS: delivery-api PID 1 has NoNewPrivs=1
+PASS: delivery-api root filesystem is mounted read-only
+PASS: delivery-api cannot write to / even as root
+PASS: delivery-api can write to its tmpfs /tmp
+PASS: delivery-api Memory limit is 268435456
+PASS: delivery-api NanoCpus limit is 500000000
+PASS: delivery-api PidsLimit limit is 100
+-- postgres
+PASS: postgres configured user is 70:70
+PASS: postgres process uid is 70
+PASS: postgres drops all capabilities
+PASS: postgres adds no capability
+   PID 1 status: CapEff: 0000000000000000 NoNewPrivs: 1 
+PASS: postgres PID 1 has no effective capability
+PASS: postgres PID 1 has NoNewPrivs=1
+OBS : postgres root filesystem is writable by design (documented runtime exception)
+PASS: postgres Memory limit is 536870912
+PASS: postgres NanoCpus limit is 1000000000
+PASS: postgres PidsLimit limit is 200
+== Publication ==
+PASS: proxy published on 127.0.0.1:8080 only
+PASS: delivery-api publishes no host port
+PASS: postgres publishes no host port
+== Secret mounts ==
+PASS: delivery-api mounts the secret read-only
+PASS: postgres mounts the secret read-only
+PASS: proxy does not mount the secret
+== Requests through the proxy ==
+GET /healthz -> {"application":"delivery-api","status":"ok"}
+ [HTTP 200]
+GET /readyz -> {"dependency":"postgres","status":"ready"}
+ [HTTP 200]
+GET /version -> {"application":"delivery-api","environment":"course-lab","git_sha":"unknown","version":"0.0.0-dev"}
+ [HTTP 200]
+== Resource use against limits ==
+NAME                             MEM USAGE / LIMIT   CPU %     PIDS
+docker-delivery-proxy-1          8.016MiB / 128MiB   0.00%     13
+docker-delivery-delivery-api-1   71.58MiB / 256MiB   0.01%     3
+docker-delivery-postgres-1       21.17MiB / 512MiB   0.03%     6
+== Summary: 0 failed check(s) ==

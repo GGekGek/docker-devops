@@ -1,0 +1,80 @@
+== 1. keep the files of the rejected run ==
+kept ci-run.json
+kept ci-watch.txt
+kept audit-run.txt
+kept gate-summary.txt
+wrote evidence/TD06/first-candidate/RESULT.md
+== 2. approval state ==
+wrote evidence/TD06/APPROVAL.md (BLOCKED)
+== 3. reachability facts from the running container ==
+### apt
+Package: apt
+Version: 3.0.3
+files owned by the package: 36
+mapped or executed by a running process:
+  none
+### libapt-pkg7.0
+Package: libapt-pkg7.0
+Version: 3.0.3
+files owned by the package: 2
+mapped or executed by a running process:
+  none
+### libpcre2-8-0
+Package: libpcre2-8-0
+Version: 10.46-1~deb13u2
+files owned by the package: 2
+mapped or executed by a running process:
+/usr/lib/x86_64-linux-gnu/libpcre2-8.so.0.14.0
+### libssl3t64
+Package: libssl3t64
+Version: 3.5.7-1~deb13u2
+files owned by the package: 6
+mapped or executed by a running process:
+/usr/lib/x86_64-linux-gnu/libcrypto.so.3
+/usr/lib/x86_64-linux-gnu/libssl.so.3
+### libzstd1
+Package: libzstd1
+Version: 1.5.7+dfsg-1
+files owned by the package: 2
+mapped or executed by a running process:
+/usr/lib/x86_64-linux-gnu/libzstd.so.1.5.7
+### openssl
+Package: openssl
+Version: 3.5.7-1~deb13u2
+files owned by the package: 7
+mapped or executed by a running process:
+  none
+### openssl-provider-legacy
+Package: openssl-provider-legacy
+Version: 3.5.7-1~deb13u2
+files owned by the package: 2
+mapped or executed by a running process:
+  none
+### zlib1g
+Package: zlib1g
+Version: 1:1.3.dfsg+really1.3.1-1+b1
+files owned by the package: 2
+mapped or executed by a running process:
+/usr/lib/x86_64-linux-gnu/libz.so.1.3.1
+== 4. triage file ==
+placeholders left in TRIAGE.md: 49
+== 5. which evidence exists ==
+present  previous-release.txt
+present  before-smoke.txt
+present  before-regression.txt
+present  mutable-rejected.txt
+present  ref-validation.txt
+present  policy-negative.txt
+present  release-source.txt
+present  identity-state-of-P.txt
+present  first-candidate/RESULT.md
+present  reachability.txt
+present  TRIAGE.md
+present  APPROVAL.md
+-- identity of P:
+P label revision : [37da16ceb76e77b1553e1c711f134bd94b5a0fe4]
+P /version sha   : [37da16ceb76e77b1553e1c711f134bd94b5a0fe4]
+IDENTITY: OK (the image exposes its revision)
+== 6. the password value must not be in the evidence ==
+evidence clean
+== next: fill the <<...>> fields of evidence/TD06/TRIAGE.md, then commit ==

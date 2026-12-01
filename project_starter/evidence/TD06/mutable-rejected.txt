@@ -1,0 +1,2 @@
+REJECTED: "delivery-api:mutable-tag" is not an immutable lowercase GHCR digest (ghcr.io/<owner>/<repo>@sha256:<64 hex>)
+exit_code=2

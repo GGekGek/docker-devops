@@ -1,0 +1,21 @@
+== the unmodified definitions must be accepted ==
+OK: the workflow definition satisfies the checked requirements
+OK: the compose definition satisfies the checked requirements
+OK: the dockerfile definition satisfies the checked requirements
+== each deliberately violated requirement must be rejected ==
+PASS: rejected [workflow-unpinned-action.yml] -> VIOLATION: line 58: action not pinned to a full commit SHA: actions/checkout@v4
+PASS: rejected [workflow-pull-request-target.yml] -> VIOLATION: the pull_request_target trigger is forbidden
+PASS: rejected [workflow-workflow-packages-write.yml] -> VIOLATION: workflow-level permission packages: write is too broad
+PASS: rejected [workflow-validate-job-publishes.yml] -> VIOLATION: job validate grants packages: write; only the publish job may write packages
+PASS: rejected [workflow-deployment-secret.yml] -> VIOLATION: line 53: secret VPS_DEPLOY_KEY is referenced; only GITHUB_TOKEN is allowed in CI
+PASS: rejected [workflow-checkout-keeps-token.yml] -> VIOLATION: line 58: checkout keeps credentials (set persist-credentials: false)
+PASS: rejected [workflow-publish-on-pull-request.yml] -> VIOLATION: the publish job is not restricted to push events (pull requests must not publish)
+PASS: rejected [compose-api-publishes-port.json] -> VIOLATION: host publication must be exactly the proxy on 127.0.0.1, found [('delivery-api', {'mode': 'ingress', 'target': 8000, 'published': '8000', 'protocol': 'tcp'}), ('proxy', {'mode': 'ingress', 'host_ip': '127.0.0.1', 'target': 8080, 'published': '8080', 'protocol': 'tcp'})]
+PASS: rejected [compose-proxy-not-loopback.json] -> VIOLATION: host publication must be exactly the proxy on 127.0.0.1, found [('proxy', {'mode': 'ingress', 'host_ip': '0.0.0.0', 'target': 8080, 'published': '8080', 'protocol': 'tcp'})]
+PASS: rejected [compose-password-in-environment.json] -> VIOLATION: service postgres passes POSTGRES_PASSWORD in the environment
+PASS: rejected [compose-no-cap-drop.json] -> VIOLATION: service proxy must drop ALL capabilities and add none
+PASS: rejected [compose-writable-api-root.json] -> VIOLATION: service delivery-api must have a read-only root filesystem
+PASS: rejected [compose-no-memory-limit.json] -> VIOLATION: service postgres has no mem_limit
+PASS: rejected [dockerfile-no-env-revision.txt] -> VIOLATION: GIT_SHA is not exposed in the image environment, so /version cannot report the revision
+PASS: rejected [dockerfile-root-user.txt] -> VIOLATION: the final USER is missing or root
+== Summary: 0 failed check(s) ==

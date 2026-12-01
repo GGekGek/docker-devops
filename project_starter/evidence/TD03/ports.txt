@@ -1,0 +1,2 @@
+/td03-postgres NetworkSettings.Ports={"5432/tcp":null} HostConfig.PortBindings={}
+/td03-delivery-api NetworkSettings.Ports={"8000/tcp":null} HostConfig.PortBindings={}

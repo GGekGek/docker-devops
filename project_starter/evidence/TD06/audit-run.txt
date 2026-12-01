@@ -1,0 +1,9 @@
+run id: 46470231026
+gh run watch exit code: 1
+run url   : https://github.com/GGekGek/docker-devops/actions/runs/46470231026
+head sha  : 0605044588b9e40f8e2baeaecf48b988cf106039
+event     : push | status: completed | conclusion: failure
+job       : validate source and delivery definitions -> success
+job       : build, publish and document one candidate -> failure
+   step   : Enforce the release gate -> failure
+BLOCKED: wrong or unsuccessful CI run

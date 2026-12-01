@@ -1,0 +1,2 @@
+PostgreSQL Database directory appears to contain a database; Skipping initialization
+2026-11-30 09:43:54.911 UTC [1] LOG:  database system is ready to accept connections
