@@ -80,3 +80,4 @@ HEALTHCHECK --interval=30s --timeout=3s --start-period=10s --retries=3 \
 
 # Exec form : Gunicorn est le PID 1 et reçoit directement les signaux
 CMD ["gunicorn", "--bind", "0.0.0.0:8000", "--workers", "2", "--graceful-timeout", "20", "--timeout", "30", "wsgi:application"]
+# CI trigger: verify pinned apt upgrades against the gate
