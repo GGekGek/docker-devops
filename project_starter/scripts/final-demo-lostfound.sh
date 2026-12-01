@@ -40,6 +40,12 @@ P="$(running_image)" || die "the stack is not running"
 is_immutable_ref "$P" || die "the running image is not an immutable digest: $P"
 [ "${G%@*}" = "${P%@*}" ] || die "G is not from the same repository as the running image"
 [ "$G" != "$P" ] || die "G equals the running image; give the new CI digest"
+# Fail early and loudly if G cannot be pulled (wrong digest, no login): no demo step may pass for the wrong reason.
+docker pull --platform "${COURSE_IMAGE_PLATFORM:-linux/amd64}" "$G" >/dev/null \
+  || die "cannot pull G. Use the REAL digest of the green CI image and log in to GHCR first (scripts/with-ghcr-login.sh)"
+G_REV="$(image_revision "$G")"
+is_full_sha "$G_REV" || die "G has no full 40-hex OCI revision label: [$G_REV]"
+echo "G OCI revision = $G_REV"
 P_SHA="$(version_json | sha_of)"
 echo "P (running)  = $P"
 echo "G (candidate)= $G"
@@ -72,8 +78,14 @@ VERIFY_CMD="$FAIL_CHECK" expect_exit 1 bash scripts/deploy.sh "$G"
 echo "running now: $(running_image)"
 [ "$(running_image)" = "$P" ] || die "the API is not back on P"
 [ "$(version_json | sha_of)" = "$P_SHA" ] || die "/version does not report P's revision"
-cp deploy-state/last-failure.env "$OUT/tuesday-a-last-failure.env" 2>/dev/null || true
-cat "$OUT/tuesday-a-last-failure.env" 2>/dev/null || true
+cp deploy-state/last-failure.env "$OUT/tuesday-a-last-failure.env"
+cat "$OUT/tuesday-a-last-failure.env"
+# exit 1 alone also means "pull failed": require the REAL cause and a recovery.
+grep -q '^reason=verification failed$' "$OUT/tuesday-a-last-failure.env" \
+  && grep -q '^recovered=yes$' "$OUT/tuesday-a-last-failure.env" \
+  && grep -q "^candidate=$G\$" "$OUT/tuesday-a-last-failure.env" \
+  || die "the failure was not a failed verification followed by a recovery; this step is NOT proven"
+echo "PROVEN: G failed verification and deploy.sh recovered to P"
 compare_record tuesday-a
 
 step "3. TUESDAY b: deploy G for real (the check passes)"
