@@ -73,9 +73,10 @@ result is in `threat-tests.txt`. Failed or unmeasured items are labelled as such
   configuration must fail, and the API user is not root.
 - Observed: `3/3 PASS`. Root filesystem read-only: `10001`. Can the
   API user write to `/app`: `not-writable`.
-- Gap, if the observations show it: `<<for example, application files are
-  writable by the API user and the root filesystem is not read-only; I did not
-  add `read_only` or `cap_drop` in this lab>>`.
+- Gap observed at baseline: the root filesystem was not read-only and capabilities
+  were not dropped; the API user could not write to `/app` (`not-writable`). I added
+  `read_only`, `cap_drop: ALL` and `no-new-privileges` later in this lab
+  (`hardening-checks.txt`).
 
 ## 5. Image identity
 
@@ -87,9 +88,8 @@ result is in `threat-tests.txt`. Failed or unmeasured items are labelled as such
 - Test that could disprove it: compare the running container, local image and
   `release.env`; check `docker compose config --images` for `@sha256:` on every
   line.
-- Observed: `3 PASS 1 FAIL (OCI revision label differs from the recorded build SHA)`. `/version` reported
-  `sha256:b727f306e4fa2f78fa4470d915c81a52667878985d95278566134523b4d1509e`; `<<state that identity rests on the digest and label if
-  /version says unknown>>`.
+- Observed: `3 PASS 1 FAIL (OCI revision label differs from the recorded build SHA)`. `/version` reported `git_sha: "unknown"`, so the build revision is not exposed by the API
+  and image identity rests on the digest and the OCI label, not on `/version`.
 
 ## 6. Runtime dependency: gunicorn
 
