@@ -13,11 +13,11 @@ result is in `threat-tests.txt`. Failed or unmeasured items are labelled as such
 
 ## Host observations
 
-- User and groups: `1000`; Docker socket: `<<ls -l /var/run/docker.sock>>`
+- User and groups: `1000`; Docker socket: `srw-rw---- 1 root docker 0 Nov 29 17:09 /var/run/docker.sock` (`threat-tests.txt`)
 - Engine: `29.8.1 os=Docker Desktop security=["name=seccomp,profile=builtin"]`; WSL: `yes`
 - Published ports: `docker compose port proxy 8080 output`; nothing else published.
-- What this means: `<<for example, anyone who can use the Docker engine on this
-  machine controls every container and volume, whatever the container hardening is>>`
+- What this means: anyone who can use the Docker engine on this machine controls every container and volume,
+  whatever the container hardening is
 
 ## 1. Docker daemon
 
@@ -111,15 +111,15 @@ result is in `threat-tests.txt`. Failed or unmeasured items are labelled as such
 
 ## Tradeoffs I made
 
-1. `<<Secret in a group-readable volume instead of an environment variable>>`:
+1. Secret in a group-readable volume instead of an environment variable:
    an environment variable would show in `docker inspect`; the file avoids that
    (test in section 3) but the API's group can read it. I accept this because
    the API needs the password anyway.
-2. `<<Local socket access inside the postgres container without a password>>`:
+2. Local socket access inside the postgres container without a password:
    it keeps `docker exec psql` usable for backups and checks. I accept it
    because anyone who can run `docker exec` already controls the daemon
    (section 1), so a password there would not add real protection.
-3. `<<Internal backend network>>`: PostgreSQL cannot reach the internet or
+3. Internal backend network: PostgreSQL cannot reach the internet or
    fetch updates; updates happen by replacing the pinned image. I accept that
    for the isolation.
 
@@ -127,5 +127,7 @@ result is in `threat-tests.txt`. Failed or unmeasured items are labelled as such
 
 - Vulnerabilities in the image contents: that needs the scanner, and a count
   alone is not a decision.
-- Authentication and authorisation of the API itself: `<<state what you found>>`.
+- Authentication and authorisation of the API itself: the API has no authentication or authorisation of its own (no check in the routes
+  `POST /api/items`, `GET /api/items/<id>`); access control rests on the proxy being reachable only on
+  127.0.0.1:8080. This is a limit of the course application, not tested further here.
 - Denial of service, TLS, and loss of the Docker host.

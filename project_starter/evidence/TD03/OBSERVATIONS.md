@@ -5,8 +5,8 @@ come from the runs described here, not from memory.
 
 ## Environment
 
-- API image (registry digest, from `release.env`): `<<ghcr.io/...@sha256:...>>`
-- Source commit of that image: `<<full Git SHA, evidence/TD02/release-sha.txt>>`
+- API image (registry digest, from `release.env`): `ghcr.io/ggekgek/docker-devops/delivery-api@sha256:b727f306e4fa2f78fa4470d915c81a52667878985d95278566134523b4d1509e` (the TD02 push, `evidence/TD02/pull-digest.txt`; the TD03 files do not repeat the coordinate)
+- Source commit of that image: `a197aee7b4dbc0f1a06514d638f91f15117ab881`
 - Services: `postgres` (container `td03-postgres`) and `delivery-api`
   (container `td03-delivery-api`), on the private bridge `td03-private`.
 - Every object I created carries `course.lab=TD03` and
@@ -34,9 +34,9 @@ come from the runs described here, not from memory.
 ## 2. Persistence
 
 - I inserted a row with SQL and created an item with `POST /api/items`, both
-  carrying the synthetic marker `<<td03-persist-... from persist/marker.txt>>`:
-  - SQL row: id `<<2>>`, created_at `<<...>>`
-  - API item: id `<<3>>`, created_at `<<...>>` (`persist/before-row.txt`,
+  carrying the synthetic marker `td03-persist-20261130110528`:
+  - SQL row: id `2`, created_at `2026-11-30 10:05:29.281169+00`
+  - API item: id `3`, created_at `2026-11-30 10:05:30.135566+00` (`persist/before-row.txt`,
     `persist/before-item.txt`)
 - I stopped and removed only the two labelled service containers. The volumes
   `td03-postgres-data` and `td03-postgres-secret` stayed in place
@@ -44,8 +44,8 @@ come from the runs described here, not from memory.
 - I re-ran `scripts/td03-run.sh`, waited for readiness, and read both records
   back. They were identical to the first read, timestamps included
   (`persist/compare.txt`).
-- Container IDs changed: `td03-postgres` `<<old 12 chars>>` -> `<<new 12 chars>>`,
-  `td03-delivery-api` `<<old>>` -> `<<new>>`
+- Container IDs changed: `td03-postgres` `227cbc7068ea` -> `1c331a5aa4cb`,
+  `td03-delivery-api` `a50b28a86ec1` -> `12e743ea2d5c`
   (`persist/before-container-ids.txt`, `persist/after-container-ids.txt`).
 - The second start logged `Skipping initialization`, so the init SQL did not
   run again (`persist/second-start-init.txt`).
@@ -64,25 +64,25 @@ come from the runs described here, not from memory.
 ## 3. Recovery
 
 - **Backup**: `pg_dump -Fc` of the working database into `backups/td03.dump`
-  (`<<size>>` bytes, `backup/dump-size.txt`). `pg_restore --list` shows the
+  (2757 bytes, `backup/dump-size.txt`). `pg_restore --list` shows the
   `items` table definition and data (`backup/restore-list.txt`).
-- **Checksum**: SHA-256 `<<hash>>` (`backup/td03.dump.sha256`), recorded right
+- **Checksum**: SHA-256 `f75f54465d0255d7f265da5a7c955326d94f4f2f56ce077e33cf9d259facd859` (`backup/td03.dump.sha256`), recorded right
   after the dump and checked with `sha256sum -c` before restoring.
 - **Restore target**: a separate container `td03-restore` with a new
   disposable volume `td03-restore-data`, `--network none` and no published
   port (`backup/restore-isolation.txt`: `network=none ports={}`). It used
   `POSTGRES_HOST_AUTH_METHOD=trust` because it is unreachable from anything
   else and holds only synthetic data, so my real password was never used there.
-- **Elapsed restore time**: `pg_restore` took `<<N>>` ms
+- **Elapsed restore time**: `pg_restore` took 219 ms
   (`backup/restore-timing.txt`), measured around the `docker exec` call on an
   already started, empty target. The dataset is a few rows, so this figure is
   a lower bound, not a forecast.
 - **Matching records**: the `items` table in the restored database is
   identical to the working one (`backup/original-items.txt` vs
   `backup/restored-items.txt`, values and timestamps), the row-count and md5
-  fingerprints match, and the item created through the API (id `<<3>>`) has the
+  fingerprints match, and the item created through the API (id `3`) has the
   same id and name as the restored row (`backup/api-item-compare.txt`). The
-  marker `<<marker>>` is present in the restored database.
+  marker `td03-persist-20261130110528` is present in the restored database.
 - **Working database unaffected**: same container ID, start time and restart
   count before and after, same fingerprint, `pg_isready` and `/readyz` still OK
   (`backup/working-before.txt`, `backup/working-after.txt`,
@@ -138,5 +138,6 @@ come from the runs described here, not from memory.
 
 - `GET /version` reported `git_sha: "unknown"` and `version: "0.0.0-dev"` in
   `peer-checks.txt`. The image label `org.opencontainers.image.revision` holds
-  the real commit, but the API does not expose it yet. <<Delete this section if
-  you fixed it.>>
+  the real commit, but the API did not expose it at TD03 time. This was fixed
+  later, in TD06 (the Dockerfile now sets `APP_VERSION` and `GIT_SHA`, image p2);
+  the TD03 evidence above is left as observed.
