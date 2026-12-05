@@ -4,68 +4,57 @@ All values come from files under `evidence/TD05/` (mainly `observation-facts.txt
 A step that was not run is marked BLOCKED with the reason.
 
 ## Environment
-- UTC time of this write-up: 2026-11-30T15:44:16Z (`observation-facts.txt`)
-- Docker client/server: 29.8.1 / 29.8.1; Compose: 5.5.1; rootless engine: no
+- UTC time of this write-up: <<utc_now>>
+- Docker client/server: <<versions>>; Compose: <<version>>; rootless engine: <<yes/no>>
 
 ## Image identity
-- Digest under review (`image-under-review.txt`): `ghcr.io/ggekgek/docker-devops/delivery-api@sha256:b727f306e4fa2f78fa4470d915c81a52667878985d95278566134523b4d1509e`
-- Digest in `release.env` and in the running API container: equal (`image-match.txt`: MATCH, image id `sha256:e9af0196f32c...`)
-- OCI revision label vs recorded build SHA: the label is `213a2ea12d8c...`, the recorded SHA is `a197aee7b4db...`. The recorded SHA is an
-  ancestor of the label, so the image was built later than the record. The original check (label equals
-  recorded SHA) keeps failing and is kept as evidence; the TD02 record was not edited
+- Digest under review (`image-under-review.txt`): <<digest>>
+- Digest in `release.env` and in the running API container: <<equal / differs>>
+- OCI revision label vs recorded build SHA: <<what `revision-investigation.txt` and
+  `revision-note.md` show; state that the original check kept failing if it did>>
 
 ## Scan
 - Scanner image and database status (`scan-run.txt`, `trivy-version.txt`,
-  stderr files): Trivy 0.73.0 pinned by digest; the vulnerability database was downloaded during this run
-  (`[vulndb] Need to update DB`, successful download at 2026-11-30T14:51:20Z), so it was current at scan time
+  stderr files): <<what the lines show; if freshness is not shown, say so>>
 - SBOM and scan hashes: `scanner-artifacts.sha256`; `sha256sum -c` result:
-  OK for both files
-- Findings by severity (unfiltered, `scan-summary.txt`): 318 findings: HIGH 61, MEDIUM 147, LOW 92, UNKNOWN 18, no CRITICAL; 92 have a fix available
-  (Debian 13.7 packages and one Python target). The count alone is not a decision
+  <<OK / failed>>
+- Findings by severity (unfiltered, `scan-summary.txt`): <<counts as observed>>
 
 ## Triage (`TRIAGE.md`)
-- Decision: PENDING. The judgement fields of `TRIAGE.md` (reached, attacker path, disposition, owner,
-  review date) are not completed yet; `triage-candidates.txt` lists the groups to triage. I make no claim
-  about any disposition until they are filled
-- Reachability evidence: `triage-candidates.txt` and the reach-check outputs, once the triage is done
+- Decision: <<component, disposition, owner>>; expiry or review date: <<YYYY-MM-DD>>
+- Reachability evidence: <<files>>
 - Limit: only the API image was scanned; proxy and PostgreSQL images: BLOCKED,
   not part of this step.
 
 ## Controls
 - API and proxy: non-root, read-only root, `ALL` capabilities dropped, no new
   privileges (`runtime-controls.txt`, `api-identity.txt`, `proxy-identity.txt`,
-  `hardening-checks.txt`): all checks PASS (`hardening-checks.txt`, 0 failed): proxy 101:101 and API 10001:10001,
-  `CapEff` 0, `NoNewPrivs` 1, read-only root, tmpfs `/tmp`, limits 128 MiB/256 MiB RAM, 0.5 CPU, 64/100 PIDs
+  `hardening-checks.txt`): <<observed values>>
 - PostgreSQL runs as the postgres uid with a writable data volume and a writable
   root (documented exception): `postgres-identity.txt`.
 - Only the proxy is published, on loopback (`hardened-ps.txt`, `ports.txt`).
 
 ## Allowed and denied
-- Allowed: `allowed-after-denial.txt` (smoke): PASS
-- Denied: root write to `/app` refused with `touch: cannot touch '/app/td05-denied': Read-only file system`, exit code 1
-  (`root-write-denied.txt`); proxy root write to `/etc/nginx`: `Read-only file system`, exit 1
-  (`proxy-root-write-denied.txt`); write to the secret mount: `Permission denied`, exit 1
-  (`secret-mount-write-denied.txt`). `denial-summary.txt` flags that last one as FAIL/inconclusive because
-  the refusal is a permission error, not the read-only error the check expected; I report it as observed
-- Secret value not found in local evidence: `secret-evidence-scan.txt`: PASS, the current password value was not found
+- Allowed: `allowed-after-denial.txt` (smoke): <<result>>
+- Denied: root write to `/app` refused with <<error text>>, exit code <<n>>
+  (`root-write-denied.txt`); proxy and secret-mount writes: <<results>>
+- Secret value not found in local evidence: `secret-evidence-scan.txt`: <<result>>
 
 ## Recovery (definition replay, not an image rollback)
-- Known-good definition: `70941fcfe03f68354fb3af863572618086737ac1` (`replay-run.txt`); hardened definition:
-  `599aaddb5d7af1ceb2c5e4c6b045e0b90d2e8e21` (`hardened-sha.txt`)
-- Differences explained: the diff only adds controls: for proxy and API `user`, `read_only: true`, a `/tmp` tmpfs, `cap_drop: ALL`
-  and `no-new-privileges`; for PostgreSQL `user: 70:70`, `cap_drop: ALL` and `no-new-privileges`, with
-  its writable root and data volume kept as a documented exception
-- Known-good smoke: PASS (`known-good-smoke.txt`); controls absent as
+- Known-good definition: <<known-good-sha.txt>>; hardened definition:
+  <<hardened-sha.txt>>
+- Differences explained: <<each line of `definition-diff.txt` and why>>
+- Known-good smoke: <<result>> (`known-good-smoke.txt`); controls absent as
   expected (`known-good-controls.txt`).
-- Return to hardened: smoke PASS, regression PASS (`ALL REGRESSION CHECKS PASSED`)
+- Return to hardened: smoke <<result>>, regression <<result>>
   (`returned-hardened-smoke.txt`, `returned-hardened-regression.txt`).
 - Named data and secret volumes unchanged (`replay-volumes-*.txt`).
 
 ## Steps not run
-- Cloud host firewall and SSH tunnel check: BLOCKED: this lab ran locally on Docker Desktop with WSL, there was no cloud host
-- Triage judgement fields: not completed (see Triage). Proxy and PostgreSQL images: not scanned
+- Cloud host firewall and SSH tunnel check: <<BLOCKED: this lab ran locally / the result>>
+- <<any other step>>
 
 ## Remaining limitation
 - Daemon-level authority is a residual risk: anyone who can use the Docker
   engine on this machine can bypass every container control and read the
-  volumes. The engine is not rootless (`rootless_engine=no`), so a Docker engine user is effectively root on the host.
+  volumes. <<Add the rootless/rootful observation from `observation-facts.txt`.>>
