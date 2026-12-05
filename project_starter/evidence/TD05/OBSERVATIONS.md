@@ -24,10 +24,11 @@ A step that was not run is marked BLOCKED with the reason.
   (Debian 13.7 packages and one Python target). The count alone is not a decision
 
 ## Triage (`TRIAGE.md`)
-- Decision: PENDING. The judgement fields of `TRIAGE.md` (reached, attacker path, disposition, owner,
-  review date) are not completed yet; `triage-candidates.txt` lists the groups to triage. I make no claim
-  about any disposition until they are filled
-- Reachability evidence: `triage-candidates.txt` and the reach-check outputs, once the triage is done
+- Decision (draft of 2026-12-05, owner Ewen to confirm): 29 groups. The 8 with a fixed version -> rebuild (done
+  in TD06, owner Ewen, review 2026-12-05). The 21 with no fixed version -> time-bounded accept until Debian
+  publishes a fix, review 2026-12-19.
+- Reachability evidence: `../TD06/reachability.txt` covers only the 8 fixed packages (4 loaded by a running
+  process, 4 not). For the 21 unfixed groups reachability is `unknown`: no TD05 file measures it.
 - Limit: only the API image was scanned; proxy and PostgreSQL images: BLOCKED,
   not part of this step.
 
@@ -63,7 +64,7 @@ A step that was not run is marked BLOCKED with the reason.
 
 ## Steps not run
 - Cloud host firewall and SSH tunnel check: BLOCKED: this lab ran locally on Docker Desktop with WSL, there was no cloud host
-- Triage judgement fields: not completed (see Triage). Proxy and PostgreSQL images: not scanned
+- Reachability of the 21 unfixed groups: not measured (see Triage). Proxy and PostgreSQL images: not scanned
 
 ## Remaining limitation
 - Daemon-level authority is a residual risk: anyone who can use the Docker
