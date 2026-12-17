@@ -1,0 +1,4 @@
+
+===== 0. Preflight =====
+Error response from daemon: Get "https://ghcr.io/v2/ggekgek/docker-devops/delivery-api/manifests/sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef": unauthorized
+ERROR: cannot pull G. Use the REAL digest of the green CI image and log in to GHCR first (scripts/with-ghcr-login.sh)

@@ -1,0 +1,1 @@
+STOP: the API root filesystem is not read-only; the hardened compose.yaml is not the one running

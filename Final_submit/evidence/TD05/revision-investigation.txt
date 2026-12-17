@@ -1,0 +1,30 @@
+label    : 213a2ea12d8ce7f5f7a3a591ac698376a3e876f1
+recorded : a197aee7b4dbc0f1a06514d638f91f15117ab881
+== relationship ==
+recorded is an ancestor of label (image built LATER than the record)
+== commits in recorded..label ==
+213a2ea 2026-11-30 01:21:11 +0100 TD02: multi-stage Dockerfile, dockerignore and runtime hardening
+5312021 2026-11-30 00:39:50 +0100 TD02: copy application package into runtime image
+8346e3f 2026-11-30 00:09:17 +0100 Remove Zone.Identifier files
+== commits in label..recorded ==
+== files that go into the image and differ between the two commits ==
+ project_starter/Dockerfile                             |   1 +
+ project_starter/app/__init__.py:Zone.Identifier        | Bin 25 -> 0 bytes
+ project_starter/app/config.py:Zone.Identifier          | Bin 25 -> 0 bytes
+ project_starter/app/database.py:Zone.Identifier        | Bin 25 -> 0 bytes
+ project_starter/app/logging_config.py:Zone.Identifier  | Bin 25 -> 0 bytes
+ project_starter/db/init/001-schema.sql:Zone.Identifier | Bin 25 -> 0 bytes
+ 6 files changed, 1 insertion(+)
+== where each SHA appears in the saved evidence ==
+-- label:
+evidence/TD02/build-first.txt
+evidence/TD02/push.txt
+evidence/TD04/api-image-identity.txt
+evidence/TD04/td03-objects-before.txt
+evidence/TD05/image-revision-label.txt
+evidence/TD05/revision-investigation.txt
+-- recorded:
+evidence/TD02/release-sha.initial.txt
+evidence/TD02/release-sha.txt
+evidence/TD04/api-image-identity.txt
+evidence/TD05/revision-investigation.txt

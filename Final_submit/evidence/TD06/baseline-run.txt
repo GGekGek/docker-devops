@@ -1,0 +1,39 @@
+captured_at_utc=2026-11-30T16:51:55Z
+previous_image=ghcr.io/ggekgek/docker-devops/delivery-api@sha256:ea91b7a0f3dea87fb1a040a650b5c1f0e8fe1d6cead71ce13e19a2e09be2945b
+PASS: liveness, readiness, and release-identity checks succeeded
+API item matches the TD3 observation: id 3 td03-persist-20261130110528
+database rows match the TD3 observation
+API image is ghcr.io/ggekgek/docker-devops/delivery-api@sha256:ea91b7a0f3dea87fb1a040a650b5c1f0e8fe1d6cead71ce13e19a2e09be2945b
+only the proxy is published, on 127.0.0.1:8080
+ALL REGRESSION CHECKS PASSED
+syntax OK: scripts/lib-deploy.sh
+syntax OK: scripts/deploy.sh
+syntax OK: scripts/rollback.sh
+P label revision : [37da16ceb76e77b1553e1c711f134bd94b5a0fe4]
+P /version sha   : [37da16ceb76e77b1553e1c711f134bd94b5a0fe4]
+IDENTITY: OK (the image exposes its revision)
+== must be accepted ==
+accepted: ghcr.io/ggekgek/docker-devops/delivery-api@sha256:ea91b7a0f3dea87fb1a040a650b5c1f0e8fe1d6cead71ce13e19a2e09be2945b
+accepted: ghcr.io/ggekgek/docker-devops/delivery-api@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+== must be rejected ==
+rejected: [delivery-api:mutable-tag]
+rejected: [ghcr.io/ggekgek/docker-devops/delivery-api:latest]
+rejected: [ghcr.io/ggekgek/docker-devops/delivery-api]
+rejected: [ghcr.io/ggekgek/docker-devops/delivery-api:v1@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]
+rejected: [ghcr.io/GGekGek/docker-devops/delivery-api@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]
+rejected: [docker.io/library/nginx@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]
+rejected: [ghcr.io/ggekgek/docker-devops/delivery-api@sha256:abc123]
+rejected: [ghcr.io/ggekgek/docker-devops/delivery-api@sha256:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA]
+rejected: [ghcr.io/ggekgek/docker-devops/delivery-api@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa ]
+rejected: []
+REJECTED: "delivery-api:mutable-tag" is not an immutable lowercase GHCR digest (ghcr.io/<owner>/<repo>@sha256:<64 hex>)
+exit_code=2
+REJECTED: exactly one image coordinate is required (ghcr.io/<owner>/<repo>@sha256:<64 hex>)
+exit_code=2
+REJECTED: exactly one image coordinate is required (ghcr.io/<owner>/<repo>@sha256:<64 hex>)
+exit_code=2
+BLOCKED: no recorded release state; a rollback needs a current and a previous release
+exit_code=2
+before=ghcr.io/ggekgek/docker-devops/delivery-api@sha256:ea91b7a0f3dea87fb1a040a650b5c1f0e8fe1d6cead71ce13e19a2e09be2945b
+after =ghcr.io/ggekgek/docker-devops/delivery-api@sha256:ea91b7a0f3dea87fb1a040a650b5c1f0e8fe1d6cead71ce13e19a2e09be2945b
+BASELINE OK: P recorded, baseline passes, invalid inputs rejected, running image unchanged

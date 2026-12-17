@@ -1,0 +1,7 @@
+USER                PID                 PPID                COMMAND
+70                  77442               77418               postgres
+70                  77472               77442               postgres: checkpointer
+70                  77473               77442               postgres: background writer
+70                  77475               77442               postgres: walwriter
+70                  77476               77442               postgres: autovacuum launcher
+70                  77477               77442               postgres: logical replication launcher

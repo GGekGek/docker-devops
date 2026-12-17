@@ -1,0 +1,183 @@
+# Generated from ci/container-delivery.workflow.tmpl by scripts/render_workflow.py: edit the template, not this file.
+# Pull requests validate only. The publish job runs on pushes to the release branch, is the only
+# job allowed to write packages, and no deployment credentials exist in this workflow.
+name: container-delivery
+
+on:
+  pull_request:
+    branches: ['{{branch}}']
+    paths:
+      - '{{prefix}}Dockerfile'
+      - '{{prefix}}.dockerignore'
+      - '{{prefix}}app/**'
+      - '{{prefix}}tests/**'
+      - '{{prefix}}scripts/**'
+      - '{{prefix}}ci/**'
+      - '{{prefix}}db/**'
+      - '{{prefix}}nginx/**'
+      - '{{prefix}}compose.yaml'
+      - '{{prefix}}requirements*.txt'
+      - '{{prefix}}wsgi.py'
+      - '{{prefix}}versions.env'
+      - '.github/workflows/container-delivery.yml'
+  push:
+    branches: ['{{branch}}']
+    paths:
+      - '{{prefix}}Dockerfile'
+      - '{{prefix}}.dockerignore'
+      - '{{prefix}}app/**'
+      - '{{prefix}}tests/**'
+      - '{{prefix}}scripts/**'
+      - '{{prefix}}ci/**'
+      - '{{prefix}}db/**'
+      - '{{prefix}}nginx/**'
+      - '{{prefix}}compose.yaml'
+      - '{{prefix}}requirements*.txt'
+      - '{{prefix}}wsgi.py'
+      - '{{prefix}}versions.env'
+      - '.github/workflows/container-delivery.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: container-delivery-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  validate:
+    name: validate source and delivery definitions
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+        working-directory: '{{workdir}}'
+    steps:
+      - name: Check out the revision under test
+        uses: {{uses:actions/checkout}}
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: {{uses:actions/setup-python}}
+        with:
+          python-version: '3.12'
+
+      - name: Install hash-locked development dependencies
+        run: |
+          python -m venv .venv
+          .venv/bin/python -m pip install --require-hashes --requirement requirements-dev.txt
+
+      - name: Syntax, compile and test checks
+        run: |
+          for f in scripts/*.sh; do bash -n "$f"; done
+          .venv/bin/python -m compileall -q app tests
+          .venv/bin/python -m pytest -q
+
+      - name: Validate Dockerfile lint and delivery definitions against the safety requirements
+        run: |
+          set -euo pipefail
+          set -a; . scripts/course-env.sh; set +a
+          export DELIVERY_API_IMAGE="ghcr.io/example/example/delivery-api@sha256:$(printf '0%.0s' $(seq 1 64))"
+          docker run --rm -i "$HADOLINT_IMAGE" < Dockerfile
+          docker compose -p docker-delivery config --quiet
+          docker compose -p docker-delivery config --format json > "$RUNNER_TEMP/compose.json"
+          python3 scripts/validate_delivery_policy.py compose "$RUNNER_TEMP/compose.json"
+          python3 scripts/validate_delivery_policy.py dockerfile Dockerfile
+          python3 scripts/validate_delivery_policy.py workflow "$GITHUB_WORKSPACE/.github/workflows/container-delivery.yml"
+
+  publish:
+    name: build, publish and document one candidate
+    needs: validate
+    if: github.event_name == 'push' && github.ref == 'refs/heads/{{branch}}'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    permissions:
+      contents: read
+      packages: write
+    defaults:
+      run:
+        shell: bash
+        working-directory: '{{workdir}}'
+    steps:
+      - name: Check out the release revision
+        uses: {{uses:actions/checkout}}
+        with:
+          persist-credentials: false
+
+      - name: Build and publish the candidate, resolve its digest
+        id: push
+        env:
+          REGISTRY_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_NUMBER: ${{ github.run_number }}
+        run: |
+          set -euo pipefail
+          . scripts/course-env.sh
+          mkdir -p release
+          image="ghcr.io/${GITHUB_REPOSITORY,,}/delivery-api"
+          printf '%s' "$REGISTRY_TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+          docker build --platform "$COURSE_IMAGE_PLATFORM" \
+            --build-arg "PYTHON_IMAGE=$PYTHON_IMAGE" --build-arg "GIT_SHA=$GITHUB_SHA" \
+            --build-arg "APP_VERSION=1.0.$RUN_NUMBER" \
+            --build-arg "SOURCE_URL=https://github.com/$GITHUB_REPOSITORY" \
+            --tag "$image:$GITHUB_SHA" .
+          docker push "$image:$GITHUB_SHA" | tee release/push.txt
+          digest="$(sed -n 's/.*digest: \(sha256:[0-9a-f]\{64\}\).*/\1/p' release/push.txt | tail -n 1)"
+          test -n "$digest"
+          ref="$image@$digest"
+          docker pull --platform "$COURSE_IMAGE_PLATFORM" "$ref"
+          test "$(docker image inspect "$ref" --format '{{index .Config.Labels "org.opencontainers.image.revision"}}')" = "$GITHUB_SHA"
+          printf '%s\n' "$ref" > release/digest.txt
+          {
+            echo "release_sha=$GITHUB_SHA"
+            echo "image=$ref"
+            echo "source=https://github.com/$GITHUB_REPOSITORY/commit/$GITHUB_SHA"
+            echo "run=https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+            echo "workflow_ref=$GITHUB_WORKFLOW_REF"
+          } > release/release-source.txt
+          echo "image=$ref" >> "$GITHUB_OUTPUT"
+          docker logout ghcr.io
+
+      - name: SBOM, vulnerability result and release gate
+        id: scan
+        env:
+          IMAGE_REF: ${{ steps.push.outputs.image }}
+        run: |
+          set -euo pipefail
+          . scripts/course-env.sh
+          scan_dir="$(mktemp -d)"
+          docker image save --output "$scan_dir/api.tar" "$IMAGE_REF"
+          trivy() {
+            docker run --rm --platform "$COURSE_IMAGE_PLATFORM" \
+              --mount "type=bind,source=$scan_dir,target=/scan,readonly" \
+              "$TRIVY_IMAGE" image --input /scan/api.tar "$@"
+          }
+          trivy --format cyclonedx > release/sbom.cdx.json
+          trivy --scanners vuln --format json > release/vulnerabilities.json
+          python3 -m json.tool release/sbom.cdx.json > /dev/null
+          python3 -m json.tool release/vulnerabilities.json > /dev/null
+          set +e
+          trivy --scanners vuln --severity CRITICAL,HIGH --ignore-unfixed --exit-code 1 --format json > release/gate-critical-high-fixed.json
+          gate=$?
+          set -e
+          python3 -m json.tool release/gate-critical-high-fixed.json > /dev/null || { echo "scanner failure: no valid gate output"; exit 1; }
+          echo "gate_exit_code=$gate" | tee release/gate-result.txt
+          echo "gate=$gate" >> "$GITHUB_OUTPUT"
+          (cd release && find . -maxdepth 1 -type f ! -name artifacts.sha256 -printf '%f\n' | sort | xargs sha256sum > artifacts.sha256)
+          rm -rf "$scan_dir"
+
+      - name: Upload the source-linked release evidence
+        if: always()
+        uses: {{uses:actions/upload-artifact}}
+        with:
+          name: release-evidence-${{ github.sha }}
+          path: '{{workdir}}/release/'
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Enforce the release gate
+        if: steps.scan.outputs.gate != '0'
+        run: |
+          echo "Release gate failed: fixed CRITICAL or HIGH findings exist; see gate-critical-high-fixed.json in the artifact"
+          exit 1

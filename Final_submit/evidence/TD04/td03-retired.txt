@@ -1,0 +1,4 @@
+== TD03 containers left (none expected) ==
+== volumes kept ==
+td03-postgres-data {"course.environment":"course-lab","course.lab":"TD03"}
+td03-postgres-secret {"course.environment":"course-lab","course.lab":"TD03"}

@@ -1,0 +1,3 @@
+P label revision : [37da16ceb76e77b1553e1c711f134bd94b5a0fe4]
+P /version sha   : [37da16ceb76e77b1553e1c711f134bd94b5a0fe4]
+IDENTITY: OK (the image exposes its revision)

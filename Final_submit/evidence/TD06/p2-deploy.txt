@@ -1,0 +1,24 @@
+GitHub username: GHCR token: 
+
+WARNING! Your credentials are stored unencrypted in '/tmp/tmp.BvtQTNqJB8/config.json'.
+Configure a credential helper to remove this warning. See
+https://docs.docker.com/go/credential-store/
+
+Login Succeeded
+2026-11-30T16:51:30Z pulling ghcr.io/ggekgek/docker-devops/delivery-api@sha256:ea91b7a0f3dea87fb1a040a650b5c1f0e8fe1d6cead71ce13e19a2e09be2945b
+ghcr.io/ggekgek/docker-devops/delivery-api@sha256:ea91b7a0f3dea87fb1a040a650b5c1f0e8fe1d6cead71ce13e19a2e09be2945b: Pulling from ggekgek/docker-devops/delivery-api
+Digest: sha256:ea91b7a0f3dea87fb1a040a650b5c1f0e8fe1d6cead71ce13e19a2e09be2945b
+Status: Image is up to date for ghcr.io/ggekgek/docker-devops/delivery-api@sha256:ea91b7a0f3dea87fb1a040a650b5c1f0e8fe1d6cead71ce13e19a2e09be2945b
+ghcr.io/ggekgek/docker-devops/delivery-api@sha256:ea91b7a0f3dea87fb1a040a650b5c1f0e8fe1d6cead71ce13e19a2e09be2945b
+2026-11-30T16:51:30Z candidate revision: 37da16ceb76e77b1553e1c711f134bd94b5a0fe4
+2026-11-30T16:51:30Z activating ghcr.io/ggekgek/docker-devops/delivery-api@sha256:ea91b7a0f3dea87fb1a040a650b5c1f0e8fe1d6cead71ce13e19a2e09be2945b
+ Container docker-delivery-delivery-api-1 Recreate 
+ Container docker-delivery-delivery-api-1 Recreated 
+ Container docker-delivery-delivery-api-1 Starting 
+ Container docker-delivery-delivery-api-1 Started 
+ Container docker-delivery-delivery-api-1 Waiting 
+ Container docker-delivery-delivery-api-1 Healthy 
+2026-11-30T16:51:38Z identity: /version reports 37da16ceb76e77b1553e1c711f134bd94b5a0fe4, equal to the OCI revision
+PASS: liveness, readiness, and release-identity checks succeeded
+2026-11-30T16:51:38Z verify: image, health, identity, smoke and database confirmed for ghcr.io/ggekgek/docker-devops/delivery-api@sha256:ea91b7a0f3dea87fb1a040a650b5c1f0e8fe1d6cead71ce13e19a2e09be2945b
+2026-11-30T16:51:38Z DEPLOYED ghcr.io/ggekgek/docker-devops/delivery-api@sha256:ea91b7a0f3dea87fb1a040a650b5c1f0e8fe1d6cead71ce13e19a2e09be2945b (previous ghcr.io/ggekgek/docker-devops/delivery-api@sha256:b727f306e4fa2f78fa4470d915c81a52667878985d95278566134523b4d1509e recorded)

@@ -1,0 +1,4 @@
+services: delivery-api, postgres, proxy
+host publication: proxy -> 127.0.0.1:8080
+external volumes: td03-postgres-data, td03-postgres-secret
+model checks passed

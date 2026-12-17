@@ -1,0 +1,18 @@
+== A. the active image is P ==
+PASS   : the running API image equals P: ghcr.io/ggekgek/docker-devops/delivery-api@sha256:ea91b7a0f3dea87fb1a040a650b5c1f0e8fe1d6cead71ce13e19a2e09be2945b
+PASS   : deploy-state records the active image
+== B. behaviour of the active image ==
+NOTE   : OCI revision label of the active image: [37da16ceb76e77b1553e1c711f134bd94b5a0fe4]
+PASS   : smoke (with EXPECTED_GIT_SHA)
+PASS   : persistence regression
+PASS   : runtime contract
+== C. the first candidate artifact ==
+PASS   : candidate artifact checksums
+== D. gates that were never run ==
+BLOCKED: no decision=APPROVED (BLOCKED: no authorized reviewer other than the active deployer was available before the deadline.)
+BLOCKED: the candidate CI run concluded [failure], not success
+BLOCKED: no failing regression with D active
+BLOCKED: no regression run with D active
+BLOCKED: no regression after rollback
+== Summary: 6 passed, 0 failed, 5 blocked ==
+RESULT: BLOCKED gates were not run; the verifiable checks above passed

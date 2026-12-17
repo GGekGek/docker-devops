@@ -1,0 +1,40 @@
+== etat initial de la base de travail ==
+3 f6dad443afa0e4061ee336c392e31177
+1c331a5aa4cb46fe94de9a6bdefbeaf6a56b6d9db611d2d829a50e9623f8dd2e started=2026-11-30T10:05:35.409075481Z restarts=0
+== pg_dump ==
+-rw------- 1 ewen ewen 2757 Nov 30 11:26 backups/td03.dump
+== pg_restore --list ==
+216; 1259 16386 TABLE public items delivery
+3449; 0 16386 TABLE DATA public items delivery
+f75f54465d0255d7f265da5a7c955326d94f4f2f56ce077e33cf9d259facd859  backups/td03.dump
+== conteneur de restauration (sans reseau, sans port) ==
+/td03-restore network=none ports={}
+== verification de la somme de controle ==
+backups/td03.dump: OK
+== pg_restore ==
+pg_restore elapsed: 219 ms
+restauration terminee (sortie de pg_restore dans evidence/TD03/backup/pg_restore-output.txt)
+== comparaison restauree / originale ==
+table items identique (originale et restauree)
+ id |            name             |          created_at           
+----+-----------------------------+-------------------------------
+  1 | td03-persist-20261130103240 | 2026-11-30 09:32:40.635278+00
+  2 | td03-persist-20261130110528 | 2026-11-30 10:05:29.281169+00
+  3 | td03-persist-20261130110528 | 2026-11-30 10:05:30.135566+00
+(3 rows)
+
+empreinte (lignes + md5): 3 f6dad443afa0e4061ee336c392e31177
+item API: 3|td03-persist-20261130110528  |  base restauree: 3|td03-persist-20261130110528
+== base de travail apres le test ==
+127.0.0.1:5432 - accepting connections
+200
+{"dependency":"postgres","status":"ready"}
+base de travail disponible et inchangee (meme conteneur, meme empreinte)
+== nettoyage du conteneur et du volume jetables ==
+== conteneurs TD03 ==
+td03-delivery-api
+td03-postgres
+== volumes TD03 ==
+td03-postgres-data
+td03-postgres-secret
+TOUS LES CONTROLES SONT PASSES

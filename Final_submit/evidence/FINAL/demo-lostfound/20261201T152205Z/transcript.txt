@@ -1,0 +1,3 @@
+
+===== 0. Preflight =====
+ERROR: G equals the running image; give the new CI digest

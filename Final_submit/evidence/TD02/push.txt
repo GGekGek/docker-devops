@@ -1,0 +1,24 @@
+The push refers to repository [ghcr.io/ggekgek/docker-devops/delivery-api]
+c57d538cf1b7: Preparing
+c23d0379916f: Preparing
+1948dd3befb0: Preparing
+4ec5d452a8b0: Preparing
+0de5bc7a3b74: Preparing
+c321a426ca69: Preparing
+b54011271bdb: Preparing
+7ca599ccfc97: Preparing
+a6dc765193a5: Preparing
+c321a426ca69: Waiting
+b54011271bdb: Waiting
+7ca599ccfc97: Waiting
+a6dc765193a5: Waiting
+4ec5d452a8b0: Pushed
+c23d0379916f: Pushed
+c57d538cf1b7: Pushed
+0de5bc7a3b74: Pushed
+1948dd3befb0: Pushed
+c321a426ca69: Pushed
+7ca599ccfc97: Pushed
+b54011271bdb: Pushed
+a6dc765193a5: Pushed
+213a2ea12d8ce7f5f7a3a591ac698376a3e876f1: digest: sha256:b727f306e4fa2f78fa4470d915c81a52667878985d95278566134523b4d1509e size: 2200

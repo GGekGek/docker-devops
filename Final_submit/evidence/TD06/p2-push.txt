@@ -1,0 +1,24 @@
+The push refers to repository [ghcr.io/ggekgek/docker-devops/delivery-api]
+c1b4b27f79a3: Preparing
+e557261ac891: Preparing
+fc80c066a9e7: Preparing
+63e8e3b5702f: Preparing
+fdbe840589cd: Preparing
+c321a426ca69: Preparing
+b54011271bdb: Preparing
+7ca599ccfc97: Preparing
+a6dc765193a5: Preparing
+7ca599ccfc97: Waiting
+c321a426ca69: Waiting
+a6dc765193a5: Waiting
+b54011271bdb: Waiting
+63e8e3b5702f: Layer already exists
+fc80c066a9e7: Layer already exists
+fdbe840589cd: Layer already exists
+c1b4b27f79a3: Layer already exists
+e557261ac891: Layer already exists
+c321a426ca69: Layer already exists
+b54011271bdb: Layer already exists
+a6dc765193a5: Layer already exists
+7ca599ccfc97: Layer already exists
+37da16ceb76e77b1553e1c711f134bd94b5a0fe4: digest: sha256:ea91b7a0f3dea87fb1a040a650b5c1f0e8fe1d6cead71ce13e19a2e09be2945b size: 2200

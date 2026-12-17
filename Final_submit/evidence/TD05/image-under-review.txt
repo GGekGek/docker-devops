@@ -1,0 +1,2 @@
+captured_at_utc=2026-11-30T14:19:35Z
+image=ghcr.io/ggekgek/docker-devops/delivery-api@sha256:b727f306e4fa2f78fa4470d915c81a52667878985d95278566134523b4d1509e

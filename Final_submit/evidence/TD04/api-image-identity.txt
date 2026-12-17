@@ -1,0 +1,6 @@
+release.env      : ghcr.io/ggekgek/docker-devops/delivery-api@sha256:b727f306e4fa2f78fa4470d915c81a52667878985d95278566134523b4d1509e
+container image  : ghcr.io/ggekgek/docker-devops/delivery-api@sha256:b727f306e4fa2f78fa4470d915c81a52667878985d95278566134523b4d1509e
+image id         : sha256:e9af0196f32ce7a767da485c294db97c5ba65708c2e79076dc3974e70a676d7c
+repo digests     : ["ghcr.io/ggekgek/docker-devops/delivery-api@sha256:b727f306e4fa2f78fa4470d915c81a52667878985d95278566134523b4d1509e"]
+revision label  : 213a2ea12d8ce7f5f7a3a591ac698376a3e876f1
+recorded build sha: a197aee7b4dbc0f1a06514d638f91f15117ab881

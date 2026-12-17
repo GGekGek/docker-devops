@@ -1,0 +1,8 @@
+/td03-postgres user= mem=536870912 swap=536870912 nanocpus=1000000000 pids=200
+  bind  -> /docker-entrypoint-initdb.d/01-init.sql rw=false
+  volume td03-postgres-secret -> /run/secrets rw=false
+  volume td03-postgres-data -> /var/lib/postgresql/data rw=true
+
+/td03-delivery-api user=10001:10001 mem=268435456 swap=268435456 nanocpus=500000000 pids=100
+  volume td03-postgres-secret -> /run/secrets rw=false
+

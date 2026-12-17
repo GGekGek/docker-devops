@@ -1,0 +1,14 @@
+== must be accepted ==
+accepted: ghcr.io/ggekgek/docker-devops/delivery-api@sha256:ea91b7a0f3dea87fb1a040a650b5c1f0e8fe1d6cead71ce13e19a2e09be2945b
+accepted: ghcr.io/ggekgek/docker-devops/delivery-api@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+== must be rejected ==
+rejected: [delivery-api:mutable-tag]
+rejected: [ghcr.io/ggekgek/docker-devops/delivery-api:latest]
+rejected: [ghcr.io/ggekgek/docker-devops/delivery-api]
+rejected: [ghcr.io/ggekgek/docker-devops/delivery-api:v1@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]
+rejected: [ghcr.io/GGekGek/docker-devops/delivery-api@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]
+rejected: [docker.io/library/nginx@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]
+rejected: [ghcr.io/ggekgek/docker-devops/delivery-api@sha256:abc123]
+rejected: [ghcr.io/ggekgek/docker-devops/delivery-api@sha256:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA]
+rejected: [ghcr.io/ggekgek/docker-devops/delivery-api@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa ]
+rejected: []

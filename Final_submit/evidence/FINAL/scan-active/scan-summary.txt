@@ -1,0 +1,4 @@
+SBOM bomFormat: CycloneDX | components: 102
+unfiltered findings by severity: {'HIGH': 61, 'LOW': 92, 'MEDIUM': 147, 'UNKNOWN': 18}
+CRITICAL or HIGH findings with a fix available: 8
+(facts about the active image, not a release decision)

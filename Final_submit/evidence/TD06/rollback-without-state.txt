@@ -1,0 +1,2 @@
+BLOCKED: no recorded release state; a rollback needs a current and a previous release
+exit_code=2

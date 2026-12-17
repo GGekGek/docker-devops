@@ -1,0 +1,9 @@
+postgres pid=1 Uid: 70 70 70 70 
+postgres pid=14 Uid: 70 70 70 70 
+postgres pid=15 Uid: 70 70 70 70 
+postgres pid=17 Uid: 70 70 70 70 
+postgres pid=18 Uid: 70 70 70 70 
+postgres pid=19 Uid: 70 70 70 70 
+sh pid=84 Uid: 70 70 70 70 
+sh pid=90 Uid: 70 70 70 70 
+data path writable by the server user
